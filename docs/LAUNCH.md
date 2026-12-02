@@ -140,6 +140,15 @@ Never add the `.com` back to `routes`: it only needs its `AAAA 100::` record for
 - `robots.txt` serves `Disallow: /`.
 - JSON-LD: LocalBusiness telephone set; each house has its street address and phone.
 
+**Re-run on the .pt ✅ (2026-12-02, after the legal page / footer / owner-facts push): 44/44.**
+`http`/`www`/`.com` → apex 301 with path and query; `/` → `/pt` 301; the old credits and Portuguese
+English addresses 301 to `/legal`, `/en/region`, `/en/contact`, `/…/casa-de-campo-o-castelo`; trailing
+slash redirects; unknown URL 404; `robots.txt` `Disallow: /`; sitemap 10 URLs on the .pt, no `/legal`;
+every indexable page has its own canonical, `og:url` and `pt-PT`/`en`/`x-default` hreflang, no FAQPage,
+the complaints-book badge, no `.com` links; `/legal` is `noindex` without canonical; security headers;
+OG images, badge and icons 200. Right after a deploy, Cloudflare's cache can serve the old page for a
+minute: re-check a failure before chasing it.
+
 Re-run before launch day only if the code changes a lot in the meantime.
 
 ---
