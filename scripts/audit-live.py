@@ -106,7 +106,9 @@ _, _, moinho = fetch(BASE + "/pt/casa-do-moinho")
 check("Moinho: pets not allowed in structured data", '"petsAllowed":false' in moinho)
 check("Moinho: 5 quartos de casal / free parking / 9.2", all(x in moinho for x in ["5 quartos de casal", "Estacionamento gratuito", "9.2"]))
 _, _, legal = fetch(BASE + "/pt/legal")
-check("legal: privacy, CNIACC, CNPD, moinho@", all(x in legal for x in ['id="privacy"', "cniacc.pt", "cnpd.pt", "moinho@alojamentomontalegre.pt"]))
+check("legal: privacy, CNIACC, CNPD, info@", all(x in legal for x in ['id="privacy"', "cniacc.pt", "cnpd.pt", "info@alojamentomontalegre.pt"]))
+_, _, contact = fetch(BASE + "/pt/contacto")
+check("contact: info@ card, no commission claims", "info@alojamentomontalegre.pt" in contact and "comiss" not in contact.lower())
 check("legal: no pending [A confirmar] text", "A confirmar" not in legal and "<mark" not in legal)
 
 # Assets
