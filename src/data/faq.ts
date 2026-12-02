@@ -47,8 +47,8 @@ export const faq: FAQItem[] = [
       en: "Are pets allowed?",
     },
     answer: {
-      pt: "Na Casa do Moinho, os animais de estimação são bem-vindos — há espaço exterior de sobra. Na Casa de Campo O Castelo não são permitidos animais.",
-      en: "Pets are welcome at Casa do Moinho, where there's plenty of outdoor space. Pets are not allowed at Casa de Campo O Castelo.",
+      pt: "Não. Nenhuma das casas aceita animais de estimação.",
+      en: "No. Neither house accepts pets.",
     },
   },
   {
@@ -77,8 +77,8 @@ export const faq: FAQItem[] = [
       en: "What is the cancellation policy?",
     },
     answer: {
-      pt: "Nas reservas diretas (WhatsApp ou telefone), o cancelamento é gratuito até 14 dias antes da chegada; com menos de 14 dias, é cobrada a primeira noite. Se precisar de mudar as datas, fale connosco: muitas vezes conseguimos ser flexíveis. As reservas feitas no Booking.com seguem as condições indicadas na reserva.",
-      en: "For direct bookings (WhatsApp or phone), cancellation is free up to 14 days before arrival; within 14 days, the first night is charged. If you need to change your dates, talk to us: we can often be flexible. Bookings made on Booking.com follow the conditions shown on your booking.",
+      pt: "Nas reservas diretas (WhatsApp ou telefone), o cancelamento é gratuito até 14 dias antes da chegada; com menos de 14 dias, é cobrada a primeira noite. Na Casa do Moinho, a reserva fica confirmada com um sinal de 50%, devolvido se cancelar até 14 dias antes da chegada. Se precisar de mudar as datas, fale connosco: muitas vezes conseguimos ser flexíveis. As reservas feitas no Booking.com seguem as condições indicadas na reserva.",
+      en: "For direct bookings (WhatsApp or phone), cancellation is free up to 14 days before arrival; within 14 days, the first night is charged. At Casa do Moinho, a 50% deposit confirms the booking; it's refunded if you cancel up to 14 days before arrival. If you need to change your dates, talk to us: we can often be flexible. Bookings made on Booking.com follow the conditions shown on your booking.",
     },
   },
   {

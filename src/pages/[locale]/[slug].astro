@@ -51,7 +51,7 @@ const schemaImages = await Promise.all(
 
 const facts: { icon: IconName; label: string }[] = [
   { icon: "users", label: t("capacity", { count: property.capacity }) },
-  { icon: "bed", label: t(byRoom ? "guestRooms" : "rooms", { count: property.rooms }) },
+  { icon: "bed", label: property.roomsLabel?.[locale] ?? t(byRoom ? "guestRooms" : "rooms", { count: property.rooms }) },
   { icon: "bath", label: t("bathrooms", { count: property.bathrooms }) },
   ...(property.sqm !== null ? [{ icon: "sqm" as const, label: t("sqm", { count: property.sqm }) }] : []),
 ];

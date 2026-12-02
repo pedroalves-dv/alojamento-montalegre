@@ -222,8 +222,8 @@ The site shows no email address on purpose: bookings go by phone / WhatsApp.
 - `moinho@alojamentomontalegre.pt` → the Moinho holder's own Gmail (the inbox on the RNAL register). Shown on the legal page for privacy requests. Catch-all off: any other address bounces.
 - DNS: Cloudflare's 3 MX records, DKIM `cf2024-1._domainkey`, SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`
   (was a null MX and `v=spf1 -all`), `_dmarc` `p=reject` unchanged.
-- [ ] João clicks Cloudflare's verification email, then create the routing rule (the API refuses it
-  until the address is verified) and send a test message.
+- [x] João verified the address; routing rule live (2026-12-02).
+- [ ] Test: send a message to `moinho@` from another address (not his Gmail) and ask João if it arrived.
 - [ ] Optional, later: "Send mail as" `moinho@` in his Gmail, with "reply from the same address the
   message was sent to", through an SMTP service that signs DKIM for the .pt (keeps `p=reject`). Not
   through smtp.gmail.com: that needs DMARC relaxed.
@@ -255,21 +255,36 @@ Indexing stays off until all of this is done.
 
 **Casa de Campo O Castelo** (4 rooms, 70 €/room/night, no pets: already on the site)
 - [ ] Each room: beds (2 singles, or a double?), view, anything special. Then add a room list to the page.
+  The RNET register only gives 4 rooms / 8 guests; no Booking.com listing to check. Ask the aunt.
+- [ ] Phone: the Google profile shows 276 518 125; the site and RNET say 276 511 237. Ask the aunt which
+  one guests should call, then make Google and the site agree.
 - [ ] Photos of each room, the bathrooms, the terrace and the restaurant.
 - [x] `casa-do-castelo/0.jpg` removed (2026-12-02): Google Lens's only exact matches were two Expresso
   articles (2016, 2019), uncredited, so a press photo we can't license. The house's own `1.jpg` is the cover now.
 
 **Casa do Moinho** (5 rooms, 10 guests)
-- [ ] Bed layout per room. The RNAL register says 5 rooms, 5 beds, 10 guests: one double per room.
-  Check on the visit, then add a "where you sleep" list.
+- [x] Bed layout: 5 double bedrooms, each with its own bathroom (RNAL, Booking.com "5 full beds" and
+  Montes de Laboreiro agree). On the page as "5 quartos de casal" (`roomsLabel`).
 - [ ] Address: the register has a street, Rua Porto Escuro, 5470-041 Cambeses do Rio. The site and
   the Google profile only say "Cambeses do Rio". Align all three.
 - [ ] New photos (exterior, every bedroom, bathrooms, kitchen, living room with the fireplace).
 
-**Policies**
-- [ ] Booking.com: check the Casa do Moinho listing's cancellation policy. The site's FAQ gives the
-  direct-booking policy (free up to 14 days, then the first night) and says Booking.com bookings
-  follow the conditions on the booking. Ideally make both the same.
+**Policies** (João, by phone, 2026-12-02)
+- [x] Cancellation. Booking.com: "partially refundable", paid in full when booking, 50% fee on any
+  cancellation or no-show. Direct: free up to 14 days before arrival, then the first night (both houses,
+  confirmed); the Moinho takes a 50% deposit, refunded within that window. The FAQ says this and that
+  Booking.com bookings follow the conditions on the booking.
+- [x] Moinho: no pets (site said welcome; fixed), free parking (added to amenities), children welcome,
+  no smoking (inside; outside on the veranda is fine). Booking.com score updated to 9.2 (5 reviews).
+- [ ] Listing fixes, via Montes de Laboreiro – Animação Turística, Lda (they manage the Moinho's
+  Booking.com listing and also sell it on montesdelaboreiro.pt): Booking.com: children allowed, free
+  parking. Their site: check-in 16:00–22:00 / check-out 08:00–11:00 like Booking.com and ours (theirs
+  says 15:00–23:30 / until 10:00). No pets and no smoking are right on both. Message drafted 2026-12-02.
+- [ ] Moinho liability insurance: he has a policy; add it to the AL registration (RNAL shows
+  "Sem informação"). Nothing needed on the site.
+- [ ] O Castelo (aunt): deposit on direct bookings? ID / SIBA?
+- [ ] Re-check both Booking.com and Google scores in `properties.ts` before launch and each January
+  (they're typed in by hand).
 
 ---
 
@@ -292,8 +307,8 @@ Run through this before announcing the live domain publicly:
   complaints book, dispute resolution, image credits.
 - [x] Privacy notice written (2026-12-02). Retention states criteria, not a fixed period (GDPR art.
   13(2)(a)): the owners keep no deletion schedule, so the notice promises none.
-- [ ] Owners, quick yes: both houses ask for ID at check-in and report foreign guests (SIBA), as
-  "Durante a estadia" says. If not, fix the practice (it's a legal duty) before changing the text.
+- [ ] Guest ID at check-in, and the privacy notice's "Durante a estadia" paragraph: open, details in
+  `docs/private/owner-questions.md` (not in git).
 - [x] Dispute resolution: CNIACC first (Montalegre has no regional centre), then the other
   general centres, from `src/data/legal.ts` (Lei 144/2015 art. 18, Lei 63/2019). Recheck the centres' list each January.
 - [ ] Owners: each operator (Casa do Moinho's AL holder; A Toucinheira, Lda for O Castelo) is

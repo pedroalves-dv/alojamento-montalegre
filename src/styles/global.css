@@ -74,6 +74,24 @@
   }
 }
 
+/* FAQ accordion: the answer slides open and closed, CSS only. Browsers without ::details-content
+   or interpolate-size (height to "auto") just open it instantly, as before. */
+@media (prefers-reduced-motion: no-preference) {
+  details.accordion {
+    interpolate-size: allow-keywords;
+  }
+  details.accordion::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 250ms ease,
+      content-visibility 250ms allow-discrete;
+  }
+  details.accordion[open]::details-content {
+    block-size: auto;
+  }
+}
+
 /* ── Headings: a 3-step scale ─────────────────────────────── */
 @utility heading-1 {
   @apply font-serif text-5xl md:text-7xl leading-[0.95] text-balance;

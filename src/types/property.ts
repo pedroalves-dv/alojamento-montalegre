@@ -35,6 +35,8 @@ export interface Property {
   description: LocalizedString;
   capacity: number;
   rooms: number;
+  /** The rooms fact with the bed type, once confirmed (e.g. "5 quartos de casal"); omitted: "5 quartos". */
+  roomsLabel?: LocalizedString;
   bathrooms: number;
   sqm: number | null;
   location: LocalizedString;

@@ -1,6 +1,7 @@
 ---
 // Native <details> accordion — no JS. Sharing a `name` makes it exclusive
-// (opening one closes the others) in browsers that support it.
+// (opening one closes the others) in browsers that support it. The open/close slide is
+// the `accordion` class in global.css.
 import type { FAQItem } from "@/types/faq";
 import { useTranslations, type Locale } from "@/i18n";
 import Icon from "@/components/ui/Icon.astro";
@@ -20,7 +21,7 @@ const t = useTranslations(locale, "Home");
     <div class="divide-y divide-granite/10 rounded-box border border-granite/15 bg-white">
       {
         items.map((item) => (
-          <details name="faq" class="group">
+          <details name="faq" class="accordion group">
             <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 px-5 md:px-6 py-5 font-medium text-granite hover:text-forest transition-colors">
               {item.question[locale]}
               <Icon

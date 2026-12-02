@@ -14,6 +14,8 @@ export const properties: Property[] = [
     },
     capacity: 10,
     rooms: 5,
+    // RNAL (5 rooms, 5 beds), Booking.com ("5 full beds") and Montes de Laboreiro agree, 2026-12-02
+    roomsLabel: { pt: "5 quartos de casal", en: "5 double bedrooms" },
     bathrooms: 5,
     sqm: 160,
     location: {
@@ -35,6 +37,7 @@ export const properties: Property[] = [
         "Televisão de ecrã plano",
         "Máquina de café",
         "Entrada privativa",
+        "Estacionamento gratuito",
         "Roupa de cama incluída",
         "Toalhas incluídas",
       ],
@@ -51,14 +54,15 @@ export const properties: Property[] = [
         "Flat-screen TV",
         "Coffee machine",
         "Private entrance",
+        "Free parking",
         "Bed linen included",
         "Towels included",
       ],
     },
     booking: {
       url: "https://www.booking.com/hotel/pt/casa-do-moinho-montalegre.html",
-      score: "9.5",
-      reviewCount: 4,
+      score: "9.2",
+      reviewCount: 5,
     },
     google: {
       score: "5.0",
@@ -83,7 +87,7 @@ export const properties: Property[] = [
     checkinTime: "16:00–22:00",
     checkoutTime: "08:00–11:00",
     noPartiesNote: null,
-    petsAllowed: true,
+    petsAllowed: false,
     reviews: {
       allReviewsUrl: "https://share.google/c6ZNGUsFEODd3yNOd",
       items: [
