@@ -123,8 +123,9 @@ Never add the `.com` back to `routes`: it only needs its `AAAA 100::` record for
 1. Worker → Settings → Build → Variables and secrets → Add `ALLOW_INDEXING` = `true`.
    It is a **build** variable — robots.txt is generated at build time.
 2. Redeploy: Deployments → latest → Retry build, or
-   `git commit --allow-empty -m "trigger redeploy" && git push`. Check that
-   `alojamentomontalegre.pt/robots.txt` now says `Allow: /` and links the sitemap, then do Phase 5.
+   `git commit --allow-empty -m "trigger redeploy" && git push`. Then run
+   `python3 scripts/audit-live.py --live`: it checks that `robots.txt` now says `Allow: /` and links the
+   sitemap, plus redirects, canonicals, headers and assets. All green → Phase 5.
 
 **If you still own `alojamentodomoinho.pt`:**
 - At your `.pt` registrar, set up URL forwarding (301) from `alojamentodomoinho.pt` → `https://alojamentomontalegre.pt`
@@ -372,6 +373,7 @@ Run through this before announcing the live domain publicly:
 | Complaints book link, arbitration centres | `src/data/legal.ts` |
 | Page paths per language (`/pt/regiao` ↔ `/en/region`) | `src/i18n/index.ts` (`pagePaths`) |
 | Redirects (`/` → `/pt`, old addresses), cache headers | `public/_redirects`, `public/_headers` |
+| Live-site audit (redirects, SEO tags, headers, assets) | `scripts/audit-live.py` (`--live` after launch) |
 
 ---
 
