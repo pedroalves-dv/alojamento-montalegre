@@ -26,8 +26,8 @@ export const seo: {
 
   home: {
     title: {
-      pt: "Alojamento Montalegre — Casa de Férias e Quartos perto do Gerês",
-      en: "Holiday Accommodation in Montalegre | Alojamento Montalegre",
+      pt: "Casa de férias e quartos perto do Gerês | Alojamento Montalegre",
+      en: "Holiday House & Rooms near Gerês | Alojamento Montalegre",
     },
     description: {
       pt: "Casa do Moinho, casa inteira para 10 à beira do rio Cávado, e Casa de Campo O Castelo, quartos junto ao castelo. Montalegre, perto do Gerês. Reserva direta.",
@@ -47,7 +47,7 @@ export const seo: {
 
   regiao: {
     title: {
-      pt: "O Que Fazer em Montalegre e no Gerês",
+      pt: "O que fazer em Montalegre e no Gerês",
       en: "Things to Do in Montalegre and Gerês",
     },
     description: {
@@ -72,12 +72,12 @@ export const seo: {
 
   contacto: {
     title: {
-      pt: "Contacto e Reservas",
+      pt: "Contacto e reservas",
       en: "Contact and Bookings",
     },
     description: {
       pt: "Reserve as nossas casas em Montalegre diretamente: Casa do Moinho por WhatsApp ou telefone, Casa de Campo O Castelo por telefone.",
-      en: "Book our houses in Montalegre direct: Casa do Moinho by WhatsApp or phone, Casa de Campo O Castelo by phone. We reply within 24 hours.",
+      en: "Book our houses in Montalegre direct: Casa do Moinho by WhatsApp or phone, Casa de Campo O Castelo by phone.",
     },
     og: {
       eyebrow: {
@@ -85,7 +85,7 @@ export const seo: {
         en: "ALOJAMENTO MONTALEGRE · CONTACT",
       },
       headline: {
-        pt: "Fale Connosco",
+        pt: "Fale connosco",
         en: "Get in Touch",
       },
       subline: {

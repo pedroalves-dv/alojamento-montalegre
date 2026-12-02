@@ -167,7 +167,7 @@ export const properties: Property[] = [
     },
     seo: {
       title: {
-        pt: "Casa do Moinho · Casa de Férias à Beira-Rio em Montalegre",
+        pt: "Casa do Moinho · Casa de férias à beira-rio em Montalegre",
         en: "Casa do Moinho · Riverside Holiday House in Montalegre",
       },
       description: {
@@ -353,7 +353,7 @@ export const properties: Property[] = [
     },
     seo: {
       title: {
-        pt: "Casa de Campo O Castelo · Quartos junto ao Castelo, Montalegre",
+        pt: "Casa de Campo O Castelo · Quartos junto ao castelo, Montalegre",
         en: "Casa de Campo O Castelo · Guest Rooms by Montalegre Castle",
       },
       description: {
