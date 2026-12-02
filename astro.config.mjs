@@ -47,8 +47,8 @@ export default defineConfig({
     sitemap({
       // No hreflang here: each page's <head> carries the full set (with x-default), and the
       // plugin can only pair pages with the same path, which /pt/regiao and /en/region aren't.
-      // The bare "/" is only a redirect to /pt; the credits page is noindex, so it stays out of the sitemap too
-      filter: (page) => page !== "https://alojamentomontalegre.pt/" && !/\/(creditos|credits)$/.test(page),
+      // The bare "/" is only a redirect to /pt; the legal page is noindex, so it stays out of the sitemap too
+      filter: (page) => page !== "https://alojamentomontalegre.pt/" && !/\/legal$/.test(page),
     }),
   ],
 

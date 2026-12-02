@@ -35,4 +35,18 @@ for this purpose. Not shown on the site.
 
 ## Casa do Moinho
 
-**120536/AL** — Alojamento Local (DL 128/2014). Shown on the site. No scan on file yet.
+**120536/AL** — shown on the site (`licenseNumber` in `src/data/properties.ts`).
+
+| | |
+|---|---|
+| Register | Registo Nacional de Alojamento Local (RNAL, Turismo de Portugal) |
+| Registered / opened | 2021-10-20 / 2021-10-05 |
+| Type | Alojamento Local, Moradia (DL 128/2014) |
+| Name on the register | João António Machado Dias (the holder's name; "Casa do Moinho" is the trading name) |
+| Address | Rua Porto Escuro, 5470-041 Cambeses do Rio |
+| Capacity | 5 rooms, 5 beds, 10 guests |
+| Holder | João António Machado Dias, owner — named as data controller on the legal page (he agreed, 2026-12-02) |
+| Use permit | Autorização de utilização n.º 30/21 |
+| Liability insurance | Not on the register ("Sem informação") |
+| Public record | https://rnt.turismodeportugal.pt (RNAL, search 120536) |
+| Scan | `private/2026-12-02_casa-do-moinho_rnal-120536.pdf` (register printout, 2026-12-02) |

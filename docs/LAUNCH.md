@@ -15,7 +15,6 @@ Production launch plan. Work through phases in order. Each phase has a prompt yo
 - Real property photos in place — no Unsplash placeholders
 - All written content complete (PT + EN): descriptions, FAQ, region guide, amenities
 - OG images generated per page and locale, as ~100 KB JPEGs (small enough for WhatsApp previews)
-- FAQ structured data (FAQPage JSON-LD) added
 - `src/pages/robots.txt.ts` blocks crawlers until the `ALLOW_INDEXING=true` env var is set at build time
 - Favicon SVG with dark-mode switching + ICO fallback, and `apple-touch-icon.png` (180 px) for iPhones
 - Security headers in `public/_headers` (nosniff, referrer policy, no framing, HSTS for one year)
@@ -29,7 +28,7 @@ CLS 0. Re-run Lighthouse and the validator after the new photos go in.
 **SEO pass ✅ (2026-11-02):**
 - Casa de Campo O Castelo now uses its registered name (RNET, Google profile) everywhere,
   at `/pt/casa-de-campo-o-castelo`, with the register's address spelling.
-- English pages have English addresses: `/en/region`, `/en/contact`, `/en/credits`
+- English pages have English addresses: `/en/region`, `/en/contact` (the credits page is now `/pt/legal`, `/en/legal`)
   (`pagePaths` in `src/i18n/index.ts`). Old addresses 301 in `public/_redirects`.
 - Titles and descriptions within Google's display limits; "Gerês" in place of "Barroso";
   plain words ("casa de férias", "holiday accommodation") in the hero, taglines and headings.
@@ -104,7 +103,7 @@ nameservers on Cloudflare (`elaine` / `jim`), DNSSEC off.
   record and certificate were created automatically.
 - ✅ `www.alojamentomontalegre.pt`: proxied `AAAA www 100::` + Redirect Rule → apex (301, path and
   query kept).
-- ✅ `.pt` mail: null MX, `v=spf1 -all`, `_dmarc` `p=reject` (the .pt sends and receives no mail).
+- ✅ `.pt` mail: receives only, through Email Routing (see Email below); sends nothing, `_dmarc` `p=reject`.
 - ✅ `alojamentomontalegre.com` (apex + `www`): proxied `AAAA 100::` records + Redirect Rule →
   `https://alojamentomontalegre.pt${path}` (301, query kept). Its email routing is unchanged.
 - ✅ `"workers_dev": false`; Always Use HTTPS on both zones.
@@ -159,10 +158,10 @@ Done (`src/lib/schema.ts`): each house is a `LodgingBusiness` with `numberOfRoom
 `amenityFeature`, `checkinTime`/`checkoutTime` and `priceRange` (from properties.ts), and
 `sameAs` links to its Google profile and Booking.com listing. There is no site-wide
 `LocalBusiness`: Alojamento Montalegre is a shared website, not a place; the home pages carry
-`WebSite` markup instead. Not `VacationRental`: Google only uses it for its
+`WebSite` markup instead. No `FAQPage` markup (removed 2026-12-02): since 2023 Google shows FAQ
+rich results only for government and health sites; the visible FAQ stays. Not `VacationRental`: Google only uses it for its
 partner programme, and it needs listing ids we don't have. Each house's search title and
-description are `seo` in properties.ts. FAQPage markup is on the home page only; since 2023
-Google shows FAQ rich results only for government and health sites, so expect no visible effect.
+description are `seo` in properties.ts.
 No `aggregateRating`: the scores come from Booking.com, and Google doesn't allow ratings
 sourced from other sites. What's left is validating the live
 URLs at https://search.google.com/test/rich-results once the domain is connected.
@@ -219,7 +218,18 @@ in Maps) and answer every review.
 
 The site shows no email address on purpose: bookings go by phone / WhatsApp.
 
-**Current setup (Cloudflare → Email Routing):**
+**`.pt` (2026-12-02, Cloudflare → Email Routing):**
+- `moinho@alojamentomontalegre.pt` → the Moinho holder's own Gmail (the inbox on the RNAL register). Shown on the legal page for privacy requests. Catch-all off: any other address bounces.
+- DNS: Cloudflare's 3 MX records, DKIM `cf2024-1._domainkey`, SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`
+  (was a null MX and `v=spf1 -all`), `_dmarc` `p=reject` unchanged.
+- [ ] João clicks Cloudflare's verification email, then create the routing rule (the API refuses it
+  until the address is verified) and send a test message.
+- [ ] Optional, later: "Send mail as" `moinho@` in his Gmail, with "reply from the same address the
+  message was sent to", through an SMTP service that signs DKIM for the .pt (keeps `p=reject`). Not
+  through smtp.gmail.com: that needs DMARC relaxed.
+- O Castelo: phone only (no email in use).
+
+**`.com` (Cloudflare → Email Routing):**
 - `info@alojamentomontalegre.com` → forwarded to `alojamentomontalegre@gmail.com` (created for the
   business, not in use yet). Catch-all is off: mail to any other address is dropped.
 - Nothing sends mail *from* the domain.
@@ -249,7 +259,10 @@ Indexing stays off until all of this is done.
 - [ ] Find the source of `casa-do-castelo/0.jpg` (castle photo, no EXIF): credit it or replace it.
 
 **Casa do Moinho** (5 rooms, 10 guests)
-- [ ] Bed layout per room (believed to be a double in each). Then add a "where you sleep" list.
+- [ ] Bed layout per room. The RNAL register says 5 rooms, 5 beds, 10 guests: one double per room.
+  Check on the visit, then add a "where you sleep" list.
+- [ ] Address: the register has a street, Rua Porto Escuro, 5470-041 Cambeses do Rio. The site and
+  the Google profile only say "Cambeses do Rio". Align all three.
 - [ ] New photos (exterior, every bedroom, bathrooms, kitchen, living room with the fireplace).
 
 **Policies**
@@ -270,8 +283,21 @@ Run through this before announcing the live domain publicly:
 - [ ] Availability form on Casa do Moinho opens WhatsApp with dates and guests filled in (test on phone)
 
 ### Legal
-- [ ] RNET number(s) visible in footer
-- [ ] Cookie/privacy notice in footer is accurate
+- [x] RNET number(s) visible in footer
+- [x] Complaints book: the DGC's official badge (blue, unedited, `public/complaints-book/`) in the
+  footer of every page, linked to livroreclamacoes.pt (DL 156/2005 art. 5.º-B(2)) — 2026-12-02
+- [x] Legal page `/pt/legal`, `/en/legal` (was the credits page; old addresses 301), linked from
+  every footer ("Privacidade · Informação legal · Créditos das imagens"). Sections: privacy,
+  complaints book, dispute resolution, image credits.
+- [x] Privacy notice written (2026-12-02). Retention states criteria, not a fixed period (GDPR art.
+  13(2)(a)): the owners keep no deletion schedule, so the notice promises none.
+- [ ] Owners, quick yes: both houses ask for ID at check-in and report foreign guests (SIBA), as
+  "Durante a estadia" says. If not, fix the practice (it's a legal duty) before changing the text.
+- [x] Dispute resolution: CNIACC first (Montalegre has no regional centre), then the other
+  general centres, from `src/data/legal.ts` (Lei 144/2015 art. 18, Lei 63/2019). Recheck the centres' list each January.
+- [ ] Owners: each operator (Casa do Moinho's AL holder; A Toucinheira, Lda for O Castelo) is
+  registered on livroreclamacoes.pt, and the paper complaints book and its notice are at each house
+- [x] Cookie notice in footer is accurate (no cookies; Google Maps only on click)
 
 ### Technical
 - [ ] Domain connected, SSL green (`https://`)
@@ -310,10 +336,11 @@ Run through this before announcing the live domain publicly:
 | Sitemap | `@astrojs/sitemap` in `astro.config.mjs` (generates `sitemap-index.xml`) |
 | Robots | `src/pages/robots.txt.ts` |
 | OG images | `src/pages/og/[locale]/[page].jpg.ts` |
-| Structured data (WebSite, houses, FAQ, breadcrumbs) | `src/lib/schema.ts` |
+| Structured data (WebSite, houses, breadcrumbs) | `src/lib/schema.ts` |
+| Complaints book link, arbitration centres | `src/data/legal.ts` |
 | Page paths per language (`/pt/regiao` ↔ `/en/region`) | `src/i18n/index.ts` (`pagePaths`) |
 | Redirects (`/` → `/pt`, old addresses), cache headers | `public/_redirects`, `public/_headers` |
 
 ---
 
-*Last updated: 2026-11-02*
+*Last updated: 2026-12-02*

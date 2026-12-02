@@ -1,6 +1,7 @@
 ---
 import { config } from "@/config";
 import { properties } from "@/data/properties";
+import { COMPLAINTS_BOOK_BADGE, COMPLAINTS_BOOK_URL } from "@/data/legal";
 import { pageHref, useTranslations, type Locale } from "@/i18n";
 import { telHref, whatsappHref } from "@/lib/links";
 import Logo from "@/components/ui/Logo.astro";
@@ -24,10 +25,16 @@ const reviewLinks = properties.flatMap((p) => [
   ...(p.google?.url ? [{ href: p.google.url, name: p.name[locale], site: t("googleLabel"), brand: "google" as const }] : []),
 ]);
 const licences = properties.filter((p) => p.licenseNumber);
+const legal = pageHref(locale, "legal");
+const legalLinks = [
+  { href: `${legal}#privacy`, label: t("privacyLink") },
+  { href: `${legal}#disputes`, label: t("disputesLink") },
+  { href: `${legal}#credits`, label: t("creditsLink") },
+];
 ---
 
 <footer id="site-footer" class="bg-granite text-fog" data-print-hidden>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
     <div class="flex flex-col gap-4">
       <a href={home} aria-label={t("inicio")} class="self-start">
         <Logo variant="light" class="h-9" loading="lazy" />
@@ -83,12 +90,19 @@ const licences = properties.filter((p) => p.licenseNumber);
         }
       </div>
     </div>
+
+    <nav class="flex flex-col gap-3" aria-labelledby="footer-legal-heading">
+      <p id="footer-legal-heading" class={headingClass}>{t("legalLink")}</p>
+      {legalLinks.map(({ href, label }) => <a href={href} class={linkClass}>{label}</a>)}
+    </nav>
   </div>
 
   <div class="border-t border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4 text-xs leading-relaxed text-fog/75">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-x-8 gap-y-3">
-        <p class="whitespace-nowrap">{t("copyright", { year })}</p>
+    <div
+      class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-x-8 gap-y-5 text-xs leading-relaxed text-fog/75"
+    >
+      <div class="flex flex-col gap-2">
+        <p>{t("copyright", { year })}</p>
         {
           licences.length > 0 && (
             <ul class="flex flex-col sm:flex-row gap-x-6 gap-y-1">
@@ -100,17 +114,20 @@ const licences = properties.filter((p) => p.licenseNumber);
             </ul>
           )
         }
-      </div>
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-x-8 gap-y-3">
         <p class="max-w-prose">{t("cookieNotice")}</p>
-        <a
-          href={pageHref(locale, "creditos")}
-          class="self-start sm:self-auto inline-flex items-center gap-1.5 whitespace-nowrap hover:text-fog transition-colors"
-        >
-          {t("creditsLink")}
-          <Icon name="arrow-right" size={12} />
-        </a>
       </div>
+      {/* The DGC's official badge, unedited, linked to the platform (DL 156/2005 art. 5.º-B(2)) */}
+      <a href={COMPLAINTS_BOOK_URL} target="_blank" rel="noopener" class="self-start sm:self-auto shrink-0">
+        <img
+          src={COMPLAINTS_BOOK_BADGE.src}
+          width={COMPLAINTS_BOOK_BADGE.width}
+          height={COMPLAINTS_BOOK_BADGE.height}
+          alt={t("complaintsBook")}
+          style={`aspect-ratio: ${COMPLAINTS_BOOK_BADGE.width} / ${COMPLAINTS_BOOK_BADGE.height}`}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
     </div>
   </div>
 </footer>

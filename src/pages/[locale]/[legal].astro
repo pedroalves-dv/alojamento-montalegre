@@ -1,0 +1,158 @@
+---
+// Legal information: the privacy notice (GDPR art. 13), the complaints book and the consumer
+// arbitration centres (Portuguese consumer law), then the photo credits the Creative Commons
+// licences require. Text still to be confirmed by the owners starts with "[" and shows highlighted.
+// Linked from the footer of every page, and kept out of search results.
+import { Picture } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { credits } from "@/data/credits";
+import { config } from "@/config";
+import { properties } from "@/data/properties";
+import {
+  ARBITRATION_CENTRES,
+  COMPLAINTS_BOOK_URL,
+  CONSUMER_PORTAL_URL,
+  DATA_CONTROLLERS,
+  DATA_PROTECTION_AUTHORITY,
+  LEGAL_TEXTS_DATE,
+  PRIVACY_EMAILS,
+  bareUrl,
+} from "@/data/legal";
+import { htmlLang, pageHref, pageParams, pagePaths, useTranslations, type Locale } from "@/i18n";
+import { resolveImages, imageFormats } from "@/lib/images";
+import { telHref } from "@/lib/links";
+
+export const getStaticPaths = () => pageParams("legal");
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale, "Legal");
+const thumbs = await resolveImages(credits.map((c) => c.image));
+const link = "underline underline-offset-2 hover:text-forest";
+const [national, ...otherCentres] = ARBITRATION_CENTRES;
+const h2 = "heading-3 text-granite";
+const h3 = "mt-6 font-medium text-granite";
+const pending = (text: string) => text.startsWith("[");
+const updated = new Date(LEGAL_TEXTS_DATE).toLocaleDateString(htmlLang[locale], { day: "numeric", month: "long", year: "numeric" });
+const controllers = properties.map((p) => ({ name: p.name[locale], operator: DATA_CONTROLLERS[p.slug] ?? null, phone: p.phone ?? config.phoneNumber, email: PRIVACY_EMAILS[p.slug] }));
+const licenseText = (c: (typeof credits)[number]) => (typeof c.license === "string" ? c.license : c.license[locale]);
+---
+
+<BaseLayout locale={locale} title={t("heading")} description={t("intro")} path={pagePaths.legal} ogImage="home" noindex>
+  <section class="container-site pt-12 md:pt-20 pb-16 md:pb-24 max-w-3xl">
+    <h1 class="heading-1 text-granite">{t("heading")}</h1>
+    <p class="mt-4 text-body leading-relaxed">{t("intro")}</p>
+
+    <h2 id="privacy" class:list={["mt-12", h2]}>{t("privacyHeading")}</h2>
+
+    <h3 class={h3}>{t("controllerHeading")}</h3>
+    <p class="mt-2 text-body leading-relaxed">{t("controllerText")}</p>
+    <ul class="mt-2 text-body leading-relaxed space-y-1">
+      {
+        controllers.map((c) => (
+          <li>
+            <span class="font-medium text-granite">{c.name}</span>:{" "}
+            {c.operator ?? <mark class="bg-amber/30 px-1">{t("controllerPending")}</mark>}
+            {" · "}
+            <a href={telHref(c.phone)} class={link}>{c.phone}</a>
+            {c.email && (
+              <>
+                {" · "}
+                <a href={`mailto:${c.email}`} class={link}>{c.email}</a>
+              </>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      (
+        [
+          ["siteHeading", "siteText"],
+          ["contactHeading", "contactText"],
+          ["stayHeading", "stayText"],
+          ["recipientsHeading", "recipientsText"],
+          ["retentionHeading", "retentionText"],
+          ["rightsHeading", "rightsText"],
+        ] as const
+      ).map(([heading, text]) => (
+        <>
+          <h3 class={h3}>{t(heading)}</h3>
+          <p class="mt-2 text-body leading-relaxed">
+            {pending(t(text)) ? <mark class="bg-amber/30 px-1">{t(text)}</mark> : t(text)}
+          </p>
+        </>
+      ))
+    }
+    <p class="mt-3 text-body leading-relaxed">
+      {t("complainTo")}{" "}
+      <a href={DATA_PROTECTION_AUTHORITY.url} target="_blank" rel="noopener" class={link}>{bareUrl(DATA_PROTECTION_AUTHORITY.url)}</a>
+    </p>
+    <p class="mt-4 text-sm text-muted">{t("updated", { date: updated })}</p>
+
+    <h2 id="complaints" class:list={["mt-12", h2]}>{t("complaintsHeading")}</h2>
+    <p class="mt-3 text-body leading-relaxed">
+      {t("complaintsText")}{" "}
+      <a href={COMPLAINTS_BOOK_URL} target="_blank" rel="noopener" class={link}>{bareUrl(COMPLAINTS_BOOK_URL)}</a>
+    </p>
+
+    <h2 id="disputes" class:list={["mt-12", h2]}>{t("disputesHeading")}</h2>
+    <p class="mt-3 text-body leading-relaxed">{t("disputesText")}</p>
+    <p class="mt-3 text-body leading-relaxed">
+      {t("disputesLocal")}{" "}
+      <a href={national!.url} target="_blank" rel="noopener" class={link}>{bareUrl(national!.url)}</a>
+    </p>
+    <p class="mt-3 text-body leading-relaxed">{t("disputesOthers")}</p>
+    <ul class="mt-2 text-sm text-body leading-relaxed space-y-1">
+      {
+        otherCentres.map((c) => (
+          <li>
+            <span class="font-medium text-granite">{c.code}</span> ({c.area[locale]}) —{" "}
+            <a href={c.url} target="_blank" rel="noopener" class={link}>{bareUrl(c.url)}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-3 text-body leading-relaxed">
+      {t("disputesPortal")}{" "}
+      <a href={CONSUMER_PORTAL_URL} target="_blank" rel="noopener" class={link}>{bareUrl(CONSUMER_PORTAL_URL)}</a>
+    </p>
+
+    <h2 id="credits" class:list={["mt-12", h2]}>{t("creditsHeading")}</h2>
+    <p class="mt-3 text-body leading-relaxed">{t("creditsIntro")}</p>
+    <p class="mt-3 text-body leading-relaxed">
+      {t("removal")} <a href={pageHref(locale, "contacto")} class={link}>{t("removalLink")}</a>.
+    </p>
+
+    <ul class="mt-8 divide-y divide-granite/10 border-y border-granite/10">
+      {
+        credits.map((c, i) => (
+          <li class="flex gap-4 py-5 items-start">
+            <Picture
+              src={thumbs[i]!}
+              alt=""
+              formats={imageFormats}
+              widths={[96, 192]}
+              sizes="96px"
+              class="size-24 shrink-0 rounded-box object-cover"
+            />
+            <div class="text-sm leading-relaxed">
+              <p class="font-medium text-granite text-base">{c.subject[locale]}</p>
+              <p class="text-body">
+                {t("by")}{" "}
+                <a href={c.sourceUrl} target="_blank" rel="noopener" class={link}>{c.author}</a>
+                {" · "}
+                {c.licenseUrl ? (
+                  <a href={c.licenseUrl} target="_blank" rel="noopener" class={link}>{licenseText(c)}</a>
+                ) : (
+                  licenseText(c)
+                )}
+              </p>
+              {c.changes && <p class="text-muted">{c.changes[locale]}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

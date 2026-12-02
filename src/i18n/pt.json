@@ -43,7 +43,11 @@
     "copyright": "© {year} Alojamento Montalegre",
     "cookieNotice": "Este site não utiliza cookies. O Google Maps só é carregado se escolher ver um mapa.",
     "reviewsHeading": "Avaliações",
-    "creditsLink": "Créditos das imagens"
+    "creditsLink": "Créditos das imagens",
+    "complaintsBook": "Livro de Reclamações Eletrónico",
+    "privacyLink": "Privacidade",
+    "legalLink": "Informação legal",
+    "disputesLink": "Resolução de litígios"
   },
   "Regiao": {
     "heroHeadline1": "Montalegre e as Terras de Barroso",
@@ -158,12 +162,39 @@
     "petsAllowed": "Bem-vindos",
     "petsNotAllowed": "Não permitidos"
   },
-  "Creditos": {
-    "heading": "Créditos das imagens",
-    "intro": "Algumas fotografias deste site são dos autores e entidades indicados abaixo, a maioria usadas ao abrigo de licenças Creative Commons. As restantes são nossas.",
+  "Legal": {
+    "heading": "Informação legal",
+    "intro": "Privacidade, livro de reclamações, resolução de litígios de consumo e créditos das fotografias deste site.",
     "by": "Fotografia de",
     "removal": "Se reconhecer aqui uma fotografia sua e preferir que seja retirada,",
-    "removalLink": "entre em contacto connosco"
+    "removalLink": "entre em contacto connosco",
+    "complaintsHeading": "Livro de Reclamações",
+    "complaintsText": "Pode apresentar uma reclamação no Livro de Reclamações Eletrónico, a plataforma digital da Direção-Geral do Consumidor:",
+    "disputesHeading": "Resolução de litígios",
+    "disputesText": "Em caso de litígio de consumo, pode recorrer a uma entidade de resolução alternativa de litígios. Os litígios de consumo até 5000 € estão sujeitos a arbitragem necessária sempre que o consumidor assim o escolha (Lei n.º 144/2015 e Lei n.º 63/2019).",
+    "disputesLocal": "Montalegre não tem centro de arbitragem regional, pelo que o centro competente é o centro nacional, CNIACC — Centro Nacional de Informação e Arbitragem de Conflitos de Consumo:",
+    "disputesOthers": "Outros centros de arbitragem de conflitos de consumo:",
+    "disputesPortal": "Mais informação no Portal do Consumidor:",
+    "creditsHeading": "Créditos das imagens",
+    "creditsIntro": "Algumas fotografias deste site são dos autores e entidades indicados abaixo, a maioria usadas ao abrigo de licenças Creative Commons. As restantes são nossas.",
+    "privacyHeading": "Privacidade",
+    "controllerHeading": "Quem é responsável",
+    "controllerText": "Cada casa é responsável pelos dados dos seus hóspedes e pedidos de reserva:",
+    "controllerPending": "[A confirmar: titular do registo de Alojamento Local]",
+    "siteHeading": "O que este site recolhe",
+    "siteText": "Este site não tem formulários que nos enviem dados, não usa cookies e não conta visitas. Para lhe mostrar as páginas e proteger o site contra abusos, a empresa que o aloja, a Cloudflare, Inc., trata o endereço IP de quem o visita, como acontece em qualquer site.",
+    "contactHeading": "Quando nos contacta",
+    "contactText": "Se nos contactar por WhatsApp ou por telefone, recebemos o seu nome, o seu número de telefone e o que nos disser (datas, número de pessoas, pedidos). Usamo-los para lhe responder e para gerir a sua reserva. O pedido de disponibilidade da Casa do Moinho apenas prepara uma mensagem no WhatsApp: nada é enviado para este site.",
+    "stayHeading": "Durante a estadia",
+    "stayText": "No check-in, pedimos um documento de identificação. A lei portuguesa obriga os alojamentos a comunicar às autoridades a estadia de hóspedes estrangeiros; usamos esses dados apenas para isso.",
+    "recipientsHeading": "Quem recebe os seus dados",
+    "recipientsText": "Só a casa onde fica. A Cloudflare aloja o site e está certificada no quadro de proteção de dados UE–EUA (Data Privacy Framework). Se usar o WhatsApp ou abrir um mapa, os seus dados passam pelo WhatsApp (Meta) ou pelo Google, que aplicam as suas próprias políticas de privacidade. Nunca vendemos os seus dados nem os usamos para publicidade.",
+    "retentionHeading": "Durante quanto tempo",
+    "retentionText": "Guardamos as mensagens e os dados das reservas enquanto forem necessários para tratar da reserva e da estadia e para responder a eventuais pedidos ou reclamações. Os dados que a lei nos obriga a guardar, como os da faturação e do registo de hóspedes, são conservados pelos prazos legais. Se quiser que apaguemos as suas mensagens mais cedo, basta pedir.",
+    "rightsHeading": "Os seus direitos",
+    "rightsText": "Pode pedir para ver, corrigir ou apagar os seus dados, limitar ou opor-se ao seu uso, ou recebê-los num formato reutilizável. Basta contactar a casa em causa, pelos contactos acima.",
+    "complainTo": "Pode também apresentar reclamação à Comissão Nacional de Proteção de Dados:",
+    "updated": "Última atualização: {date}."
   },
   "Map": {
     "load": "Mostrar mapa",

@@ -10,7 +10,7 @@ import { faq } from "@/data/faq";
 import { seo } from "@/data/seo";
 import { localeParams, pageHref, useTranslations, type Locale } from "@/i18n";
 import { resolveImage } from "@/lib/images";
-import { faqPage, website } from "@/lib/schema";
+import { website } from "@/lib/schema";
 
 export const getStaticPaths = localeParams;
 
@@ -26,7 +26,7 @@ const heroImage = await resolveImage("/images/casa-do-moinho/1.jpg");
   description={seo.home.description[locale]}
   path=""
   ogImage="home"
-  jsonLd={[website(locale), faqPage(faq, locale)]}
+  jsonLd={[website(locale)]}
 >
   <PageHero
     image={heroImage}

@@ -21,7 +21,7 @@ export function localeParams() {
 export const pagePaths = {
   regiao: { pt: "/regiao", en: "/region" },
   contacto: { pt: "/contacto", en: "/contact" },
-  creditos: { pt: "/creditos", en: "/credits" },
+  legal: { pt: "/legal", en: "/legal" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type Page = keyof typeof pagePaths;

@@ -43,7 +43,11 @@
     "copyright": "© {year} Alojamento Montalegre",
     "cookieNotice": "This site doesn't use cookies. Google Maps only loads if you choose to view a map.",
     "reviewsHeading": "Reviews",
-    "creditsLink": "Image credits"
+    "creditsLink": "Image credits",
+    "complaintsBook": "Electronic complaints book (Livro de Reclamações)",
+    "privacyLink": "Privacy",
+    "legalLink": "Legal information",
+    "disputesLink": "Dispute resolution"
   },
   "Regiao": {
     "heroHeadline1": "Montalegre and the Barroso Highlands",
@@ -158,12 +162,39 @@
     "petsAllowed": "Welcome",
     "petsNotAllowed": "Not allowed"
   },
-  "Creditos": {
-    "heading": "Image credits",
-    "intro": "Some photos on this site are by the photographers and organisations listed below, most of them used under Creative Commons licences. The rest are our own.",
+  "Legal": {
+    "heading": "Legal information",
+    "intro": "Privacy, complaints book, consumer dispute resolution and credits for the photos on this site.",
     "by": "Photo by",
     "removal": "If you recognise one of your photographs here and would like it removed,",
-    "removalLink": "please get in touch"
+    "removalLink": "please get in touch",
+    "complaintsHeading": "Complaints book",
+    "complaintsText": "You can file a complaint in Portugal's electronic complaints book (Livro de Reclamações Eletrónico), the online platform of the Directorate-General for Consumers:",
+    "disputesHeading": "Dispute resolution",
+    "disputesText": "If you have a consumer dispute with us, you can turn to an alternative dispute resolution body. Consumer disputes up to €5,000 go to arbitration whenever the consumer chooses it, and the business is bound by that choice (Portuguese Laws 144/2015 and 63/2019).",
+    "disputesLocal": "Montalegre has no regional arbitration centre, so the competent centre is the national one, CNIACC (National Centre for Information and Arbitration of Consumer Disputes):",
+    "disputesOthers": "Other consumer arbitration centres:",
+    "disputesPortal": "More information on the Consumer Portal:",
+    "creditsHeading": "Image credits",
+    "creditsIntro": "Some photos on this site are by the photographers and organisations listed below, most of them used under Creative Commons licences. The rest are our own.",
+    "privacyHeading": "Privacy",
+    "controllerHeading": "Who is responsible",
+    "controllerText": "Each house is responsible for its own guests' data and booking requests:",
+    "controllerPending": "[To confirm: holder of the Alojamento Local registration]",
+    "siteHeading": "What this site collects",
+    "siteText": "This site has no forms that send us data, uses no cookies and doesn't count visits. To show you its pages and protect the site from abuse, the company that hosts it, Cloudflare, Inc., processes visitors' IP addresses, as with any website.",
+    "contactHeading": "When you contact us",
+    "contactText": "If you contact us by WhatsApp or phone, we receive your name, your phone number and what you tell us (dates, number of guests, requests). We use them to reply and to manage your booking. Casa do Moinho's availability request only prepares a WhatsApp message: nothing is sent to this site.",
+    "stayHeading": "During your stay",
+    "stayText": "At check-in, we ask for an ID document. Portuguese law requires accommodation to report foreign guests' stays to the authorities; we use those details only for that.",
+    "recipientsHeading": "Who receives your details",
+    "recipientsText": "Only the house you stay at. Cloudflare hosts the site and is certified under the EU–US Data Privacy Framework. If you use WhatsApp or open a map, your details pass through WhatsApp (Meta) or Google, which apply their own privacy policies. Your details are never sold or used for advertising.",
+    "retentionHeading": "How long",
+    "retentionText": "We keep messages and booking details for as long as we need them to handle your booking and stay, and to answer any request or complaint. Details the law requires us to keep, such as invoices and guest registration, are kept for the legal periods. If you'd like us to delete your messages sooner, just ask.",
+    "rightsHeading": "Your rights",
+    "rightsText": "You can ask to see, correct or delete your details, to limit or object to their use, or to receive them in a reusable format. Just contact the house concerned, using the details above.",
+    "complainTo": "You can also complain to the Portuguese data protection authority (CNPD):",
+    "updated": "Last updated: {date}."
   },
   "Map": {
     "load": "Show map",

@@ -1,4 +1,3 @@
-import type { FAQItem } from "@/types/faq";
 import type { Property } from "@/types/property";
 import { htmlLang, type Locale } from "@/i18n";
 import { absoluteUrl } from "./links";
@@ -16,18 +15,6 @@ export function breadcrumbs(locale: Locale, trail: Crumb[] = []) {
       position: i + 1,
       name: item.name,
       item: absoluteUrl(`/${locale}${item.path}`),
-    })),
-  };
-}
-
-export function faqPage(items: FAQItem[], locale: Locale) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.question[locale],
-      acceptedAnswer: { "@type": "Answer", text: item.answer[locale] },
     })),
   };
 }

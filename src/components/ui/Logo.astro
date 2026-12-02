@@ -18,5 +18,6 @@ const { variant = "dark", class: className, loading = "eager" } = Astro.props;
   densities={[1, 2]}
   format="webp"
   loading={loading}
+  style={`aspect-ratio: ${logo.width} / ${logo.height}`}
   class:list={["w-auto", className, variant === "light" && "brightness-0 invert"]}
 />
