@@ -200,9 +200,9 @@ export const properties: Property[] = [
       en: "Rooms at the foot of Montalegre castle",
     },
     description: {
-      pt: "A Casa de Campo O Castelo fica no Terreiro do Açougue, no centro histórico de Montalegre, ao pé do castelo medieval. Não há casa mais perto dele: sai-se à porta e as muralhas estão ali à frente.\n\nTem quatro quartos, para até oito pessoas no total. Reserve um quarto para uma escapadinha a dois, ou vários para a família ou um grupo de amigos. Daqui faz-se a vila a pé: o castelo, a Igreja de Santa Maria do Castelo e as tascas ficam a poucos passos, e o carro fica no estacionamento gratuito até ao dia de ir ao Parque Nacional, à Serra do Larouco ou ao Alto Rabagão.\n\nÉ também a escolha certa para a Feira do Fumeiro ou uma sexta-feira 13: está no meio da festa e, quando a noite acabar, a cama fica a dois passos.",
+      pt: "A Casa de Campo O Castelo fica no Terreiro do Açougue, no centro histórico de Montalegre, ao pé do castelo medieval. Fica mesmo encostada ao castelo: sai-se à porta e as muralhas estão ali à frente.\n\nTem quatro quartos, para até oito pessoas no total. Reserve um quarto para uma escapadinha a dois, ou vários para a família ou um grupo de amigos. Daqui faz-se a vila a pé: o castelo, a Igreja de Santa Maria do Castelo e as tascas ficam a poucos passos, e o carro fica no estacionamento gratuito até ao dia de ir ao Parque Nacional, à Serra do Larouco ou ao Alto Rabagão.\n\nÉ também a escolha certa para a Feira do Fumeiro ou uma sexta-feira 13: está no meio da festa e, quando a noite acabar, a cama fica a dois passos.",
 
-      en: "Casa de Campo O Castelo stands on Terreiro do Açougue, in Montalegre's old town, at the foot of the medieval castle. No house is closer to it: step out of the door and the walls are right in front of you.\n\nIt has four rooms, sleeping up to eight in total. Book one for a short break for two, or several for a family or a group of friends. From here you can walk the whole town: the castle, the Church of Santa Maria do Castelo and the tascas are a few steps away, and the car stays in the free parking until the day you head out to the National Park, Serra do Larouco or Alto Rabagão.\n\nIt's also the place to stay for the Fumeiro Fair or a Friday the 13th: you're in the middle of it all, and when the night is over, bed is a few steps away.",
+      en: "Casa de Campo O Castelo stands on Terreiro do Açougue, in Montalegre's old town, at the foot of the medieval castle. It stands right up against the castle: step out of the door and the walls are right in front of you.\n\nIt has four rooms, sleeping up to eight in total. Book one for a short break for two, or several for a family or a group of friends. From here you can walk the whole town: the castle, the Church of Santa Maria do Castelo and the tascas are a few steps away, and the car stays in the free parking until the day you head out to the National Park, Serra do Larouco or Alto Rabagão.\n\nIt's also the place to stay for the Fumeiro Fair or a Friday the 13th: you're in the middle of it all, and when the night is over, bed is a few steps away.",
     },
     capacity: 8,
     rooms: 4,
@@ -276,13 +276,14 @@ export const properties: Property[] = [
           rating: 5,
         },
         {
-          author: "Claudia",
+          // Google, 2026-11 (checked on the profile 2026-12-02)
+          author: "Catarina P.",
           text: {
-            pt: "Muito acolhedor, e os quartos são mesmo bonitos e quentes, em estilo de montanha. Recomendo pela bela vista sobre a vila e por ficar mesmo encostado ao castelo. Também se pode jantar lá dentro, no pequeno restaurante de pratos típicos.",
-            en: "Very welcoming, and the rooms are really lovely and warm, in a mountain style. Recommended for the beautiful view over the town and for being right up against the castle. You can also have dinner inside, at the little restaurant serving local dishes.",
+            pt: "Quarto muito limpo e cheiroso, pequeno almoço muito bom com compota de abóbora caseira.",
+            en: "A very clean, fresh-smelling room, and a very good breakfast with homemade pumpkin jam.",
           },
-          platform: "TripAdvisor",
-          rating: 4,
+          platform: "Google",
+          rating: 5,
         },
         {
           author: "Rui M.",
