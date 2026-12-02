@@ -72,8 +72,10 @@ const linkClass = (active: boolean) =>
           />
         </a>
         <div
-          class="absolute top-full left-1/2 -translate-x-1/2 pt-4.5 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity"
+          class="absolute top-full left-1/2 -translate-x-1/2 translate-y-1.5 pt-4.5 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-[opacity,translate,visibility] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
         >
+          <!-- Opens with a 6px upward drift into place; "visibility" is in the transition so the
+               fade-out plays before the menu turns invisible -->
           <div class="bg-fog border border-granite/15 shadow-lg rounded-box overflow-hidden w-max min-w-[220px]">
             {
               properties.map((property) => {
@@ -171,7 +173,8 @@ const linkClass = (active: boolean) =>
     <a href={home} class="font-serif text-4xl py-3 border-b border-white/10">
       {t("inicio")}
     </a>
-    <details class="group border-b border-white/10">
+    <!-- "accordion" (global.css): the houses slide open and closed, like the FAQ answers -->
+    <details class="accordion group border-b border-white/10">
       <summary
         class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between font-serif text-4xl py-3"
       >
