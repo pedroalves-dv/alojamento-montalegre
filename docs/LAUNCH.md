@@ -319,6 +319,10 @@ Run through this before announcing the live domain publicly:
 - [x] Cookie notice in footer is accurate (no cookies; Google Maps only on click)
 
 ### Technical
+- [x] Security review (2026-12-02): static site, no third-party scripts, the WhatsApp form only opens the
+  visitor's own app (nothing to spam through), headers live, no secrets in git. Build tools updated;
+  `npm audit`: 0 (`ws` overridden to 8.23 for wrangler's dev server).
+- [ ] Tabled: 2FA on our Cloudflare, GitHub and OVH accounts; OVH transfer lock on the `.pt`.
 - [ ] Domain connected, SSL green (`https://`)
 - [ ] `ALLOW_INDEXING=true` set as a Worker build variable, after the domain is live
 - [ ] `npm run build` passes with no errors
