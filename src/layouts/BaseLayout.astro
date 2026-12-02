@@ -83,6 +83,20 @@ const ogImageUrl = absoluteUrl(`/og/${locale}/${ogImage}.jpg`);
     <Font cssVariable="--font-stack-local" preload />
 
     {jsonLd.length > 0 && <JsonLd data={jsonLd} />}
+    <!-- Prerender the other language's page as soon as someone reaches for the language toggle
+         (hover on a computer, touch on a phone), so the switch is instant. Ignored where unsupported -->
+    <script type="speculationrules" is:inline>
+      { "prerender": [{ "where": { "selector_matches": "a[data-locale-switch]" }, "eagerness": "moderate" }] }
+    </script>
+    <!-- A language switch should feel like the text changing in place: skip the cross-page fade
+         for it (LocaleToggle sets the flag; the restore script at the end of <body> reads it) -->
+    <script is:inline>
+      addEventListener("pagereveal", (e) => {
+        if (e.viewTransition && (window.__localeSwitch || sessionStorage.getItem("locale-switch"))) {
+          e.viewTransition.skipTransition();
+        }
+      });
+    </script>
   </head>
   <body class="min-h-svh flex flex-col">
     <a
@@ -96,6 +110,31 @@ const ogImageUrl = absoluteUrl(`/og/${locale}/${ogImage}.jpg`);
       <slot />
     </main>
     <Footer locale={locale} />
-
+    <!-- After a language switch: back to the same point on the page and, if the switch was made in
+         the phone menu, the menu open again. Inline and last, so it runs before the first paint -->
+    <script is:inline>
+      const restoreLocaleSwitch = () => {
+        const saved = sessionStorage.getItem("locale-switch");
+        if (!saved) return;
+        sessionStorage.removeItem("locale-switch");
+        window.__localeSwitch = true;
+        const { path, y, menu } = JSON.parse(saved);
+        const clean = (p) => p.replace(/\.html$/, "").replace(/\/$/, "");
+        if (clean(location.pathname) !== clean(path)) return;
+        const scrollable = document.documentElement.scrollHeight - innerHeight;
+        window.scrollTo({ top: Math.round(y * scrollable), behavior: "instant" });
+        const drawer = document.getElementById("mobile-menu");
+        if (menu && drawer && matchMedia("(max-width: 767.98px)").matches) {
+          drawer.showModal();
+          drawer.focus();
+        }
+      };
+      // A prerendered page runs this before the switch even happens: wait until it's shown
+      if (document.prerendering) {
+        document.addEventListener("prerenderingchange", restoreLocaleSwitch, { once: true });
+      } else {
+        restoreLocaleSwitch();
+      }
+    </script>
   </body>
 </html>

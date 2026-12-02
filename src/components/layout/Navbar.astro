@@ -92,15 +92,19 @@ const linkClass = (active: boolean) =>
     </nav>
 
     <div class="flex items-center gap-2.5 md:gap-6">
-      <!-- Desktop: the contact page as a call to action (it shows the email, phones and WhatsApp) -->
+      <!-- Desktop: the contact page as a call to action (it shows the email, phones and WhatsApp).
+           Solid black like the phone header's WhatsApp pill: black = "contact us" on every screen -->
       <a
         href={contactHref}
-        class="hidden md:inline-flex btn-secondary text-sm px-5 py-2"
+        class="hidden md:inline-flex btn bg-black text-fog hover:bg-granite focus-visible:outline-black text-sm px-5 py-2"
         aria-current={isContact ? "page" : undefined}
       >
         {t("contacto")}
       </a>
-      <LocaleToggle locale={locale} class="hidden md:flex text-granite" />
+      <!-- Desktop only. Hidden by a wrapper: the toggle's own inline-flex would override "hidden" -->
+      <div class="hidden md:block">
+        <LocaleToggle locale={locale} />
+      </div>
       <!-- Phones: WhatsApp one tap away on every page. Solid black like the logo, so contact is the
            first thing the eye finds; the Menu pill beside it stays tinted -->
       <a
@@ -120,10 +124,13 @@ const linkClass = (active: boolean) =>
   </div>
 </header>
 
-<!-- Mobile drawer: a modal <dialog> gives focus trapping, Esc and inert background for free -->
+<!-- Mobile drawer: a modal <dialog> gives focus trapping, Esc and inert background for free.
+     On open the script focuses the panel itself (tabindex -1), not the "Fechar" button, so no
+     focus ring appears after a tap; Tab still reaches every control -->
 <dialog
   id="mobile-menu"
-  class="md:hidden m-0 p-0 w-full max-w-none h-dvh max-h-none bg-granite text-fog open:flex flex-col"
+  tabindex="-1"
+  class="md:hidden outline-none m-0 p-0 w-full max-w-none h-dvh max-h-none bg-granite text-fog open:flex flex-col"
   aria-label={t("menu")}
 >
   <div class="flex items-center justify-between px-4 h-[var(--navbar-height)] shrink-0">
@@ -173,7 +180,7 @@ const linkClass = (active: boolean) =>
   </nav>
 
   <div class="px-6 pb-10 pt-6">
-    <LocaleToggle locale={locale} size="lg" />
+    <LocaleToggle locale={locale} size="lg" tone="dark" />
   </div>
 </dialog>
 
@@ -185,7 +192,10 @@ const linkClass = (active: boolean) =>
   window.addEventListener("scroll", updateHeader, { passive: true });
 
   const menu = document.getElementById("mobile-menu") as HTMLDialogElement;
-  document.querySelector("[data-menu-open]")?.addEventListener("click", () => menu.showModal());
+  document.querySelector("[data-menu-open]")?.addEventListener("click", () => {
+    menu.showModal();
+    menu.focus(); // the panel, not the first button: no focus ring after a tap
+  });
   document.querySelector("[data-menu-close]")?.addEventListener("click", () => menu.close());
   // Close after following an in-page link (e.g. /pt#casas while on /pt)
   menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.close()));
