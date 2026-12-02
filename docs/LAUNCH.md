@@ -43,6 +43,20 @@ CLS 0. Re-run Lighthouse and the validator after the new photos go in.
 - `/` → `/pt` is now a 301. Hreflang lives in each page's `<head>` only, not the sitemap.
 - Still to do with the new photos: alt text and descriptive file names for every photo.
 
+**Design and copy polish ✅ (2026-12-02):**
+- Desktop nav: exactly one current item (Casas only on the two house pages), on a pale green
+  pill that slides to the new item between pages (CSS view transition, no JS). Hover shows a
+  fainter pill.
+- Menus: the phone menu's Casas list slides open (same as the FAQ); the desktop Casas dropdown
+  drifts up as it opens and now fades out on close. All off with reduced motion.
+- Text wrapping: small headings balanced, paragraphs avoid one-word last lines.
+- Titles: Gerês in the English home title ("Holiday House & Rooms near Gerês"); Portuguese
+  titles and headings in sentence case; every title is "page | Alojamento Montalegre".
+- The "reply within 24 hours" promise is gone everywhere until the owners confirm a reply time
+  (question in `docs/private/owner-questions.md`).
+- Tried and dropped: sections fading up on scroll, blurred photo previews, a new 404 page, an
+  inverted language toggle, and the logo mark as favicon (unreadable at 16px; the house icon stays).
+
 ---
 
 ## Phase 1 — Code polish ✅ (done in the Astro port, 2026-10-20)
