@@ -285,7 +285,7 @@ Indexing stays off until all of this is done.
   says 15:00–23:30 / until 10:00). No pets and no smoking are right on both. Message drafted 2026-12-02.
 - [ ] Moinho liability insurance: he has a policy; add it to the AL registration (RNAL shows
   "Sem informação"). Nothing needed on the site.
-- [ ] O Castelo (aunt): deposit on direct bookings? ID / SIBA?
+- [ ] O Castelo: open questions for the owner in `docs/private/owner-questions.md`.
 - [ ] Re-check both Booking.com and Google scores in `properties.ts` before launch and each January
   (they're typed in by hand).
 

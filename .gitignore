@@ -41,3 +41,6 @@ yarn-error.log*
 
 # legal scans: personal data (taxpayer numbers, emails), never commit — the repo is public
 /docs/legal/private/
+
+# notes about the owners: names, open questions, compliance gaps; never commit — the repo is public
+/docs/private/
