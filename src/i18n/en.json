@@ -13,7 +13,7 @@
     "regionCta": "Things to do in Montalegre",
     "faqHeading": "FAQ",
     "whatsappHeading": "Get in touch",
-    "whatsappBody": "Call us or send a WhatsApp message with your dates and the number of guests. We reply within 24 hours.",
+    "whatsappBody": "Call us or send a WhatsApp message with your dates and the number of guests.",
     "whatsappButton": "Message us on WhatsApp",
     "propertyCardCtaRooms": "View rooms",
     "propertyGuestRooms": "{count} rooms"
@@ -106,7 +106,6 @@
   "Contacto": {
     "heading": "Get in Touch",
     "subheading": "Book directly.",
-    "responseNote": "We respond within 24 hours.",
     "whatsappButton": "WhatsApp",
     "googleProfile": "View on Google",
     "emailHeading": "General questions",
@@ -123,7 +122,7 @@
     "amenitiesHeading": "Amenities",
     "locationHeading": "Location",
     "bookingHeading": "Book this house",
-    "bookingDirectNote": "Contact us via WhatsApp or phone. We'll respond within 24 hours.",
+    "bookingDirectNote": "Contact us via WhatsApp or phone.",
     "bookingPhoneNote": "Bookings by phone, directly with the house.",
     "reviewsLabel": "reviews",
     "inHouseLabel": "In-house",

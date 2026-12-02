@@ -89,8 +89,8 @@ export const seo: {
         en: "Get in Touch",
       },
       subline: {
-        pt: "Reserva direta · Resposta em 24h",
-        en: "Direct booking · Reply within 24h",
+        pt: "Reserva direta · WhatsApp e telefone",
+        en: "Direct booking · WhatsApp and phone",
       },
     },
   },

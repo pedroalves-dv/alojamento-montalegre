@@ -13,7 +13,7 @@
     "regionCta": "O que fazer em Montalegre",
     "faqHeading": "Perguntas frequentes",
     "whatsappHeading": "Fale connosco",
-    "whatsappBody": "Ligue-nos ou envie uma mensagem pelo WhatsApp com as datas e o número de pessoas. Respondemos em menos de 24 horas.",
+    "whatsappBody": "Ligue-nos ou envie uma mensagem pelo WhatsApp com as datas e o número de pessoas.",
     "whatsappButton": "WhatsApp",
     "propertyCardCtaRooms": "Ver quartos",
     "propertyGuestRooms": "{count} quartos"
@@ -106,7 +106,6 @@
   "Contacto": {
     "heading": "Fale connosco",
     "subheading": "Reserve diretamente.",
-    "responseNote": "Respondemos em menos de 24 horas.",
     "whatsappButton": "WhatsApp",
     "googleProfile": "Ver no Google",
     "emailHeading": "Perguntas gerais",
@@ -123,7 +122,7 @@
     "amenitiesHeading": "Comodidades",
     "locationHeading": "Localização",
     "bookingHeading": "Reservar esta casa",
-    "bookingDirectNote": "Contacte-nos pelo WhatsApp ou telefone. Respondemos em menos de 24 horas.",
+    "bookingDirectNote": "Contacte-nos pelo WhatsApp ou telefone.",
     "bookingPhoneNote": "Reservas por telefone, diretamente com a casa.",
     "reviewsLabel": "avaliações",
     "inHouseLabel": "No edifício",
