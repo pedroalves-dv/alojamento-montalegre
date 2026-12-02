@@ -24,6 +24,9 @@ const isContact = pathname.startsWith(contactHref);
 // The phone menu keeps Contacto in the list (on desktop it's the button on the right)
 const menuLinks = [...otherLinks, { key: "contacto", href: contactHref }] as const;
 
+// The Menu pill: a pale green tint, no border, text in the logo's black
+const tinted = "btn bg-forest/12 text-black hover:bg-forest/20 focus-visible:outline-forest";
+
 const linkClass = (active: boolean) =>
   `font-medium tracking-wide text-granite transition-opacity ${active ? "opacity-100" : "opacity-70 hover:opacity-100"}`;
 ---
@@ -98,12 +101,20 @@ const linkClass = (active: boolean) =>
         {t("contacto")}
       </a>
       <LocaleToggle locale={locale} class="hidden md:flex text-granite" />
-      <!-- Phones: WhatsApp one tap away on every page, next to the menu -->
-      <a href={whatsappHref()} target="_blank" rel="noopener" class="md:hidden p-[11px] text-granite" aria-label="WhatsApp">
-        <Icon name="whatsapp" size={28} />
+      <!-- Phones: WhatsApp one tap away on every page. Solid black like the logo, so contact is the
+           first thing the eye finds; the Menu pill beside it stays tinted -->
+      <a
+        href={whatsappHref()}
+        target="_blank"
+        rel="noopener"
+        class="md:hidden btn w-15 h-11 p-0 bg-black text-fog hover:bg-granite focus-visible:outline-black"
+        aria-label="WhatsApp"
+      >
+        <Icon name="whatsapp" size={22} />
       </a>
-      <button type="button" class="md:hidden p-[11px] -mr-[11px] text-granite" aria-label={t("menu")} data-menu-open>
-        <Icon name="menu" size={28} />
+      <!-- A worded pill rather than a hamburger icon: "Menu" is the same word in PT and EN -->
+      <button type="button" class:list={["md:hidden min-h-11 px-5 py-0 text-sm", tinted]} data-menu-open>
+        {t("menu")}
       </button>
     </div>
   </div>
@@ -117,8 +128,13 @@ const linkClass = (active: boolean) =>
 >
   <div class="flex items-center justify-between px-4 h-[var(--navbar-height)] shrink-0">
     <Logo variant="light" class="h-8" loading="lazy" />
-    <button type="button" class="p-[11px] -mr-[11px]" aria-label={t("close")} data-menu-close>
-      <Icon name="close" size={28} />
+    <!-- Same place and shape as the "Menu" pill, tinted for the dark menu -->
+    <button
+      type="button"
+      class="btn min-h-11 px-5 py-0 text-sm bg-white/12 text-white hover:bg-white/20 focus-visible:outline-white"
+      data-menu-close
+    >
+      {t("close")}
     </button>
   </div>
 
