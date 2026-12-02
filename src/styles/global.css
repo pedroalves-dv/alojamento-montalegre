@@ -72,6 +72,22 @@
   ::view-transition-new(root) {
     animation-duration: 180ms;
   }
+  /* The desktop nav's pill slides from the old page's item to the new one's */
+  ::view-transition-group(nav-pill) {
+    animation-duration: 340ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* Desktop nav: the pale green pill behind the current page's item. One per page, so it can carry a
+   view-transition-name; it sits behind the word (the link is "isolate") */
+.nav-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-forest) 12%, transparent);
+  view-transition-name: nav-pill;
 }
 
 /* FAQ accordion: the answer slides open and closed, CSS only. Browsers without ::details-content

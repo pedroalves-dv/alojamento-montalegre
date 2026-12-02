@@ -17,7 +17,8 @@ const pathname = cleanPath(Astro.url.pathname);
 
 const home = `/${locale}`;
 const isHome = pathname === home;
-const isCasasActive = isHome || properties.some((p) => pathname === `${home}/${p.slug}`);
+// Casas is current only on a house page (it links to the home page's #casas section)
+const isCasasActive = properties.some((p) => pathname === `${home}/${p.slug}`);
 const otherLinks = [{ key: "regiao", href: pageHref(locale, "regiao") }] as const;
 const contactHref = pageHref(locale, "contacto");
 const isContact = pathname.startsWith(contactHref);
@@ -27,8 +28,10 @@ const menuLinks = [...otherLinks, { key: "contacto", href: contactHref }] as con
 // The Menu pill: a pale green tint, no border, text in the logo's black
 const tinted = "btn bg-forest/12 text-black hover:bg-forest/20 focus-visible:outline-forest";
 
+// Desktop nav items: the current page sits on a pale green pill (the navigation tint); the others
+// are at 70% and get a fainter tint of the same pill on hover
 const linkClass = (active: boolean) =>
-  `font-medium tracking-wide text-granite transition-opacity ${active ? "opacity-100" : "opacity-70 hover:opacity-100"}`;
+  `relative isolate rounded-full px-3.5 py-1.5 font-medium tracking-wide text-granite transition-[opacity,background-color] duration-200 ${active ? "" : "opacity-70 hover:opacity-100 hover:bg-forest/6"}`;
 ---
 
 <header
@@ -42,14 +45,25 @@ const linkClass = (active: boolean) =>
     </a>
 
     <!-- Desktop nav -->
-    <nav class="hidden md:flex items-center gap-10" aria-label={t("navLabel")}>
+    <!-- gap-3 + each item's px-3.5 keeps the words 40px apart, as before the pills -->
+    <nav class="hidden md:flex items-center gap-3" aria-label={t("navLabel")}>
       <a href={home} class={linkClass(isHome)} aria-current={isHome ? "page" : undefined}>
+        {isHome && <span class="nav-pill" aria-hidden="true" />}
         {t("inicio")}
       </a>
 
       <!-- Casas: opens on hover and on keyboard focus -->
       <div class="relative group">
-        <a href={`${home}#casas`} class:list={["flex items-center gap-1", linkClass(isCasasActive)]}>
+        <a
+          href={`${home}#casas`}
+          class:list={[
+            "flex items-center gap-1",
+            linkClass(isCasasActive),
+            !isCasasActive && "group-hover:opacity-100 group-hover:bg-forest/6 group-focus-within:opacity-100",
+          ]}
+          aria-current={isCasasActive ? "true" : undefined}
+        >
+          {isCasasActive && <span class="nav-pill" aria-hidden="true" />}
           {t("casas")}
           <Icon
             name="chevron-down"
@@ -58,14 +72,20 @@ const linkClass = (active: boolean) =>
           />
         </a>
         <div
-          class="absolute top-full left-1/2 -translate-x-1/2 pt-6 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity"
+          class="absolute top-full left-1/2 -translate-x-1/2 pt-4.5 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity"
         >
           <div class="bg-fog border border-granite/15 shadow-lg rounded-box overflow-hidden w-max min-w-[220px]">
             {
-              properties.map((property) => (
+              properties.map((property) => {
+              const current = pathname === `${home}/${property.slug}`;
+              return (
                 <a
                   href={`${home}/${property.slug}`}
-                  class="flex items-center gap-3 px-5 py-3.5 hover:bg-granite/5 focus-visible:bg-granite/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest transition-colors border-b border-granite/10 last:border-0"
+                  aria-current={current ? "page" : undefined}
+                  class:list={[
+                    "flex items-center gap-3 px-5 py-3.5 hover:bg-granite/5 focus-visible:bg-granite/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-forest transition-colors border-b border-granite/10 last:border-0",
+                    current && "bg-forest/6",
+                  ]}
                 >
                   <Icon name="home" size={26} strokeWidth={1.5} class="shrink-0 text-granite" />
                   <span class="flex flex-col">
@@ -73,8 +93,9 @@ const linkClass = (active: boolean) =>
                     <span class="text-muted text-xs mt-0.5">{property.tagline[locale]}</span>
                   </span>
                 </a>
-              ))
-            }
+              );
+            })
+          }
           </div>
         </div>
       </div>
@@ -84,6 +105,7 @@ const linkClass = (active: boolean) =>
           const active = pathname.startsWith(href);
           return (
             <a href={href} class={linkClass(active)} aria-current={active ? "page" : undefined}>
+              {active && <span class="nav-pill" aria-hidden="true" />}
               {t(key)}
             </a>
           );
