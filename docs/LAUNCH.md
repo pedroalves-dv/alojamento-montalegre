@@ -256,7 +256,8 @@ Indexing stays off until all of this is done.
 **Casa de Campo O Castelo** (4 rooms, 70 €/room/night, no pets: already on the site)
 - [ ] Each room: beds (2 singles, or a double?), view, anything special. Then add a room list to the page.
 - [ ] Photos of each room, the bathrooms, the terrace and the restaurant.
-- [ ] Find the source of `casa-do-castelo/0.jpg` (castle photo, no EXIF): credit it or replace it.
+- [x] `casa-do-castelo/0.jpg` removed (2026-12-02): Google Lens's only exact matches were two Expresso
+  articles (2016, 2019), uncredited, so a press photo we can't license. The house's own `1.jpg` is the cover now.
 
 **Casa do Moinho** (5 rooms, 10 guests)
 - [ ] Bed layout per room. The RNAL register says 5 rooms, 5 beds, 10 guests: one double per room.

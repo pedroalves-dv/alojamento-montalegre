@@ -364,7 +364,6 @@ export const properties: Property[] = [
       },
     },
     images: [
-      "/images/casa-do-castelo/0.jpg",
       "/images/casa-do-castelo/1.jpg",
       "/images/casa-do-castelo/2.jpg",
       "/images/casa-do-castelo/3.jpg",
