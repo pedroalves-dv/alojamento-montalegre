@@ -26,7 +26,7 @@ const label = dark ? "text-white/85" : "text-muted";
 // The light form lives in the narrow desktop sidebar; the dark one is the mobile form too,
 // where text must stay at 16px or iOS zooms in on focus
 const field = [
-  "mt-1 w-full rounded-box border py-2.5",
+  "w-full rounded-box border py-2.5",
   dark ? "px-3 text-base border-white/35 bg-white/10 text-white [color-scheme:dark]" : "px-2 text-sm border-granite/25 bg-white text-granite",
 ];
 ---
@@ -41,21 +41,35 @@ const field = [
     <input type="hidden" name="text" value={message} />
     <label class:list={["text-sm", label]}>
       {t("formCheckin")}
-      <input type="date" id={`${id}-checkin`} data-checkin class:list={field} />
+      <input type="date" id={`${id}-checkin`} data-checkin class:list={["mt-1", field]} />
     </label>
     <label class:list={["text-sm", label]}>
       {t("formCheckout")}
-      <input type="date" id={`${id}-checkout`} data-checkout class:list={field} />
+      <input type="date" id={`${id}-checkout`} data-checkout class:list={["mt-1", field]} />
     </label>
     <label class:list={["col-span-2 text-sm", label]}>
       {t("formGuests")}
-      <input type="number" id={`${id}-guests`} min="1" max={capacity} inputmode="numeric" data-guests class:list={field} />
+      <!-- Our own arrow, inset from the edge (the native one sits flush against the border) -->
+      <span class="relative mt-1 block">
+        <select id={`${id}-guests`} data-guests class:list={[field, "appearance-none pr-10"]}>
+          {Array.from({ length: capacity }, (_, i) => i + 1).map((n) => (
+            <option value={n} selected={n === Math.min(2, capacity)}>
+              {n}
+            </option>
+          ))}
+        </select>
+        <Icon
+          name="chevron-down"
+          size={16}
+          class:list={["pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2", dark ? "text-white/80" : "text-muted"]}
+        />
+      </span>
     </label>
     <button type="submit" class:list={["col-span-2 mt-1 w-full", dark ? "btn-light" : "btn-primary"]}>
       <Icon name="whatsapp" size={18} />
       {t("requestAvailability")}
     </button>
-    <p class:list={["col-span-2 text-xs", dark ? "text-white/70 text-center" : "text-muted"]}>{t("formHint")}</p>
+    <p class:list={["col-span-2 text-sm leading-relaxed", dark ? "text-white/70 text-center" : "text-muted"]}>{t("formHint")}</p>
   </form>
 </availability-request>
 
@@ -68,7 +82,7 @@ const field = [
       const defaultMessage = form.querySelector<HTMLInputElement>("[name=text]")!.value;
       const checkin = form.querySelector<HTMLInputElement>("[data-checkin]")!;
       const checkout = form.querySelector<HTMLInputElement>("[data-checkout]")!;
-      const guests = form.querySelector<HTMLInputElement>("[data-guests]")!;
+      const guests = form.querySelector<HTMLSelectElement>("[data-guests]")!;
       const { lang, name, dates, guests: guestsTemplate } = this.dataset as { lang: string; name: string; dates: string; guests: string };
 
       const day = (value: string) => new Date(`${value}T12:00`);

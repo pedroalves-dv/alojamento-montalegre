@@ -30,7 +30,7 @@
     "homeAriaLabel": "Alojamento Montalegre — início"
   },
   "Footer": {
-    "tagline": "Duas casas em Montalegre, no Barroso.",
+    "tagline": "Onde ficar em Montalegre, nas Terras de Barroso.",
     "navHeading": "Páginas",
     "inicio": "Início",
     "casas": "Casas",
@@ -147,7 +147,7 @@
     "amenitiesShowAll": "Ver todas as comodidades ({count})",
     "locationNearbyHeading": "Localização e arredores",
     "regionLink": "O que fazer em Montalegre",
-    "otherHouseLink": "A nossa outra casa: {name}",
+    "otherHouseLink": "Ver a {name}",
     "descriptionHeadingRooms": "Sobre os quartos",
     "bookingHeadingRooms": "Reservar um quarto",
     "guestRooms": "{count} quartos",

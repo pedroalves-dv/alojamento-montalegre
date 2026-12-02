@@ -30,7 +30,7 @@
     "homeAriaLabel": "Alojamento Montalegre — home"
   },
   "Footer": {
-    "tagline": "Two houses in Montalegre, in the heart of Barroso.",
+    "tagline": "Where to stay in Montalegre, in the Terras de Barroso.",
     "navHeading": "Pages",
     "inicio": "Home",
     "casas": "Houses",
@@ -147,7 +147,7 @@
     "amenitiesShowAll": "Show all {count} amenities",
     "locationNearbyHeading": "Location & nearby",
     "regionLink": "Things to do in Montalegre",
-    "otherHouseLink": "Our other house: {name}",
+    "otherHouseLink": "See {name}",
     "descriptionHeadingRooms": "About the rooms",
     "bookingHeadingRooms": "Book a room",
     "guestRooms": "{count} rooms",

@@ -20,10 +20,16 @@ const year = new Date().getFullYear();
 const linkClass = "self-start text-sm text-fog/75 hover:text-fog transition-colors";
 const headingClass = "text-xs font-semibold tracking-widest uppercase text-fog/55 mb-1";
 
-const reviewLinks = properties.flatMap((p) => [
-  ...(p.booking.url ? [{ href: p.booking.url, name: p.name[locale], site: t("bookingLabel"), brand: "booking" as const }] : []),
-  ...(p.google?.url ? [{ href: p.google.url, name: p.name[locale], site: t("googleLabel"), brand: "google" as const }] : []),
-]);
+// Grouped by house: each house's name, then its review sites
+const reviewGroups = properties
+  .map((p) => ({
+    name: p.name[locale],
+    links: [
+      ...(p.booking.url ? [{ href: p.booking.url, site: t("bookingLabel"), brand: "booking" as const }] : []),
+      ...(p.google?.url ? [{ href: p.google.url, site: t("googleLabel"), brand: "google" as const }] : []),
+    ],
+  }))
+  .filter((g) => g.links.length > 0);
 const licences = properties.filter((p) => p.licenseNumber);
 const legal = pageHref(locale, "legal");
 const legalLinks = [
@@ -70,22 +76,29 @@ const legalLinks = [
         {t("whatsappLabel")}
       </a>
       <p class:list={[headingClass, "mt-4"]}>{t("reviewsHeading")}</p>
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col gap-3">
         {
-          reviewLinks.map(({ href, name, site, brand }) => (
-            <a href={href} target="_blank" rel="noopener" class:list={[linkClass, "flex items-center gap-2"]}>
-              <span
-                class:list={[
-                  "inline-flex size-3.5 items-center justify-center rounded-[3px] text-[8px] font-bold text-white",
-                  brand === "booking" ? "bg-booking" : "bg-google",
-                ]}
-                aria-hidden="true"
-              >
-                {brand === "booking" ? "b." : "G"}
-              </span>
-              {name}
-              <span class="sr-only"> — {site}</span>
-            </a>
+          reviewGroups.map(({ name, links }) => (
+            <div class="flex flex-col gap-1">
+              <p class="text-sm text-fog/90">{name}</p>
+              <div class="flex flex-wrap gap-x-4 gap-y-1">
+                {links.map(({ href, site, brand }) => (
+                  <a href={href} target="_blank" rel="noopener" class:list={[linkClass, "flex items-center gap-1.5"]}>
+                    <span
+                      class:list={[
+                        "inline-flex size-3.5 items-center justify-center rounded-[3px] text-[8px] font-bold text-white",
+                        brand === "booking" ? "bg-booking" : "bg-google",
+                      ]}
+                      aria-hidden="true"
+                    >
+                      {brand === "booking" ? "b." : "G"}
+                    </span>
+                    {site}
+                    <span class="sr-only"> — {name}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
           ))
         }
       </div>
