@@ -83,7 +83,7 @@ export const properties: Property[] = [
     rentedBy: "house",
     currency: "EUR",
     minStay: 2,
-    minStayPeakSeason: 3,
+    minStayPeakSeason: 5, // Booking.com: 5-night minimum in July and August (checked 2026-12-02)
     checkinTime: "16:00–22:00",
     checkoutTime: "08:00–11:00",
     noPartiesNote: null,
@@ -258,7 +258,7 @@ export const properties: Property[] = [
     rentedBy: "room",
     currency: "EUR",
     minStay: 2,
-    minStayPeakSeason: 3,
+    minStayPeakSeason: null,
     checkinTime: "16:00–22:00",
     checkoutTime: "11:00",
     noPartiesNote: null,

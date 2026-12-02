@@ -67,8 +67,8 @@ export const faq: FAQItem[] = [
       en: "What is the minimum stay?",
     },
     answer: {
-      pt: "A estadia mínima é de 2 noites. Em época alta (julho e agosto) e em alguns feriados, passa a 3 noites. Para uma só noite, pergunte-nos: às vezes é possível.",
-      en: "The minimum stay is 2 nights. In peak season (July and August) and on some holidays, it's 3 nights. For a single night, ask us: sometimes it's possible.",
+      pt: "A estadia mínima é de 2 noites nas duas casas. Na Casa do Moinho, em julho e agosto, é de 5 noites.",
+      en: "The minimum stay is 2 nights at both houses. At Casa do Moinho, in July and August, it's 5 nights.",
     },
   },
   {

@@ -265,8 +265,8 @@ Indexing stays off until all of this is done.
 **Casa do Moinho** (5 rooms, 10 guests)
 - [x] Bed layout: 5 double bedrooms, each with its own bathroom (RNAL, Booking.com "5 full beds" and
   Montes de Laboreiro agree). On the page as "5 quartos de casal" (`roomsLabel`).
-- [ ] Address: the register has a street, Rua Porto Escuro, 5470-041 Cambeses do Rio. The site and
-  the Google profile only say "Cambeses do Rio". Align all three.
+- [x] Address: kept as "Cambeses do Rio, Montalegre, 5470-041" (2026-12-02). The register's street
+  (Rua Porto Escuro) isn't how anyone finds the house; the map pin shows the exact spot.
 - [ ] New photos (exterior, every bedroom, bathrooms, kitchen, living room with the fireplace).
 
 **Policies** (João, by phone, 2026-12-02)
@@ -276,6 +276,9 @@ Indexing stays off until all of this is done.
   Booking.com bookings follow the conditions on the booking.
 - [x] Moinho: no pets (site said welcome; fixed), free parking (added to amenities), children welcome,
   no smoking (inside; outside on the veranda is fine). Booking.com score updated to 9.2 (5 reviews).
+- [x] Minimum stay: 2 nights at both houses (Moinho: Booking.com; O Castelo: the aunt's rule, heating);
+  Moinho 5 nights in July and August (Booking.com). João to confirm he wants 5; if not, change
+  Booking.com first, then the site.
 - [ ] Listing fixes, via Montes de Laboreiro – Animação Turística, Lda (they manage the Moinho's
   Booking.com listing and also sell it on montesdelaboreiro.pt): Booking.com: children allowed, free
   parking. Their site: check-in 16:00–22:00 / check-out 08:00–11:00 like Booking.com and ours (theirs
