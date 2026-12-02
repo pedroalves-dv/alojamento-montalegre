@@ -4,6 +4,7 @@ import { cleanPath, pageHref, useTranslations, type Locale } from "@/i18n";
 import Logo from "@/components/ui/Logo.astro";
 import LocaleToggle from "@/components/ui/LocaleToggle.astro";
 import Icon from "@/components/ui/Icon.astro";
+import { whatsappHref } from "@/lib/links";
 
 interface Props {
   locale: Locale;
@@ -17,10 +18,11 @@ const pathname = cleanPath(Astro.url.pathname);
 const home = `/${locale}`;
 const isHome = pathname === home;
 const isCasasActive = isHome || properties.some((p) => pathname === `${home}/${p.slug}`);
-const otherLinks = [
-  { key: "regiao", href: pageHref(locale, "regiao") },
-  { key: "contacto", href: pageHref(locale, "contacto") },
-] as const;
+const otherLinks = [{ key: "regiao", href: pageHref(locale, "regiao") }] as const;
+const contactHref = pageHref(locale, "contacto");
+const isContact = pathname.startsWith(contactHref);
+// The phone menu keeps Contacto in the list (on desktop it's the button on the right)
+const menuLinks = [...otherLinks, { key: "contacto", href: contactHref }] as const;
 
 const linkClass = (active: boolean) =>
   `font-medium tracking-wide text-granite transition-opacity ${active ? "opacity-100" : "opacity-70 hover:opacity-100"}`;
@@ -86,10 +88,22 @@ const linkClass = (active: boolean) =>
       }
     </nav>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-3 md:gap-6">
+      <!-- Desktop: the contact page as a call to action (it shows the email, phones and WhatsApp) -->
+      <a
+        href={contactHref}
+        class="hidden md:inline-flex btn-secondary text-sm px-5 py-2"
+        aria-current={isContact ? "page" : undefined}
+      >
+        {t("contacto")}
+      </a>
       <LocaleToggle locale={locale} class="hidden md:flex text-granite" />
+      <!-- Phones: WhatsApp one tap away on every page, next to the menu -->
+      <a href={whatsappHref()} target="_blank" rel="noopener" class="md:hidden p-[11px] text-granite" aria-label="WhatsApp">
+        <Icon name="whatsapp" size={26} />
+      </a>
       <button type="button" class="md:hidden p-[11px] -mr-[11px] text-granite" aria-label={t("menu")} data-menu-open>
-        <Icon name="menu" size={22} />
+        <Icon name="menu" size={26} />
       </button>
     </div>
   </div>
@@ -104,7 +118,7 @@ const linkClass = (active: boolean) =>
   <div class="flex items-center justify-between px-4 h-[var(--navbar-height)] shrink-0">
     <Logo variant="light" class="h-8" loading="lazy" />
     <button type="button" class="p-[11px] -mr-[11px]" aria-label={t("close")} data-menu-close>
-      <Icon name="close" size={22} />
+      <Icon name="close" size={26} />
     </button>
   </div>
 
@@ -134,7 +148,7 @@ const linkClass = (active: boolean) =>
       </div>
     </details>
     {
-      otherLinks.map(({ key, href }) => (
+      menuLinks.map(({ key, href }) => (
         <a href={href} class="font-serif text-4xl py-3 border-b border-white/10">
           {t(key)}
         </a>

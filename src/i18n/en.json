@@ -105,10 +105,12 @@
   },
   "Contacto": {
     "heading": "Get in Touch",
-    "subheading": "Book directly, no commission.",
+    "subheading": "Book directly.",
     "responseNote": "We respond within 24 hours.",
     "whatsappButton": "WhatsApp",
-    "googleProfile": "View on Google"
+    "googleProfile": "View on Google",
+    "emailHeading": "General questions",
+    "emailText": "Prefer to write? Email us about a booking or anything else."
   },
   "PropertyDetail": {
     "capacity": "{count} guests",

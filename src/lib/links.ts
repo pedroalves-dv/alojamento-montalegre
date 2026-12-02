@@ -9,6 +9,10 @@ export function telHref(phone: string = config.phoneNumber) {
   return `tel:${phone.replace(/\s/g, "")}`;
 }
 
+export function mailHref(email: string = config.email) {
+  return `mailto:${email}`;
+}
+
 export function absoluteUrl(path: string) {
   return new URL(path, config.siteUrl).href;
 }

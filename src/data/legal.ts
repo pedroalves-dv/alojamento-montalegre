@@ -32,7 +32,7 @@ export const DATA_CONTROLLERS: Record<string, string | null> = {
  * the .pt forwards each one to the owner's own inbox (docs/LAUNCH.md, "Email").
  */
 export const PRIVACY_EMAILS: Record<string, string> = {
-  "casa-do-moinho": "moinho@alojamentomontalegre.pt",
+  "casa-do-moinho": "info@alojamentomontalegre.pt",
 };
 
 /** The date of the current legal texts, shown as the privacy notice's last update. */

@@ -87,8 +87,8 @@ export const faq: FAQItem[] = [
       en: "How do I book direct?",
     },
     answer: {
-      pt: "Para a Casa do Moinho, envie-nos uma mensagem pelo WhatsApp ou ligue-nos; para a Casa de Campo O Castelo, ligue para o 276 511 237. Diga-nos as datas, o número de pessoas e, na Casa de Campo O Castelo, quantos quartos. Sem plataformas pelo meio não há comissões, o que às vezes nos permite fazer um preço melhor ou ser mais flexíveis nas datas.",
-      en: "For Casa do Moinho, send us a WhatsApp message or give us a call; for Casa de Campo O Castelo, call +351 276 511 237. Tell us your dates, the number of guests and, for Casa de Campo O Castelo, how many rooms. With no platform in the middle there are no fees, which sometimes lets us offer a better price or more flexible dates.",
+      pt: "Para a Casa do Moinho, envie-nos uma mensagem pelo WhatsApp ou ligue-nos; para a Casa de Campo O Castelo, ligue para o 276 511 237. Diga-nos as datas, o número de pessoas e, na Casa de Campo O Castelo, quantos quartos.",
+      en: "For Casa do Moinho, send us a WhatsApp message or give us a call; for Casa de Campo O Castelo, call +351 276 511 237. Tell us your dates, the number of guests and, for Casa de Campo O Castelo, how many rooms.",
     },
   },
 ];

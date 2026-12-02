@@ -105,10 +105,12 @@
   },
   "Contacto": {
     "heading": "Fale Connosco",
-    "subheading": "Reserve diretamente, sem comissões.",
+    "subheading": "Reserve diretamente.",
     "responseNote": "Respondemos em menos de 24 horas.",
     "whatsappButton": "WhatsApp",
-    "googleProfile": "Ver no Google"
+    "googleProfile": "Ver no Google",
+    "emailHeading": "Perguntas gerais",
+    "emailText": "Prefere escrever? Envie-nos um email para reservas ou qualquer outra questão."
   },
   "PropertyDetail": {
     "capacity": "{count} pessoas",

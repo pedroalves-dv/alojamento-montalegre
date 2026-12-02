@@ -3,7 +3,7 @@ import { config } from "@/config";
 import { properties } from "@/data/properties";
 import { COMPLAINTS_BOOK_BADGE, COMPLAINTS_BOOK_URL } from "@/data/legal";
 import { pageHref, useTranslations, type Locale } from "@/i18n";
-import { telHref, whatsappHref } from "@/lib/links";
+import { mailHref, telHref, whatsappHref } from "@/lib/links";
 import Logo from "@/components/ui/Logo.astro";
 import LocaleToggle from "@/components/ui/LocaleToggle.astro";
 import Icon from "@/components/ui/Icon.astro";
@@ -74,6 +74,11 @@ const legalLinks = [
       <a href={whatsappHref()} target="_blank" rel="noopener" class:list={[linkClass, "flex items-center gap-2"]}>
         <Icon name="whatsapp" size={14} />
         {t("whatsappLabel")}
+      </a>
+      <!-- Written out: on computers without a mail app the link does nothing, so it must be copyable -->
+      <a href={mailHref()} class:list={[linkClass, "flex items-center gap-2 break-all"]}>
+        <Icon name="mail" size={14} />
+        {config.email}
       </a>
       <p class:list={[headingClass, "mt-4"]}>{t("reviewsHeading")}</p>
       <div class="flex flex-col gap-3">

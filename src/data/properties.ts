@@ -172,7 +172,7 @@ export const properties: Property[] = [
       },
       description: {
         pt: "Casa inteira para até 10 pessoas à beira do rio Cávado, a 5 minutos de Montalegre: 5 quartos, lareira, jardim e churrasqueira. Reserve diretamente.",
-        en: "A whole house for up to 10 on the Cávado river, five minutes from Montalegre: 5 bedrooms, fireplace, garden and barbecue. Book direct, no fees.",
+        en: "A whole house for up to 10 on the Cávado river, five minutes from Montalegre: 5 bedrooms, fireplace, garden and barbecue. Book direct.",
       },
     },
     images: [

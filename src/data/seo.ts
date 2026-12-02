@@ -31,7 +31,7 @@ export const seo: {
     },
     description: {
       pt: "Casa do Moinho, casa inteira para 10 à beira do rio Cávado, e Casa de Campo O Castelo, quartos junto ao castelo. Montalegre, perto do Gerês. Reserva direta.",
-      en: "Casa do Moinho, a whole house for 10 on the Cávado river, and Casa de Campo O Castelo, rooms by the castle. Montalegre, near Gerês. Book direct, no fees.",
+      en: "Casa do Moinho, a whole house for 10 on the Cávado river, and Casa de Campo O Castelo, rooms by the castle. Montalegre, near Gerês. Book direct.",
     },
     og: {
       headline: {
@@ -76,8 +76,8 @@ export const seo: {
       en: "Contact and Bookings",
     },
     description: {
-      pt: "Reserve as nossas casas em Montalegre diretamente, sem comissões: Casa do Moinho por WhatsApp ou telefone, Casa de Campo O Castelo por telefone.",
-      en: "Book our houses in Montalegre direct, with no fees: Casa do Moinho by WhatsApp or phone, Casa de Campo O Castelo by phone. We reply within 24 hours.",
+      pt: "Reserve as nossas casas em Montalegre diretamente: Casa do Moinho por WhatsApp ou telefone, Casa de Campo O Castelo por telefone.",
+      en: "Book our houses in Montalegre direct: Casa do Moinho by WhatsApp or phone, Casa de Campo O Castelo by phone. We reply within 24 hours.",
     },
     og: {
       eyebrow: {
@@ -89,8 +89,8 @@ export const seo: {
         en: "Get in Touch",
       },
       subline: {
-        pt: "Reserva direta · Sem comissões · Resposta em 24h",
-        en: "Direct booking · No fees · Reply within 24h",
+        pt: "Reserva direta · Resposta em 24h",
+        en: "Direct booking · Reply within 24h",
       },
     },
   },

@@ -229,11 +229,16 @@ in Maps) and answer every review.
 The site shows no email address on purpose: bookings go by phone / WhatsApp.
 
 **`.pt` (2026-12-02, Cloudflare → Email Routing):**
-- `moinho@alojamentomontalegre.pt` → the Moinho holder's own Gmail (the inbox on the RNAL register). Shown on the legal page for privacy requests. Catch-all off: any other address bounces.
+- `info@alojamentomontalegre.pt` → the Moinho holder's own Gmail (the inbox on the RNAL register): the
+  site's general address (2026-12-02), in the footer, on the contact page and in the privacy notice. João
+  is the site's main contact (also the footer's phone / WhatsApp and the header's WhatsApp button).
+- `moinho@alojamentomontalegre.pt` → the same inbox. It was on the legal page for a few hours on
+  2026-12-02, then replaced by `info@`; kept on so nothing bounces. Delete it in a few months.
+- Catch-all off: any other address bounces.
 - DNS: Cloudflare's 3 MX records, DKIM `cf2024-1._domainkey`, SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`
   (was a null MX and `v=spf1 -all`), `_dmarc` `p=reject` unchanged.
 - [x] João verified the address; routing rule live (2026-12-02).
-- [ ] Test: send a message to `moinho@` from another address (not his Gmail) and ask João if it arrived.
+- [ ] Test: send a message to `info@` from another address (not his Gmail) and ask João if it arrived.
 - [ ] Optional, later: "Send mail as" `moinho@` in his Gmail, with "reply from the same address the
   message was sent to", through an SMTP service that signs DKIM for the .pt (keeps `p=reject`). Not
   through smtp.gmail.com: that needs DMARC relaxed.
@@ -280,10 +285,11 @@ Indexing stays off until all of this is done.
 - [ ] New photos (exterior, every bedroom, bathrooms, kitchen, living room with the fireplace).
 
 **Policies** (João, by phone, 2026-12-02)
-- [x] Cancellation. Booking.com: "partially refundable", paid in full when booking, 50% fee on any
-  cancellation or no-show. Direct: free up to 14 days before arrival, then the first night (both houses,
-  confirmed); the Moinho takes a 50% deposit, refunded within that window. The FAQ says this and that
-  Booking.com bookings follow the conditions on the booking.
+- [ ] Cancellation. Booking.com: "partially refundable", paid in full when booking, 50% fee on any
+  cancellation or no-show (the fee goes to the owner; Booking.com only takes its commission). Direct:
+  the Moinho takes a 50% deposit (confirmed). The FAQ's "free up to 14 days before arrival, then the
+  first night" may have been written by us — no channel shows it. Kept for now; confirm with both
+  owners (questions in `docs/private/owner-questions.md`).
 - [x] Moinho: no pets (site said welcome; fixed), free parking (added to amenities), children welcome,
   no smoking (inside; outside on the veranda is fine). Booking.com score updated to 9.2 (5 reviews).
 - [x] Minimum stay: 2 nights at both houses (Moinho: Booking.com; O Castelo: the aunt's rule, heating);
