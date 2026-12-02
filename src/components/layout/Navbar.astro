@@ -100,10 +100,10 @@ const linkClass = (active: boolean) =>
       <LocaleToggle locale={locale} class="hidden md:flex text-granite" />
       <!-- Phones: WhatsApp one tap away on every page, next to the menu -->
       <a href={whatsappHref()} target="_blank" rel="noopener" class="md:hidden p-[11px] text-granite" aria-label="WhatsApp">
-        <Icon name="whatsapp" size={26} />
+        <Icon name="whatsapp" size={28} />
       </a>
       <button type="button" class="md:hidden p-[11px] -mr-[11px] text-granite" aria-label={t("menu")} data-menu-open>
-        <Icon name="menu" size={26} />
+        <Icon name="menu" size={28} />
       </button>
     </div>
   </div>
@@ -118,7 +118,7 @@ const linkClass = (active: boolean) =>
   <div class="flex items-center justify-between px-4 h-[var(--navbar-height)] shrink-0">
     <Logo variant="light" class="h-8" loading="lazy" />
     <button type="button" class="p-[11px] -mr-[11px]" aria-label={t("close")} data-menu-close>
-      <Icon name="close" size={26} />
+      <Icon name="close" size={28} />
     </button>
   </div>
 
