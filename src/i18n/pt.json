@@ -144,6 +144,7 @@
     "fromLabelRoom": "Quarto a partir de",
     "perNight": "{price} € / noite",
     "requestAvailability": "Pedir disponibilidade",
+    "bookShort": "Reservar",
     "callButton": "Ligar",
     "amenitiesShowAll": "Ver todas as comodidades ({count})",
     "locationNearbyHeading": "Localização e arredores",

@@ -1,7 +1,7 @@
 ---
-// Mobile-only sticky booking bar: price on the left and, on the right, a jump
-// to the availability form (the Airbnb/Booking pattern) or a call button for
-// phone-only houses. Slides away while the booking section or footer is visible.
+// Phone and tablet sticky booking bar: price on the left and, on the right, a call
+// button plus a jump to the booking section (the Airbnb/Booking pattern), or a single
+// call button for phone-only houses. Slides away while the booking section or footer is visible.
 import { telHref } from "@/lib/links";
 import Icon from "@/components/ui/Icon.astro";
 
@@ -13,41 +13,78 @@ interface Props {
   fromLabel: string;
   perNight: string | null;
   ctaLabel: string;
+  /** Google rating; hidden below 370 px, where there is no room for it. */
+  rating?: { score: number | string; count: number | null } | null;
+  reviewsLabel?: string;
 }
 
-const { requestHref, phone, callLabel, fromLabel, perNight, ctaLabel } = Astro.props;
+const { requestHref, phone, callLabel, fromLabel, perNight, ctaLabel, rating = null, reviewsLabel = "" } = Astro.props;
+// "300 € / noite" → a large amount and a small unit
+const [amount, unit] = perNight?.split(" / ") ?? [];
 ---
 
 <div
   id="property-bottom-bar"
-  class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-granite/15 bg-white/95 backdrop-blur-sm px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-4 transition-transform duration-300 data-[hidden]:translate-y-full"
+  class="lg:hidden fixed bottom-0 inset-x-0 z-30 rounded-t-[20px] bg-white/95 backdrop-blur-sm shadow-[0_-8px_30px_rgba(42,42,40,0.12)] px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3 transition-transform duration-300 data-[hidden]:translate-y-full"
   data-print-hidden
 >
   {
     perNight ? (
-      <p class="text-xs text-muted leading-tight">
-        {fromLabel}
-        <span class="block whitespace-nowrap text-base font-semibold text-granite">{perNight}</span>
-      </p>
+      <div class="flex items-stretch gap-3 sm:gap-4 min-w-0">
+        <p class="leading-none">
+          <span class="block text-xs text-muted mb-1.5">{fromLabel}</span>
+          <span class="font-serif text-[1.75rem] text-granite whitespace-nowrap">
+            {amount}
+            {unit && <span class="font-stack text-[0.6875rem] tracking-[0.03em] text-muted"> / {unit}</span>}
+          </span>
+        </p>
+        {rating && (
+          <>
+            <span aria-hidden="true" class="hidden min-[370px]:block w-px bg-granite/15" />
+            {/* Same height as the price block. The count is lined up with the "/ noite" baseline */}
+            <p class="hidden min-[370px]:flex flex-col justify-between leading-none">
+              <span class="font-serif text-[1.75rem] text-granite whitespace-nowrap translate-y-[3px]">
+                {rating.score} <span aria-hidden="true" class="text-amber">★</span>
+              </span>
+              {rating.count !== null && (
+                <span class="text-[0.6875rem] tracking-[0.03em] text-muted whitespace-nowrap -translate-y-[3px]">
+                  {rating.count} {reviewsLabel}
+                </span>
+              )}
+            </p>
+          </>
+        )}
+      </div>
     ) : (
       <a href={telHref(phone)} class="text-sm font-medium text-granite">
         {phone}
       </a>
     )
   }
-  {
-    requestHref ? (
-      <a href={requestHref} class="btn-primary shrink-0 whitespace-nowrap px-5 py-2.5 text-sm">
-        <Icon name="whatsapp" size={16} />
-        {ctaLabel}
-      </a>
-    ) : (
-      <a href={telHref(phone)} class="btn-primary shrink-0 whitespace-nowrap px-5 py-2.5 text-sm">
-        <Icon name="phone" size={16} strokeWidth={1.8} />
-        {callLabel}
-      </a>
-    )
-  }
+  <div class="flex items-center gap-2">
+    {
+      requestHref ? (
+        <>
+          <a
+            href={telHref(phone)}
+            aria-label={`${callLabel} ${phone}`}
+            class="hidden sm:grid size-12 shrink-0 place-items-center rounded-full bg-forest/12 text-granite transition-colors hover:bg-forest/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+          >
+            <Icon name="phone" size={18} strokeWidth={1.8} />
+          </a>
+          <a href={requestHref} class="btn-primary h-12 shrink-0 whitespace-nowrap px-5 text-[0.9375rem]">
+            <Icon name="whatsapp" size={18} />
+            {ctaLabel}
+          </a>
+        </>
+      ) : (
+        <a href={telHref(phone)} class="btn-primary h-12 shrink-0 whitespace-nowrap px-5 text-[0.9375rem]">
+          <Icon name="phone" size={18} strokeWidth={1.8} />
+          {ctaLabel}
+        </a>
+      )
+    }
+  </div>
 </div>
 
 <script>
