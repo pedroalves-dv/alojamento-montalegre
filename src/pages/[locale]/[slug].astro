@@ -109,7 +109,7 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
     <PropertyGallery images={images} name={name} locale={locale} class="order-1 md:order-2" />
   </div>
 
-  <div class="container-site grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10 lg:gap-16 pt-10 md:pt-12 pb-16 print:block">
+  <div class="container-site grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10 lg:gap-16 pt-10 md:pt-12 pb-16 print:block">
     <div>
       <!-- Key facts as tiles. Phones: 2×2 for four facts, one row for three. Wider: always one row -->
       <div class="pb-10 md:pb-12 border-b border-granite/10">
@@ -255,8 +255,9 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
     </div>
 
     <!-- Sticky contact card, from 1024 px (below that the bottom bar and the final CTA do the job) -->
+    <!-- On short screens it scrolls inside itself, so its lower buttons are never out of reach -->
     <aside class="hidden lg:block" data-print-hidden>
-      <div class="sticky top-[calc(var(--navbar-height)+1.5rem)] rounded-box border border-granite/15 bg-white p-6 flex flex-col gap-5">
+      <div class="sticky top-[calc(var(--navbar-height)+1.5rem)] max-h-[calc(100svh-var(--navbar-height)-2.5rem)] overflow-y-auto rounded-box border border-granite/15 bg-white p-6 flex flex-col gap-5">
         {
           property.priceFrom !== null && (
             <p class="text-sm text-muted">
@@ -270,7 +271,7 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
         <div class="flex flex-col gap-3">
           {
             waMessage && (
-              <AvailabilityRequest locale={locale} name={name} message={waMessage} capacity={property.capacity} id="aside" />
+              <AvailabilityRequest locale={locale} name={name} message={waMessage} capacity={property.capacity} minStay={property.minStay} minStayPeak={property.minStayPeakSeason} id="aside" />
             )
           }
           <a href={telHref(phone)} class:list={[waMessage ? "btn-secondary" : "btn-primary", "w-full"]}>
@@ -291,7 +292,7 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
       {
         waMessage && (
           <div class="max-w-md mx-auto mb-6">
-            <AvailabilityRequest locale={locale} name={name} message={waMessage} capacity={property.capacity} id="booking" variant="dark" />
+            <AvailabilityRequest locale={locale} name={name} message={waMessage} capacity={property.capacity} minStay={property.minStay} minStayPeak={property.minStayPeakSeason} id="booking" variant="dark" />
           </div>
         )
       }

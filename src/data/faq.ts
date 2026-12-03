@@ -37,8 +37,8 @@ export const faq: FAQItem[] = [
       en: "Do I need a car?",
     },
     answer: {
-      pt: "Recomendamos. Na Casa de Campo O Castelo faz a vila toda a pé, mas para chegar a Montalegre e conhecer o Barroso — aldeias, trilhos, cascatas, barragens — o carro é quase indispensável. Os transportes públicos na região são poucos.",
-      en: "We'd recommend one. From Casa de Campo O Castelo you can walk everywhere in town, but to get to Montalegre and see Barroso — villages, trails, waterfalls, reservoirs — a car is close to essential. Public transport in the region is scarce.",
+      pt: "Recomendamos. Na Casa de Campo O Castelo faz a vila toda a pé, mas para cá chegar e conhecer o resto do Barroso — aldeias, trilhos, cascatas, barragens — o carro é quase indispensável. Os transportes públicos na região são poucos.",
+      en: "We'd recommend one. From Casa de Campo O Castelo you can walk everywhere in town, but to get here and see the rest of Barroso — villages, trails, waterfalls, reservoirs — a car is close to essential. Public transport in the region is scarce.",
     },
   },
   {

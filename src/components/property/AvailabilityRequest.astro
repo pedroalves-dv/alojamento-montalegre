@@ -12,19 +12,25 @@ interface Props {
   /** The house's default WhatsApp message, sent when no dates are given. */
   message: string;
   capacity: number;
+  /** Fewest nights; "peak" applies to arrivals in July and August (null = the same all year). */
+  minStay: number;
+  minStayPeak: number | null;
   /** Prefix for the field ids, so the form can appear twice on a page. */
   id: string;
   /** "dark" for the forest-green booking section. */
   variant?: "light" | "dark";
 }
 
-const { locale, name, message, capacity, id, variant = "light" } = Astro.props;
+const { locale, name, message, capacity, minStay, minStayPeak, id, variant = "light" } = Astro.props;
 const t = useTranslations(locale, "PropertyDetail");
 const dark = variant === "dark";
 
 const label = dark ? "text-white/85" : "text-muted";
 // The light form lives in the narrow desktop sidebar; the dark one is the mobile form too,
 // where text must stay at 16px or iOS zooms in on focus
+// Sidebar only, below 1200px: the dates stack. Side by side, "Partida" is then too close to the screen's
+// right edge and its calendar (drawn by the browser, so it can't be positioned) opens off screen
+const dateLabel = ["text-sm", label, !dark && "max-[1200px]:col-span-2"];
 const field = [
   "w-full rounded-box border py-2.5",
   dark ? "px-3 text-base border-white/35 bg-white/10 text-white [color-scheme:dark]" : "px-2 text-sm border-granite/25 bg-white text-granite",
@@ -36,17 +42,24 @@ const field = [
   data-name={name}
   data-dates={t("availabilityDates")}
   data-guests={t("availabilityGuests")}
+  data-guest-one={t("availabilityGuestOne")}
+  data-night-one={t("availabilityNightOne")}
+  data-nights={t("nights")}
+  data-min-note={t("formMinStay")}
+  data-min-stay={minStay}
+  data-min-stay-peak={minStayPeak ?? minStay}
 >
   <form action={`https://wa.me/${config.whatsappNumber}`} method="get" target="_blank" class="grid grid-cols-2 gap-3 text-left">
     <input type="hidden" name="text" value={message} />
-    <label class:list={["text-sm", label]}>
+    <label class:list={dateLabel}>
       {t("formCheckin")}
       <input type="date" id={`${id}-checkin`} data-checkin class:list={["mt-1", field]} />
     </label>
-    <label class:list={["text-sm", label]}>
+    <label class:list={dateLabel}>
       {t("formCheckout")}
       <input type="date" id={`${id}-checkout`} data-checkout class:list={["mt-1", field]} />
     </label>
+    <p class:list={["col-span-2 text-sm leading-snug", label]} data-min-stay-note aria-live="polite" hidden></p>
     <label class:list={["col-span-2 text-sm", label]}>
       {t("formGuests")}
       <!-- Our own arrow, inset from the edge (the native one sits flush against the border) -->
@@ -83,18 +96,28 @@ const field = [
       const checkin = form.querySelector<HTMLInputElement>("[data-checkin]")!;
       const checkout = form.querySelector<HTMLInputElement>("[data-checkout]")!;
       const guests = form.querySelector<HTMLSelectElement>("[data-guests]")!;
-      const { lang, name, dates, guests: guestsTemplate } = this.dataset as { lang: string; name: string; dates: string; guests: string };
+      const note = form.querySelector<HTMLElement>("[data-min-stay-note]")!;
+      const text = this.dataset as Record<"lang" | "name" | "dates" | "guests" | "guestOne" | "nightOne" | "nights" | "minNote" | "minStay" | "minStayPeak", string>;
+      const { lang, name, dates } = text;
 
       const day = (value: string) => new Date(`${value}T12:00`);
       const format = (value: string) => day(value).toLocaleDateString(lang, { day: "numeric", month: "numeric", year: "numeric" });
       const fill = (template: string, values: Record<string, string | number>) =>
         template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key]));
+      const nightsText = (count: number) => (count === 1 ? text.nightOne : fill(text.nights, { count }));
 
       checkin.min = isoDate(new Date());
       checkin.addEventListener("change", () => {
-        if (!checkin.value) return;
+        note.hidden = !checkin.value;
+        if (!checkin.value) {
+          checkout.min = "";
+          return;
+        }
         const next = day(checkin.value);
-        next.setDate(next.getDate() + 1);
+        // July and August are months 6 and 7 (the same period the house's rules show)
+        const minimum = Number([6, 7].includes(next.getMonth()) ? text.minStayPeak : text.minStay);
+        note.textContent = fill(text.minNote, { nights: nightsText(minimum) });
+        next.setDate(next.getDate() + minimum);
         checkout.min = isoDate(next);
         if (checkout.value && checkout.value < checkout.min) checkout.value = "";
       });
@@ -105,9 +128,9 @@ const field = [
         const nights = checkin.value && checkout.value ? Math.round((+day(checkout.value) - +day(checkin.value)) / 864e5) : 0;
         let message =
           nights > 0
-            ? fill(dates, { name, checkin: format(checkin.value), checkout: format(checkout.value), nights })
+            ? fill(dates, { name, checkin: format(checkin.value), checkout: format(checkout.value), nights: nightsText(nights) })
             : defaultMessage;
-        if (guests.value) message += fill(guestsTemplate, { guests: guests.value });
+        if (guests.value) message += guests.value === "1" ? text.guestOne : fill(text.guests, { guests: guests.value });
         if (nights > 0 || guests.value) message += ".";
         const url = `${form.action}?text=${encodeURIComponent(message)}`;
         const tab = window.open(url, "_blank");

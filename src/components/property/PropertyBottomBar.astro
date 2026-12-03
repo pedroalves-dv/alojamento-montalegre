@@ -94,6 +94,7 @@ const [amount, unit] = perNight?.split(" / ") ?? [];
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target);
     bar.toggleAttribute("data-hidden", visible.size > 0);
+    bar.inert = visible.size > 0; // off screen: its links must not take keyboard focus
   });
   targets.forEach((el) => observer.observe(el));
 </script>
