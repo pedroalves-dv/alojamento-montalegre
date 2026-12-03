@@ -64,9 +64,17 @@ const starsLabel = (n: number) => (locale === "pt" ? `${n} de 5 estrelas` : `${n
         ))}
       </div>
       {reviews.allReviewsUrl && (
-        <a href={reviews.allReviewsUrl} target="_blank" rel="noopener" class="btn-secondary mt-8">
-          {allReviewsLabel}
-        </a>
+        <div class="mt-8 flex justify-center sm:justify-start">
+          <a
+            href={reviews.allReviewsUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-forest/12 px-3 min-[340px]:px-5 text-sm font-medium text-granite transition-colors hover:bg-forest/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+          >
+            <Icon name="google" size={18} />
+            {allReviewsLabel}
+          </a>
+        </div>
       )}
     </section>
   )
