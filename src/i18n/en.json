@@ -167,6 +167,8 @@
     "availabilityDates": "Hello! I'd like to know if {name} is available from {checkin} to {checkout} ({nights} nights)",
     "availabilityGuests": ", for {guests} guests",
     "nextFriday13": "Next Friday the 13th: {date}",
+    "byFoot": "on foot",
+    "byCar": "by car",
     "petsLabel": "Pets",
     "petsAllowed": "Welcome",
     "petsNotAllowed": "Not allowed"

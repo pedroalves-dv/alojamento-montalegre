@@ -181,12 +181,24 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
       <section class={sectionClass}>
         <h2 class="heading-2 text-granite mb-6">{t("locationNearbyHeading")}</h2>
         {property.gettingHereNote && <p class="mb-6 text-body leading-relaxed max-w-prose">{property.gettingHereNote[locale]}</p>}
-        <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-3 mb-8">
+        <!-- Nearest first, read down each column. The dot says how you get there: on foot or by car -->
+        <ul class="sm:columns-2 gap-x-8 mb-8">
           {
             property.nearby.map((item) => (
-              <li class="flex items-baseline justify-between gap-3 border-b border-dashed border-granite/15 pb-2 text-sm">
-                <span class="text-body">{item.label[locale]}</span>
-                <span class="text-muted whitespace-nowrap tabular-nums">{item.distance[locale]}</span>
+              <li class="flex break-inside-avoid items-center gap-2.5 min-h-[34px] py-1 border-b border-dashed border-granite/15 text-sm">
+                <span
+                  class:list={[
+                    "grid size-[22px] shrink-0 place-items-center rounded-full",
+                    item.mode === "walk" ? "bg-forest/15 text-forest" : "bg-amber/15 text-amber-deep",
+                  ]}
+                >
+                  <Icon name={item.mode === "walk" ? "hiking" : "car"} size={13} strokeWidth={1.8} />
+                </span>
+                <span class="grow text-body">{item.label[locale]}</span>
+                <span class="text-muted whitespace-nowrap tabular-nums">
+                  {item.distance[locale]}
+                  <span class="sr-only">{t(item.mode === "walk" ? "byFoot" : "byCar")}</span>
+                </span>
               </li>
             ))
           }

@@ -64,7 +64,8 @@ export interface Property {
   reviews: PropertyReviewsConfig | null;
   licenseNumber: string | null;
   languagesSpoken: string[] | null;
-  nearby: { label: LocalizedString; distance: LocalizedString }[];
+  /** Listed nearest first, walks before drives. */
+  nearby: { label: LocalizedString; distance: LocalizedString; mode: "walk" | "car" }[];
   address: LocalizedString;
   /** Search result title (used as-is, no site name appended) and meta description, ~150 characters. */
   seo: { title: LocalizedString; description: LocalizedString };

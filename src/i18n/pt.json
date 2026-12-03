@@ -167,6 +167,8 @@
     "availabilityDates": "Olá! Gostaria de saber se a {name} está disponível de {checkin} a {checkout} ({nights} noites)",
     "availabilityGuests": ", para {guests} pessoas",
     "nextFriday13": "Próxima sexta-feira 13: {date}",
+    "byFoot": "a pé",
+    "byCar": "de carro",
     "petsLabel": "Animais de estimação",
     "petsAllowed": "Bem-vindos",
     "petsNotAllowed": "Não permitidos"

@@ -134,27 +134,32 @@ export const properties: Property[] = [
     languagesSpoken: ["Português", "English", "Español", "Français"],
     nearby: [
       {
+        label: { pt: "Montalegre centro", en: "Montalegre centre" },
+        distance: { pt: "~5 min", en: "~5 min" },
+        mode: "car",
+      },
+      {
         label: {
           pt: "Parque Nacional Peneda-Gerês",
           en: "Peneda-Gerês National Park",
         },
         distance: { pt: "~15 min", en: "~15 min" },
+        mode: "car",
       },
       {
         label: { pt: "Barragem do Alto Rabagão", en: "Alto Rabagão Dam" },
         distance: { pt: "~20 min", en: "~20 min" },
+        mode: "car",
       },
       {
         label: { pt: "Braga", en: "Braga" },
         distance: { pt: "~1h30", en: "~1h30" },
+        mode: "car",
       },
       {
         label: { pt: "Porto", en: "Porto" },
         distance: { pt: "~2h", en: "~2h" },
-      },
-      {
-        label: { pt: "Montalegre centro", en: "Montalegre centre" },
-        distance: { pt: "~5 min", en: "~5 min" },
+        mode: "car",
       },
     ],
     address: {
@@ -162,8 +167,8 @@ export const properties: Property[] = [
       en: "Cambeses do Rio, Montalegre, 5470-041",
     },
     gettingHereNote: {
-      pt: "O GPS leva-o até à estrada principal em Cambeses do Rio. A casa fica no fim do caminho de terra à esquerda.",
-      en: "GPS will take you to the main road in Cambeses do Rio. The house is at the end of the dirt track on the left.",
+      pt: "O GPS leva-o até à estrada principal em Cambeses do Rio. Aí, uma placa “Casa do Moinho” indica onde virar para o caminho de terra até à casa.",
+      en: "GPS takes you to the main road in Cambeses do Rio. There, a “Casa do Moinho” sign shows where to turn onto the dirt track to the house.",
     },
     seo: {
       title: {
@@ -309,19 +314,22 @@ export const properties: Property[] = [
     languagesSpoken: ["Português", "English", "Español", "Français"],
     nearby: [
       {
+        label: { pt: "Tasca do Açougue", en: "Tasca do Açougue" },
+        distance: { pt: "0,1 km", en: "0.1 km" },
+        mode: "walk",
+      },
+      {
         label: { pt: "Castelo de Montalegre", en: "Montalegre Castle" },
-        distance: { pt: "2 min a pé", en: "2 min walk" },
+        distance: { pt: "2 min", en: "2 min" },
+        mode: "walk",
       },
       {
         label: {
           pt: "Igreja de Santa Maria do Castelo",
           en: "Church of Santa Maria do Castelo",
         },
-        distance: { pt: "2 min a pé", en: "2 min walk" },
-      },
-      {
-        label: { pt: "Tasca do Açougue", en: "Tasca do Açougue" },
-        distance: { pt: "0,1 km", en: "0.1 km" },
+        distance: { pt: "2 min", en: "2 min" },
+        mode: "walk",
       },
       {
         label: {
@@ -329,18 +337,22 @@ export const properties: Property[] = [
           en: "Peneda-Gerês National Park",
         },
         distance: { pt: "~15 min", en: "~15 min" },
+        mode: "car",
       },
       {
         label: { pt: "Barragem do Alto Rabagão", en: "Alto Rabagão Dam" },
         distance: { pt: "~20 min", en: "~20 min" },
+        mode: "car",
       },
       {
         label: { pt: "Braga", en: "Braga" },
         distance: { pt: "~1h30", en: "~1h30" },
+        mode: "car",
       },
       {
         label: { pt: "Porto", en: "Porto" },
         distance: { pt: "~2h", en: "~2h" },
+        mode: "car",
       },
     ],
     address: {
@@ -348,8 +360,8 @@ export const properties: Property[] = [
       en: "Terreiro do Açougue n.º 1, Montalegre, 5470-250",
     },
     gettingHereNote: {
-      pt: "A casa fica no coração histórico de Montalegre, mesmo ao lado do Castelo. O GPS funciona bem até à propriedade. Estacionamento gratuito disponível no local.",
-      en: "The house is in Montalegre's historic centre, right next to the Castle. GPS works well to the property. Free parking available on site.",
+      pt: "A casa fica no coração histórico de Montalegre, mesmo ao lado do Castelo. Estacionamento gratuito disponível no local.",
+      en: "The house is in Montalegre's historic centre, right next to the Castle. Free parking available on site.",
     },
     seo: {
       title: {
