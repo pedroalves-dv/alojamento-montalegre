@@ -10,35 +10,112 @@ interface Props {
 const { property, locale } = Astro.props;
 const t = useTranslations(locale, "PropertyDetail");
 
-const rows = [
-  { label: t("checkinLabel"), value: property.checkinTime },
-  { label: t("checkoutLabel"), value: property.checkoutTime },
+// Each tile shows the time that matters large: the first for check-in, the deadline for check-out
+const [checkinStart, checkinEnd] = property.checkinTime.split("–");
+const checkoutTimes = property.checkoutTime.split("–");
+const times = [
   {
-    label: t("minStayHeading"),
-    value:
-      property.minStayPeakSeason !== null
-        ? `${t("nights", { count: property.minStay })} · ${t("minStayPeak", { count: property.minStayPeakSeason })}`
-        : t("nights", { count: property.minStay }),
+    label: t("checkinLabel"),
+    lead: t("checkinFrom"),
+    time: checkinStart,
+    note: checkinEnd && t("checkinUntil", { time: checkinEnd }),
   },
+  {
+    label: t("checkoutLabel"),
+    lead: t("checkoutBy"),
+    time: checkoutTimes.at(-1),
+    note: checkoutTimes.length > 1 && t("checkoutFrom", { time: checkoutTimes[0]! }),
+  },
+];
+
+const nights = (count: number) => t("nights", { count });
+const stayPeriods =
+  property.minStayPeakSeason !== null
+    ? [
+        { period: t("stayOffPeak"), stay: nights(property.minStay) },
+        { period: t("stayPeak"), stay: nights(property.minStayPeakSeason) },
+      ]
+    : null;
+
+// Phones show codes for the languages; a name without one here is shown in full
+const languageCodes: Record<string, string> = { Português: "PT", English: "EN", Español: "ES", Français: "FR" };
+const languages = property.languagesSpoken;
+
+const rows = [
   ...(property.noPartiesNote ? [{ label: t("noPartiesLabel"), value: t("notPermitted") }] : []),
   ...(property.petsAllowed !== null
     ? [{ label: t("petsLabel"), value: t(property.petsAllowed ? "petsAllowed" : "petsNotAllowed") }]
     : []),
-  ...(property.languagesSpoken ? [{ label: t("languagesLabel"), value: property.languagesSpoken.join(", ") }] : []),
-  ...(property.licenseNumber ? [{ label: t("licenseLabel"), value: property.licenseNumber }] : []),
 ];
+
+const rowClass = "flex justify-between gap-6 px-0.5 py-3";
+const termClass = "text-muted whitespace-nowrap";
+const valueClass = "text-body text-right";
 ---
 
 <section class="py-12 md:py-14 border-t border-granite/10">
   <h2 class="heading-2 text-granite mb-8">{t("policiesHeading")}</h2>
-  <dl class="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 max-w-xl text-sm">
+  <dl class="grid grid-cols-2 gap-2.5">
+    {
+      times.map(({ label, lead, time, note }) => (
+        <div class="rounded-box border border-granite/15 bg-white px-3.5 pt-3.5 pb-4">
+          <dt class="text-sm font-medium text-granite">{label}</dt>
+          <dd class="mt-3 text-xs leading-snug text-muted">
+            {lead} <span class="mt-1 block font-serif text-5xl leading-none text-forest">{time}</span>{" "}
+            {note && <span class="mt-2 block">{note}</span>}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  <dl class="mt-5 divide-y divide-granite/10 text-sm">
+    <div class={rowClass}>
+      <dt class={termClass}>{t("minStayHeading")}</dt>
+      <dd class={valueClass}>
+        {
+          stayPeriods ? (
+            <span class="grid grid-cols-[auto_auto] gap-x-4 gap-y-1 text-left">
+              {stayPeriods.map(({ period, stay }) => (
+                <>
+                  <span class="text-muted">{period}</span> <span class="text-right font-semibold">{stay}</span>
+                </>
+              ))}
+            </span>
+          ) : (
+            nights(property.minStay)
+          )
+        }
+      </dd>
+    </div>
     {
       rows.map(({ label, value }) => (
-        <>
-          <dt class="text-muted whitespace-nowrap">{label}</dt>
-          <dd class="text-body">{value}</dd>
-        </>
+        <div class={rowClass}>
+          <dt class={termClass}>{label}</dt>
+          <dd class={valueClass}>{value}</dd>
+        </div>
       ))
+    }
+    {
+      languages && (
+        <div class={rowClass}>
+          <dt class={termClass}>{t("languagesLabel")}</dt>
+          <dd class={valueClass}>
+            <span class="sm:hidden print:hidden" aria-hidden="true">
+              {languages.map((name) => languageCodes[name] ?? name).join(" \u00a0·\u00a0 ")}
+            </span>
+            {/* Full names from 640px and in print; screen readers get them at every width */}
+            <span class="sr-only sm:not-sr-only print:not-sr-only">{languages.join(", ")}</span>
+          </dd>
+        </div>
+      )
+    }
+    {
+      property.licenseNumber && (
+        <div class={rowClass}>
+          <dt class={termClass}>{t("licenseLabel")}</dt>
+          <dd class={valueClass}>{property.licenseNumber}</dd>
+        </div>
+      )
     }
   </dl>
 </section>
