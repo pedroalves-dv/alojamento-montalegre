@@ -124,7 +124,7 @@ const h2 = "heading-2 text-granite";
               )}
               <p class="text-body leading-relaxed max-w-prose">{section.body[locale]}</p>
               {section.stay && (
-                <a href={`/${locale}/${section.stay.slug}`} class="group mt-5 inline-flex items-center gap-1.5 text-sm text-amber-deep font-medium hover:underline">
+                <a href={`/${locale}/${section.stay.slug}`} class="tap-area group mt-5 inline-flex items-center gap-1.5 text-sm text-amber-deep font-medium hover:underline">
                   {section.stay.text[locale]}
                   <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-0.5" />
                 </a>
@@ -203,7 +203,7 @@ const h2 = "heading-2 text-granite";
               </span>
               <h3 class="heading-3 text-granite mb-1 pr-10">{row.label}</h3>
               <p class="text-muted text-sm leading-relaxed mb-4">{row.detail}</p>
-              <a href={row.href} target="_blank" rel="noopener" class="group mt-auto inline-flex items-center gap-1.5 self-start text-sm text-amber-deep font-medium hover:underline">
+              <a href={row.href} target="_blank" rel="noopener" class="tap-area group mt-auto inline-flex items-center gap-1.5 self-start text-sm text-amber-deep font-medium hover:underline">
                 {t("directionsLink")}
                 <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-0.5" />
               </a>

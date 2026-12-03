@@ -134,6 +134,18 @@
   @apply py-16 md:py-24;
 }
 
+/* ── Tap area ─────────────────────────────────────────────── */
+/* Grows the tappable area of a small text link to 44px+ without moving anything:
+   an invisible layer over and under the text. Use on links with room above and below. */
+@utility tap-area {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.875rem -0.25rem;
+  }
+}
+
 /* ── Buttons (always fully rounded) ───────────────────────── */
 /* Hover: a quick 2px lift; pressing settles it back down. */
 @utility btn {

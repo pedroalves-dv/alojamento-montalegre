@@ -61,7 +61,7 @@ const amenities = property.amenities[locale];
 const sectionClass = "py-12 md:py-14 border-t border-granite/10";
 const amenityItem = "flex items-center gap-2.5 text-body";
 // Full width on phones (text left, arrow right) so a wrapped label still lines up
-const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justify-center text-left text-sm px-5 py-2.5";
+const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justify-center text-left text-sm px-5 min-h-11";
 ---
 
 <BaseLayout
@@ -88,7 +88,7 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
       <p class="mt-2 text-lg md:text-xl text-muted">{tagline}</p>
       <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <RatingLine property={property} reviewsLabel={t("reviewsLabel")} />
-        <a href={mapsUrl} target="_blank" rel="noopener" class="flex items-center gap-1.5 text-sm text-muted hover:text-granite underline-offset-4 hover:underline">
+        <a href={mapsUrl} target="_blank" rel="noopener" class="tap-area flex items-center gap-1.5 text-sm text-muted hover:text-granite underline-offset-4 hover:underline">
           <Icon name="map-pin" size={14} />
           {property.address[locale]}
         </a>

@@ -40,7 +40,7 @@ const inactive = dark ? "text-fog/75 hover:text-fog hover:bg-white/10" : "text-b
           lang={l}
           aria-label={`${l.toUpperCase()} — ${labels[l]}`}
           data-locale-switch
-          class:list={[segment, inactive, "focus-visible:outline-2 focus-visible:outline-offset-2", dark ? "focus-visible:outline-fog" : "focus-visible:outline-forest"]}
+          class:list={["tap-area", segment, inactive, "focus-visible:outline-2 focus-visible:outline-offset-2", dark ? "focus-visible:outline-fog" : "focus-visible:outline-forest"]}
         >
           {l.toUpperCase()}
         </a>
