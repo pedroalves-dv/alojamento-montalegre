@@ -134,6 +134,7 @@
     "stayPeak": "July and August",
     "bathrooms": "{count} bathrooms",
     "sqm": "{count} m²",
+    "restaurantFact": "on-site restaurant",
     "policiesHeading": "Check-in & Info",
     "checkinLabel": "Check-in",
     "checkoutLabel": "Check-out",

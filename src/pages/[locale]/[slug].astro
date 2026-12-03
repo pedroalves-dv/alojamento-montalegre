@@ -49,16 +49,21 @@ const schemaImages = await Promise.all(
   images.slice(0, 6).map(async (src) => absoluteUrl((await getImage({ src, width: 1200, format: "jpg" })).src)),
 );
 
-// Every fact reads "<number> <words>" in both languages: the tile shows the number large, the words under it
-const facts = [
-  t("capacity", { count: property.capacity }),
-  property.roomsLabel?.[locale] ?? t(byRoom ? "guestRooms" : "rooms", { count: property.rooms }),
-  t("bathrooms", { count: property.bathrooms }),
-  ...(property.sqm !== null ? [t("sqm", { count: property.sqm })] : []),
-].map((text) => {
+// Every counted fact reads "<number> <words>" in both languages: the tile shows the number large, the words under it
+const counted = (text: string) => {
   const [value, ...words] = text.split(" ");
   return { value, label: words.join(" ") };
-});
+};
+const facts = [
+  counted(t("capacity", { count: property.capacity })),
+  counted(property.roomsLabel?.[locale] ?? t(byRoom ? "guestRooms" : "rooms", { count: property.rooms })),
+  // A house with a restaurant shows that instead of a bathroom count: its rooms are let one by one,
+  // so "4 bathrooms" wouldn't say what a guest gets. No number, so an icon stands in its place
+  property.restaurantInfo
+    ? { value: null, label: t("restaurantFact") }
+    : counted(t("bathrooms", { count: property.bathrooms })),
+  ...(property.sqm !== null ? [counted(t("sqm", { count: property.sqm }))] : []),
+];
 
 const AMENITIES_SHOWN = 8;
 const amenities = property.amenities[locale];
@@ -109,7 +114,11 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
           {
             facts.map(({ value, label }) => (
               <li class="rounded-box border border-granite/15 bg-white px-2.5 py-3.5 min-[375px]:px-3.5">
-                <span class="block font-serif text-4xl leading-none text-forest">{value}</span>{" "}
+                {value ? (
+                  <span class="block font-serif text-4xl leading-none text-forest">{value}</span>
+                ) : (
+                  <Icon name="restaurant" size={36} strokeWidth={1.4} class="text-forest" />
+                )}{" "}
                 <span class="mt-1.5 block text-xs leading-snug text-muted">{label}</span>
               </li>
             ))
