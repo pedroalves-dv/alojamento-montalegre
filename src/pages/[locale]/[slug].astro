@@ -89,7 +89,7 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
     <!-- Mobile: photos first, then the title. Desktop: title, then the photo grid. -->
     <header class="order-2 md:order-1 pt-6 md:pt-0 md:pb-6">
       <h1 class="heading-1 text-granite">{name}</h1>
-      <p class="mt-2 text-lg md:text-xl text-muted">{tagline}</p>
+      <p class="lead mt-2 md:text-xl text-muted">{tagline}</p>
       <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <RatingLine property={property} reviewsLabel={t("reviewsLabel")} />
         <a href={mapsUrl} target="_blank" rel="noopener" class="tap-area flex items-center gap-1.5 text-sm text-muted hover:text-granite underline underline-offset-4 decoration-granite/30 hover:decoration-current">

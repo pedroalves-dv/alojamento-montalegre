@@ -118,16 +118,21 @@
 }
 
 /* ── Headings: a 3-step scale ─────────────────────────────── */
+/* The two large steps come down one size on very narrow phones (under 360px) */
 @utility heading-1 {
-  @apply font-serif text-5xl md:text-7xl leading-[0.95] text-balance;
+  @apply font-serif text-5xl max-[360px]:text-4xl md:text-7xl leading-[0.95] text-balance;
   letter-spacing: var(--tracking-heading);
 }
 @utility heading-2 {
-  @apply font-serif text-4xl md:text-5xl leading-[1.05] text-balance;
+  @apply font-serif text-4xl max-[360px]:text-3xl md:text-5xl leading-[1.05] text-balance;
   letter-spacing: var(--tracking-heading);
 }
 @utility heading-3 {
   @apply font-serif text-2xl md:text-3xl leading-tight text-balance;
+}
+/* Subheadings and intro paragraphs: a step above body text, down to body size under 360px */
+@utility lead {
+  @apply text-lg max-[360px]:text-base;
 }
 
 /* ── Layout ───────────────────────────────────────────────── */
