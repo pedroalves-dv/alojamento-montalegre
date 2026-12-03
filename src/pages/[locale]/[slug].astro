@@ -80,22 +80,19 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
   <div class="container-site pt-4 md:pt-8 flex flex-col">
     <!-- Mobile: photos first, then the title. Desktop: title, then the photo grid. -->
     <header class="order-2 md:order-1 pt-6 md:pt-0 md:pb-6">
-      <span class="inline-flex rounded-full bg-amber/15 px-3 py-1 text-xs font-medium text-amber-deep" data-print-hidden>
-        {seasonal}
-      </span>
-      {
-        property.showNextFriday13 && (
-          <NextFriday13 locale={locale} label={t("nextFriday13")} class="mt-2 text-sm text-amber-deep" />
-        )
-      }
-      <h1 class="heading-1 text-granite mt-3">{name}</h1>
+      <h1 class="heading-1 text-granite">{name}</h1>
       <p class="mt-2 text-lg md:text-xl text-muted">{tagline}</p>
       <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <RatingLine property={property} reviewsLabel={t("reviewsLabel")} />
-        <a href={mapsUrl} target="_blank" rel="noopener" class="tap-area flex items-center gap-1.5 text-sm text-muted hover:text-granite underline-offset-4 hover:underline">
+        <a href={mapsUrl} target="_blank" rel="noopener" class="tap-area flex items-center gap-1.5 text-sm text-muted hover:text-granite underline underline-offset-4 decoration-granite/30 hover:decoration-current">
           <Icon name="map-pin" size={14} />
           {property.address[locale]}
         </a>
+      </div>
+      <!-- Booking-early note, after the name and the facts of where it is. Prints only where it carries a date -->
+      <div class="mt-4 sm:w-fit overflow-hidden rounded-box text-sm leading-snug" data-print-hidden={!property.showNextFriday13}>
+        <p class="bg-amber/15 px-3 py-2.5 text-amber-deep" data-print-hidden>{seasonal}</p>
+        {property.showNextFriday13 && <NextFriday13 locale={locale} label={t("nextFriday13")} class="rounded-b-box border-t-0" />}
       </div>
       <!-- Print only -->
       <p class="hidden print:block mt-2 text-sm">{phone}{property.booking.url && ` · ${property.booking.url}`}</p>
