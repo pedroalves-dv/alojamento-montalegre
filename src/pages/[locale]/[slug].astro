@@ -9,7 +9,7 @@ import AvailabilityRequest from "@/components/property/AvailabilityRequest.astro
 import NextFriday13 from "@/components/ui/NextFriday13.astro";
 import RatingLine from "@/components/ui/RatingLine.astro";
 import MapEmbed from "@/components/ui/MapEmbed.astro";
-import Icon, { type IconName } from "@/components/ui/Icon.astro";
+import Icon from "@/components/ui/Icon.astro";
 import { config } from "@/config";
 import { properties } from "@/data/properties";
 import { locales, pageHref, useTranslations, type Locale } from "@/i18n";
@@ -49,12 +49,16 @@ const schemaImages = await Promise.all(
   images.slice(0, 6).map(async (src) => absoluteUrl((await getImage({ src, width: 1200, format: "jpg" })).src)),
 );
 
-const facts: { icon: IconName; label: string }[] = [
-  { icon: "users", label: t("capacity", { count: property.capacity }) },
-  { icon: "bed", label: property.roomsLabel?.[locale] ?? t(byRoom ? "guestRooms" : "rooms", { count: property.rooms }) },
-  { icon: "bath", label: t("bathrooms", { count: property.bathrooms }) },
-  ...(property.sqm !== null ? [{ icon: "sqm" as const, label: t("sqm", { count: property.sqm }) }] : []),
-];
+// Every fact reads "<number> <words>" in both languages: the tile shows the number large, the words under it
+const facts = [
+  t("capacity", { count: property.capacity }),
+  property.roomsLabel?.[locale] ?? t(byRoom ? "guestRooms" : "rooms", { count: property.rooms }),
+  t("bathrooms", { count: property.bathrooms }),
+  ...(property.sqm !== null ? [t("sqm", { count: property.sqm })] : []),
+].map((text) => {
+  const [value, ...words] = text.split(" ");
+  return { value, label: words.join(" ") };
+});
 
 const AMENITIES_SHOWN = 8;
 const amenities = property.amenities[locale];
@@ -102,18 +106,19 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
 
   <div class="container-site grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10 lg:gap-16 pt-10 md:pt-12 pb-16 print:block">
     <div>
-      <!-- Key facts -->
-      <!-- Phones: a 2×2 grid. Wider: one row, the same gap between every fact (columns left uneven gaps) -->
-      <ul class="grid grid-cols-2 gap-4 sm:flex sm:flex-wrap sm:gap-x-10 pb-10 md:pb-12 border-b border-granite/10">
-        {
-          facts.map(({ icon, label }) => (
-            <li class="flex items-center gap-2.5 text-sm text-body">
-              <Icon name={icon} size={18} strokeWidth={1.6} class="text-muted" />
-              {label}
-            </li>
-          ))
-        }
-      </ul>
+      <!-- Key facts as tiles. Phones: 2×2 for four facts, one row for three. Wider: always one row -->
+      <div class="pb-10 md:pb-12 border-b border-granite/10">
+        <ul class:list={["grid gap-2.5", facts.length === 3 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"]}>
+          {
+            facts.map(({ value, label }) => (
+              <li class="rounded-box border border-granite/15 bg-white px-2.5 py-3.5 min-[375px]:px-3.5">
+                <span class="block font-serif text-4xl leading-none text-forest">{value}</span>{" "}
+                <span class="mt-1.5 block text-xs leading-snug text-muted">{label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
       <section class="py-10 md:py-12">
         <h2 class="heading-2 text-granite mb-6">{t(byRoom ? "descriptionHeadingRooms" : "descriptionHeading")}</h2>
