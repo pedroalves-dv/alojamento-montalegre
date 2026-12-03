@@ -12,11 +12,12 @@ interface Props {
 
 const { reviews, locale, heading, allReviewsLabel } = Astro.props;
 
+// A pale tint of each brand's colour, with text dark enough to pass AA on it
 const platformColors: Record<ReviewPlatform, string> = {
-  Google: "bg-google text-white",
-  "Booking.com": "bg-booking text-white",
-  TripAdvisor: "bg-[#34E0A1] text-granite",
-  Airbnb: "bg-[#FF5A5F] text-white",
+  Google: "bg-google/10 text-google",
+  "Booking.com": "bg-booking/10 text-booking",
+  TripAdvisor: "bg-[#34E0A1]/15 text-granite",
+  Airbnb: "bg-[#FF5A5F]/12 text-[#b4232a]",
 };
 // Privacy: show first name + last-name initial only ("Maria Silva" → "Maria S.")
 function privateName(name: string) {
@@ -55,7 +56,7 @@ const starsLabel = (n: number) => (locale === "pt" ? `${n} de 5 estrelas` : `${n
                 {review.country && `, ${review.country[locale]}`}
               </span>
               <span
-                class:list={["text-[0.65rem] font-semibold px-2 py-0.5 rounded-full tracking-wide", platformColors[review.platform]]}
+                class:list={["text-xs font-medium px-2.5 py-1 rounded-full", platformColors[review.platform]]}
               >
                 {review.platform}
               </span>

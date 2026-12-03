@@ -220,6 +220,7 @@ export const properties: Property[] = [
     coordinates: { lat: 41.8261156, lng: -7.7915704 },
     amenities: {
       pt: [
+        "Casa de banho privativa",
         "WiFi gratuito",
         "Estacionamento gratuito",
         "Varanda",
@@ -230,6 +231,7 @@ export const properties: Property[] = [
         "Propriedade para não fumadores",
       ],
       en: [
+        "Private bathroom",
         "Free WiFi",
         "Free parking",
         "Balcony",

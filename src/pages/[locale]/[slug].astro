@@ -37,6 +37,7 @@ const tagline = property.tagline[locale];
 const seasonal = property.seasonal[locale];
 const byRoom = property.rentedBy === "room";
 const fromKey = byRoom ? "fromLabelRoom" : "fromLabel";
+const [amount, unit] = property.priceFrom !== null ? t("perNight", { price: property.priceFrom }).split(" / ") : [];
 // Houses without a WhatsApp message take bookings by phone only: the phone button leads instead
 const waMessage = property.whatsappMessage?.[locale] ?? null;
 const phone = property.phone ?? config.phoneNumber;
@@ -67,6 +68,8 @@ const facts = [
 
 const AMENITIES_SHOWN = 8;
 const amenities = property.amenities[locale];
+// A "show all" button that would reveal a single line isn't worth having: show that line instead
+const amenitiesShown = amenities.length > AMENITIES_SHOWN + 1 ? AMENITIES_SHOWN : amenities.length;
 const sectionClass = "py-12 md:py-14 border-t border-granite/10";
 const amenityItem = "flex items-center gap-2.5 text-body";
 // Full width on phones (text left, arrow right) so a wrapped label still lines up
@@ -137,7 +140,7 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
         <h2 class="heading-2 text-granite mb-8">{t("amenitiesHeading")}</h2>
         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-8">
           {
-            amenities.slice(0, AMENITIES_SHOWN).map((amenity) => (
+            amenities.slice(0, amenitiesShown).map((amenity) => (
               <li class={amenityItem}>
                 <Icon name="check" strokeWidth={2.2} class="text-forest" />
                 {amenity}
@@ -146,13 +149,13 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
           }
         </ul>
         {
-          amenities.length > AMENITIES_SHOWN && (
+          amenities.length > amenitiesShown && (
             <details class="group" data-print-hidden>
               <summary class="list-none [&::-webkit-details-marker]:hidden btn-secondary mt-8 cursor-pointer group-open:hidden">
                 {t("amenitiesShowAll", { count: amenities.length })}
               </summary>
               <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-8 mt-3">
-                {amenities.slice(AMENITIES_SHOWN).map((amenity) => (
+                {amenities.slice(amenitiesShown).map((amenity) => (
                   <li class={amenityItem}>
                     <Icon name="check" strokeWidth={2.2} class="text-forest" />
                     {amenity}
@@ -164,9 +167,9 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
         }
         {
           // Closed <details> don't print everywhere, so the rest of the list has a print-only copy
-          amenities.length > AMENITIES_SHOWN && (
+          amenities.length > amenitiesShown && (
             <ul class="hidden print:grid grid-cols-2 gap-y-3 gap-x-8 mt-3">
-              {amenities.slice(AMENITIES_SHOWN).map((amenity) => (
+              {amenities.slice(amenitiesShown).map((amenity) => (
                 <li class={amenityItem}>
                   <Icon name="check" strokeWidth={2.2} class="text-forest" />
                   {amenity}
@@ -257,8 +260,9 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
         {
           property.priceFrom !== null && (
             <p class="text-sm text-muted">
-              {t(fromKey)}
-              <span class="block font-serif text-3xl text-granite">{t("perNight", { price: property.priceFrom })}</span>
+              <span class="block">{t(fromKey)}</span>
+              <span class="text-[1.6875rem] leading-tight tracking-[-0.025em] text-granite whitespace-nowrap">{amount}</span>{" "}
+              {unit && <span class="text-xs whitespace-nowrap">/ {unit}</span>}
             </p>
           )
         }
