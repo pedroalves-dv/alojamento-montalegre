@@ -41,8 +41,6 @@ const starsLabel = (n: number) => (locale === "pt" ? `${n} de 5 estrelas` : `${n
                 <Icon
                   name="star"
                   size={14}
-                  strokeWidth={1.5}
-                  filled={s < review.rating}
                   class={s < review.rating ? "text-amber" : "text-granite/20"}
                 />
               ))}

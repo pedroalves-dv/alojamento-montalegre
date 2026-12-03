@@ -200,11 +200,11 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
               <li class="flex break-inside-avoid items-center gap-2.5 min-h-[34px] py-1 border-b border-dashed border-granite/15 text-sm">
                 <span
                   class:list={[
-                    "grid size-[22px] shrink-0 place-items-center rounded-full",
+                    "grid size-[26px] shrink-0 place-items-center rounded-full",
                     item.mode === "walk" ? "bg-forest/15 text-forest" : "bg-amber/15 text-amber-deep",
                   ]}
                 >
-                  <Icon name={item.mode === "walk" ? "hiking" : "car"} size={13} />
+                  <Icon name={item.mode === "walk" ? "on-foot" : "by-car"} size={16} />
                 </span>
                 <span class="grow text-body">{item.label[locale]}</span>
                 <span class="text-muted whitespace-nowrap tabular-nums">

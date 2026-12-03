@@ -31,7 +31,8 @@ function contactRows(p: (typeof properties)[number]) {
   const google = p.google?.url && {
     icon: "google" as const,
     label: `Google · ${p.google.reviewCount} ${tProperty("reviewsLabel")}`,
-    value: `${p.google.score} ★`,
+    value: p.google.score,
+    star: true,
     href: p.google.url,
     external: true,
     hint: t("googleProfile"),
@@ -83,7 +84,10 @@ function contactRows(p: (typeof properties)[number]) {
                     </span>
                     <span class="grow leading-tight">
                       <span class="block text-xs text-muted">{row.label}</span>{" "}
-                      <span class="mt-0.5 block text-[15px] font-medium text-granite">{row.value}</span>
+                      <span class="mt-0.5 block text-[15px] font-medium text-granite">
+                        {row.value}{" "}
+                        {"star" in row && <Icon name="star" class="inline size-[0.9em] align-[-0.08em]" />}
+                      </span>
                     </span>{" "}
                     <span class="sr-only">
                       {"hint" in row && `${row.hint} `}— {p.name[locale]}

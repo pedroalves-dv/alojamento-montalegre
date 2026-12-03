@@ -44,7 +44,7 @@ const [amount, unit] = perNight?.split(" / ") ?? [];
             {/* Same height as the price block. The count is lined up with the "/ noite" baseline */}
             <p class="hidden min-[370px]:flex flex-col justify-between leading-none">
               <span class="font-serif text-[1.75rem] text-granite whitespace-nowrap translate-y-[3px]">
-                {rating.score} <span aria-hidden="true" class="text-amber">★</span>
+                {rating.score} <Icon name="star" class="inline size-[0.9em] align-[-0.08em] text-amber" />
               </span>
               {rating.count !== null && (
                 <span class="text-[0.6875rem] tracking-[0.03em] text-muted whitespace-nowrap -translate-y-0.5">

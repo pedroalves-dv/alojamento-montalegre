@@ -1,6 +1,7 @@
 ---
 // Compact, text-only review summary: "★ 5.0 Google (4) · 9.5 Booking.com (4)".
 // Ratings link to their source when a URL is available.
+import Icon from "@/components/ui/Icon.astro";
 import type { Property } from "@/types/property";
 
 interface Props {
@@ -17,10 +18,10 @@ const { property, reviewsLabel, plain = false, tinted = false, class: className 
 
 const ratings = [
   ...(property.google
-    ? [{ score: `★ ${property.google.score}`, source: "Google", count: property.google.reviewCount, url: property.google.url, tint: "text-amber-deep" }]
+    ? [{ star: true, score: property.google.score, source: "Google", count: property.google.reviewCount, url: property.google.url, tint: "text-amber-deep" }]
     : []),
   ...(property.booking.score !== null
-    ? [{ score: property.booking.score, source: "Booking.com", count: property.booking.reviewCount, url: property.booking.url, tint: "text-booking" }]
+    ? [{ star: false, score: property.booking.score, source: "Booking.com", count: property.booking.reviewCount, url: property.booking.url, tint: "text-booking" }]
     : []),
 ];
 ---
@@ -31,7 +32,10 @@ const ratings = [
       {ratings.map((r, i) => {
         const content = (
           <>
-            <span class:list={["font-semibold", tinted ? r.tint : "text-granite"]}>{r.score}</span> {r.source}
+            <span class:list={["font-semibold", tinted ? r.tint : "text-granite"]}>
+              {r.star && <Icon name="star" class="inline size-[0.9em] align-[-0.08em]" />} {r.score}
+            </span>{" "}
+            {r.source}
             {r.count !== null && <span class="sr-only">— {r.count} {reviewsLabel}</span>}
             {r.count !== null && <span aria-hidden="true"> ({r.count})</span>}
           </>
