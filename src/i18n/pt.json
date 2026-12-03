@@ -47,7 +47,9 @@
     "complaintsBook": "Livro de Reclamações Eletrónico",
     "privacyLink": "Privacidade",
     "legalLink": "Informação legal",
-    "disputesLink": "Resolução de litígios"
+    "disputesLink": "Resolução de litígios",
+    "reviewsCheckLink": "Como verificamos avaliações",
+    "socialHeading": "{name} nas redes"
   },
   "Regiao": {
     "heroHeadline1": "Montalegre e as Terras de Barroso",
@@ -181,10 +183,14 @@
   },
   "Legal": {
     "heading": "Informação Legal",
-    "intro": "Privacidade, livro de reclamações, resolução de litígios de consumo e créditos das fotografias deste site.",
+    "intro": "Privacidade, avaliações, livro de reclamações, resolução de litígios de consumo e créditos das fotografias deste site.",
     "by": "Fotografia de",
     "removal": "Se reconhecer aqui uma fotografia sua e preferir que seja retirada,",
     "removalLink": "entre em contacto connosco",
+    "reviewsHeading": "Avaliações",
+    "reviewsSources": "As avaliações neste site são uma seleção das que os hóspedes deixaram no Google, no Booking.com e no Facebook.",
+    "reviewsChecked": "Só mostramos avaliações de pessoas que o responsável de cada casa reconhece como clientes, e nada lhes foi dado em troca. As palavras são as de quem escreveu; as traduções estão assinaladas.",
+    "reviewsOrder": "Aparecem das mais recentes para as mais antigas e ficam no site até serem substituídas. As notas gerais e o número de avaliações são os de cada plataforma.",
     "complaintsHeading": "Livro de Reclamações",
     "complaintsText": "Pode apresentar uma reclamação no Livro de Reclamações Eletrónico, a plataforma digital da Direção-Geral do Consumidor:",
     "disputesHeading": "Resolução de Litígios",

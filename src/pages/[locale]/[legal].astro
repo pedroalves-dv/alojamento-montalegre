@@ -1,5 +1,6 @@
 ---
-// Legal information: the privacy notice (GDPR art. 13), the complaints book and the consumer
+// Legal information: the privacy notice (GDPR art. 13), how reviews are checked (DL 57/2008
+// art. 10.º-A), the complaints book and the consumer
 // arbitration centres (Portuguese consumer law), then the photo credits the Creative Commons
 // licences require. Text still to be confirmed by the owners starts with "[" and shows highlighted.
 // Linked from the footer of every page, and kept out of search results.
@@ -88,6 +89,9 @@ const licenseText = (c: (typeof credits)[number]) => (typeof c.license === "stri
       <a href={DATA_PROTECTION_AUTHORITY.url} target="_blank" rel="noopener" class={link}>{bareUrl(DATA_PROTECTION_AUTHORITY.url)}</a>
     </p>
     <p class="mt-4 text-sm text-muted">{t("updated", { date: updated })}</p>
+
+    <h2 id="reviews" class:list={["mt-12", h2]}>{t("reviewsHeading")}</h2>
+    {(["reviewsSources", "reviewsChecked", "reviewsOrder"] as const).map((key) => <p class="mt-3 text-body leading-relaxed">{t(key)}</p>)}
 
     <h2 id="complaints" class:list={["mt-12", h2]}>{t("complaintsHeading")}</h2>
     <p class="mt-3 text-body leading-relaxed">

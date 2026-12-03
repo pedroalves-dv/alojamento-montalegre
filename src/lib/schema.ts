@@ -40,8 +40,8 @@ export function website(locale: Locale) {
 export function lodging(property: Property, locale: Locale, imageUrls: string[]) {
   const [street, , postalCode] = property.address.pt.split(",").map((s) => s.trim());
   const url = absoluteUrl(`/${locale}/${property.slug}`);
-  // The house's Google profile and listings, so Google ties this page to the same place
-  const sameAs = [property.google?.url, property.booking.url, property.airbnbUrl].filter(Boolean);
+  // The house's Google profile, listings and social pages, so Google ties this page to the same place
+  const sameAs = [property.google?.url, property.booking.url, property.airbnbUrl, property.facebookUrl, property.instagramUrl].filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",

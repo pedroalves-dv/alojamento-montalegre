@@ -6,18 +6,23 @@ export interface PropertyBooking {
   reviewCount: number | null;
 }
 
-export type ReviewPlatform = "Google" | "Booking.com" | "TripAdvisor" | "Airbnb";
+export type ReviewPlatform = "Google" | "Booking.com" | "TripAdvisor" | "Airbnb" | "Facebook";
 
 export interface PropertyReview {
   /** Store as "First L." — the full surname is never shown (enforced at render time too). */
   author: string;
   country?: LocalizedString;
+  /** The author's own words in `lang`; the other language is our translation, marked on the card. */
   text: LocalizedString;
+  /** The language the guest wrote in. */
+  lang: "pt" | "es" | "fr";
   platform: ReviewPlatform;
-  rating: number; // out of 5
+  /** Out of 5. null: no score, only a recommendation (Facebook). */
+  rating: number | null;
 }
 
 export interface PropertyReviewsConfig {
+  /** Newest first (the legal page says so). Only authors the owner recognises as customers. */
   items: PropertyReview[];
   allReviewsUrl: string | null;
 }
@@ -46,6 +51,8 @@ export interface Property {
   amenities: LocalizedStringArray;
   booking: PropertyBooking;
   airbnbUrl: string | null;
+  facebookUrl: string | null;
+  instagramUrl: string | null;
   phone?: string;
   /** null: bookings by phone only (no WhatsApp buttons on this house). */
   whatsappMessage: LocalizedString | null;

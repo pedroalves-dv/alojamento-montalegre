@@ -47,7 +47,9 @@
     "complaintsBook": "Electronic complaints book (Livro de Reclamações)",
     "privacyLink": "Privacy",
     "legalLink": "Legal information",
-    "disputesLink": "Dispute resolution"
+    "disputesLink": "Dispute resolution",
+    "reviewsCheckLink": "How we check reviews",
+    "socialHeading": "Follow {name}"
   },
   "Regiao": {
     "heroHeadline1": "Montalegre and the Barroso Highlands",
@@ -181,10 +183,14 @@
   },
   "Legal": {
     "heading": "Legal Information",
-    "intro": "Privacy, complaints book, consumer dispute resolution and credits for the photos on this site.",
+    "intro": "Privacy, reviews, complaints book, consumer dispute resolution and credits for the photos on this site.",
     "by": "Photo by",
     "removal": "If you recognise one of your photographs here and would like it removed,",
     "removalLink": "please get in touch",
+    "reviewsHeading": "Reviews",
+    "reviewsSources": "The reviews on this site are a selection of those guests left on Google, Booking.com and Facebook.",
+    "reviewsChecked": "We only show reviews by people each house's host recognises as guests, and nothing was given in exchange. The words are the author's own; translations are marked.",
+    "reviewsOrder": "They're shown newest first and stay on the site until we replace them. Overall scores and review counts are each platform's own.",
     "complaintsHeading": "Complaints Book",
     "complaintsText": "You can file a complaint in Portugal's electronic complaints book (Livro de Reclamações Eletrónico), the online platform of the Directorate-General for Consumers:",
     "disputesHeading": "Dispute Resolution",

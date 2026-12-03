@@ -31,10 +31,21 @@ const reviewGroups = properties
     ],
   }))
   .filter((g) => g.links.length > 0);
+// Only the houses that have their own social pages get a block
+const socialGroups = properties
+  .map((p) => ({
+    name: p.name[locale],
+    links: [
+      ...(p.facebookUrl ? [{ href: p.facebookUrl, site: "Facebook", icon: "facebook" as const }] : []),
+      ...(p.instagramUrl ? [{ href: p.instagramUrl, site: "Instagram", icon: "instagram" as const }] : []),
+    ],
+  }))
+  .filter((g) => g.links.length > 0);
 const licences = properties.filter((p) => p.licenseNumber);
 const legal = pageHref(locale, "legal");
 const legalLinks = [
   { href: `${legal}#privacy`, label: t("privacyLink") },
+  { href: `${legal}#reviews`, label: t("reviewsCheckLink") },
   { href: `${legal}#disputes`, label: t("disputesLink") },
   { href: `${legal}#credits`, label: t("creditsLink") },
 ];
@@ -81,6 +92,22 @@ const legalLinks = [
         <Icon name="mail" size={14} />
         {config.email}
       </a>
+      {
+        socialGroups.map(({ name, links }) => (
+          <>
+            <p class:list={[headingClass, "mt-4"]}>{t("socialHeading", { name })}</p>
+            <div class="flex flex-wrap gap-x-4">
+              {links.map(({ href, site, icon }) => (
+                <a href={href} target="_blank" rel="noopener" class:list={[linkClass, "flex items-center gap-2"]}>
+                  <Icon name={icon} size={14} />
+                  {site}
+                  <span class="sr-only"> — {name}</span>
+                </a>
+              ))}
+            </div>
+          </>
+        ))
+      }
       <p class:list={[headingClass, "mt-4"]}>{t("reviewsHeading")}</p>
       <div class="flex flex-col gap-3">
         {

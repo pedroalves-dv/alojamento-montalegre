@@ -71,6 +71,8 @@ export const properties: Property[] = [
       url: "https://share.google/c6ZNGUsFEODd3yNOd",
     },
     airbnbUrl: null,
+    facebookUrl: "https://www.facebook.com/profile.php?id=100094692040743",
+    instagramUrl: "https://www.instagram.com/alojamentomoinho/",
     phone: "+351 935 663 060",
     whatsappMessage: {
       pt: "Olá, gostaria de saber mais sobre a Casa do Moinho",
@@ -93,11 +95,12 @@ export const properties: Property[] = [
       allReviewsUrl: "https://share.google/c6ZNGUsFEODd3yNOd",
       items: [
         {
-          author: "Sergio T.",
+          author: "Manuel M.",
           text: {
-            pt: "Obrigado pela simpática recepção ao sr. João e sr. Nuno.",
-            en: "Thank you for the warm welcome from Mr. João and Mr. Nuno.",
+            pt: "Espectacular",
+            en: "Spectacular",
           },
+          lang: "pt",
           platform: "Google",
           rating: 5,
         },
@@ -108,26 +111,49 @@ export const properties: Property[] = [
             pt: "A localização, a paisagem e a atenção do proprietário.",
             en: "The location, the scenery and the owner's attentiveness.",
           },
+          lang: "es",
           platform: "Booking.com",
+          rating: 5,
+        },
+        {
+          author: "Sergio T.",
+          text: {
+            pt: "Obrigado pela simpática recepção ao sr. João e sr. Nuno.",
+            en: "Thank you for the warm welcome from Mr. João and Mr. Nuno.",
+          },
+          lang: "pt",
+          platform: "Google",
           rating: 5,
         },
         {
           author: "Lidia C.",
           text: {
-            pt: "Local tranquilo para um momento de relax.",
-            en: "A tranquil spot for a moment of relaxation.",
+            pt: "Local tranquilo para um momento de relax",
+            en: "A tranquil spot for a moment of relaxation",
           },
+          lang: "pt",
           platform: "Google",
           rating: 5,
         },
         {
-          author: "Manuel M.",
+          author: "Rafael R.",
           text: {
-            pt: "Espectacular.",
-            en: "Spectacular.",
+            pt: "Espaço incrível. A Casa dispõe de excelentes condições, muito acolhedora e confortável, limpa e equipada. Está inserido numa lindíssima paisagem, com uma energia magnifica. Óptimo refugio para convívio familiar ou entre amigos, como também para relaxar e entrar em profundo estado de conexão com natureza.",
+            en: "An incredible place. The house is in excellent condition, very welcoming and comfortable, clean and well equipped. It sits in a beautiful landscape with a wonderful energy. A great refuge for time with family or friends, and also to relax and feel deeply connected with nature.",
           },
-          platform: "Google",
-          rating: 5,
+          lang: "pt",
+          platform: "Facebook",
+          rating: null,
+        },
+        {
+          author: "Carlos A.",
+          text: {
+            pt: "A calma e o encanto da montanha numa região absolutamente a descobrir pela sua beleza natural, as suas gentes e a sua gastronomia. As instalações são super acolhedoras e estão perfeitamente cuidadas. Adoro!",
+            en: "The calm and charm of the mountains, in a region well worth discovering for its natural beauty, its people and its food. The facilities are really cosy and perfectly looked after. I love it!",
+          },
+          lang: "fr",
+          platform: "Facebook",
+          rating: null,
         },
       ],
     },
@@ -255,6 +281,8 @@ export const properties: Property[] = [
       url: "https://share.google/G2otAJCCjsx65SQcV",
     },
     airbnbUrl: null,
+    facebookUrl: null,
+    instagramUrl: null,
     phone: "+351 276 511 237",
     // The owner takes Casa de Campo O Castelo bookings on the landline only
     whatsappMessage: null,
@@ -276,30 +304,33 @@ export const properties: Property[] = [
       allReviewsUrl: "https://share.google/G2otAJCCjsx65SQcV",
       items: [
         {
-          author: "Hugo C.",
-          text: {
-            pt: "Adorei o Castelo — a proprietária muito simpática, quartos muito aconchegantes, vista para a Vila de Montalegre e terraço junto ao castelo. Ficou a promessa de voltar novamente.",
-            en: "Loved O Castelo — very friendly owner, wonderfully cosy rooms, views over Montalegre, and a terrace right next to the castle. We promised ourselves we'd be back.",
-          },
-          platform: "Google",
-          rating: 5,
-        },
-        {
           // Google, 2026-11 (checked on the profile 2026-12-02)
           author: "Catarina P.",
           text: {
             pt: "Quarto muito limpo e cheiroso, pequeno almoço muito bom com compota de abóbora caseira.",
             en: "A very clean, fresh-smelling room, and a very good breakfast with homemade pumpkin jam.",
           },
+          lang: "pt",
           platform: "Google",
           rating: 5,
         },
         {
           author: "Rui M.",
           text: {
-            pt: "No restaurante as refeições são maravilhosas, e a Senhora Anabela Dias é uma simpatia.",
+            pt: "No restaurante as refeições são maravilhosas, e a Senhora Anabela Dias, é uma simpatia.",
             en: "The meals in the restaurant are wonderful, and Senhora Anabela Dias is a delight.",
           },
+          lang: "pt",
+          platform: "Google",
+          rating: 5,
+        },
+        {
+          author: "Hugo C.",
+          text: {
+            pt: "Adorei O Castelo...a proprietária muito simpática...quartos muito aconchegantes...fiquei com vista para a Vila do Montalegre...com terraço junto ao castelo...ficou a promessa de voltar novamente",
+            en: "Loved O Castelo...the owner very friendly...very cosy rooms...mine looked out over the town of Montalegre...with a terrace by the castle...left promising to come back",
+          },
+          lang: "pt",
           platform: "Google",
           rating: 5,
         },
@@ -309,6 +340,7 @@ export const properties: Property[] = [
             pt: "Achei um lugar muito acolhedor e as pessoas muito simpáticas. A localização é excelente.",
             en: "A very welcoming place, and the people are really friendly. The location is excellent.",
           },
+          lang: "pt",
           platform: "Google",
           rating: 5,
         },
