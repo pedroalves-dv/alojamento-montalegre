@@ -8,17 +8,19 @@ interface Props {
   reviewsLabel: string;
   /** Render as plain text (e.g. inside a card that is itself a link). */
   plain?: boolean;
+  /** Colour each score by its source (the pill on the house cards' photos). */
+  tinted?: boolean;
   class?: string;
 }
 
-const { property, reviewsLabel, plain = false, class: className } = Astro.props;
+const { property, reviewsLabel, plain = false, tinted = false, class: className } = Astro.props;
 
 const ratings = [
   ...(property.google
-    ? [{ score: `★ ${property.google.score}`, source: "Google", count: property.google.reviewCount, url: property.google.url }]
+    ? [{ score: `★ ${property.google.score}`, source: "Google", count: property.google.reviewCount, url: property.google.url, tint: "text-amber-deep" }]
     : []),
   ...(property.booking.score !== null
-    ? [{ score: property.booking.score, source: "Booking.com", count: property.booking.reviewCount, url: property.booking.url }]
+    ? [{ score: property.booking.score, source: "Booking.com", count: property.booking.reviewCount, url: property.booking.url, tint: "text-booking" }]
     : []),
 ];
 ---
@@ -29,7 +31,7 @@ const ratings = [
       {ratings.map((r, i) => {
         const content = (
           <>
-            <span class="font-semibold text-granite">{r.score}</span> {r.source}
+            <span class:list={["font-semibold", tinted ? r.tint : "text-granite"]}>{r.score}</span> {r.source}
             {r.count !== null && <span class="sr-only">— {r.count} {reviewsLabel}</span>}
             {r.count !== null && <span aria-hidden="true"> ({r.count})</span>}
           </>

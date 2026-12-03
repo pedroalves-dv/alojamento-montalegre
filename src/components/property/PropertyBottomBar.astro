@@ -30,24 +30,24 @@ const [amount, unit] = perNight?.split(" / ") ?? [];
 >
   {
     perNight ? (
-      <div class="flex items-stretch gap-3 sm:gap-4 min-w-0">
+      <div class="flex items-stretch gap-2.5 sm:gap-4 min-w-0">
         <p class="leading-none">
           <span class="block text-xs text-muted mb-1.5">{fromLabel}</span>
-          <span class="font-serif text-[1.75rem] text-granite whitespace-nowrap">
+          <span class="text-[1.5625rem] tracking-[-0.025em] text-granite whitespace-nowrap">
             {amount}
-            {unit && <span class="font-stack text-[0.6875rem] tracking-[0.03em] text-muted"> / {unit}</span>}
+            {unit && <span class="text-[0.6875rem] tracking-[0.03em] text-muted"> / {unit}</span>}
           </span>
         </p>
         {rating && (
           <>
-            <span aria-hidden="true" class="hidden min-[370px]:block w-px bg-granite/15" />
+            <span aria-hidden="true" class="hidden min-[370px]:block w-px shrink-0 bg-granite/15" />
             {/* Same height as the price block. The count is lined up with the "/ noite" baseline */}
             <p class="hidden min-[370px]:flex flex-col justify-between leading-none">
               <span class="font-serif text-[1.75rem] text-granite whitespace-nowrap translate-y-[3px]">
                 {rating.score} <span aria-hidden="true" class="text-amber">★</span>
               </span>
               {rating.count !== null && (
-                <span class="text-[0.6875rem] tracking-[0.03em] text-muted whitespace-nowrap -translate-y-[3px]">
+                <span class="text-[0.6875rem] tracking-[0.03em] text-muted whitespace-nowrap -translate-y-0.5">
                   {rating.count} {reviewsLabel}
                 </span>
               )}
@@ -72,13 +72,13 @@ const [amount, unit] = perNight?.split(" / ") ?? [];
           >
             <Icon name="phone" size={18} strokeWidth={1.8} />
           </a>
-          <a href={requestHref} class="btn-primary h-12 shrink-0 whitespace-nowrap px-5 text-[0.9375rem]">
+          <a href={requestHref} class="btn-primary h-12 shrink-0 whitespace-nowrap px-4 sm:px-5 text-[0.9375rem]">
             <Icon name="whatsapp" size={18} />
             {ctaLabel}
           </a>
         </>
       ) : (
-        <a href={telHref(phone)} class="btn-primary h-12 shrink-0 whitespace-nowrap px-5 text-[0.9375rem]">
+        <a href={telHref(phone)} class="btn-primary h-12 shrink-0 whitespace-nowrap px-4 sm:px-5 text-[0.9375rem]">
           <Icon name="phone" size={18} strokeWidth={1.8} />
           {ctaLabel}
         </a>

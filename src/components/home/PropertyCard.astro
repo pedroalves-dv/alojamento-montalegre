@@ -16,6 +16,40 @@ const t = useTranslations(locale, "Home");
 const tProperty = useTranslations(locale, "PropertyDetail");
 const cover = await resolveImage(property.images[0]!);
 const byRoom = property.rentedBy === "room";
+const [amount, unit] =
+  property.priceFrom !== null ? tProperty("perNight", { price: property.priceFrom }).split(" / ") : [];
+
+// Three tiles: a number and an icon each, the words read out to screen readers. Icons are drawn with
+// different margins, so each has its own size to stand as tall as the digits
+const facts = [
+  {
+    value: property.capacity,
+    text: t("propertyPersons", { count: property.capacity }),
+    icon: "users" as const,
+    size: 27,
+    stroke: 1.55,
+    tone: "bg-forest/10 text-forest",
+  },
+  {
+    value: property.rooms,
+    text: t(byRoom ? "propertyGuestRooms" : "propertyRooms", { count: property.rooms }),
+    icon: "bed" as const,
+    size: 30,
+    stroke: 1.4,
+    tone: "bg-amber/14 text-amber-deep",
+  },
+  // Rooms let one by one: a bathroom count wouldn't say what a guest gets, so the restaurant stands here
+  property.restaurantInfo
+    ? { value: null, text: tProperty("restaurantFact"), icon: "restaurant" as const, size: 25, stroke: 1.7, tone: "bg-river/12 text-river" }
+    : {
+        value: property.bathrooms,
+        text: tProperty("bathrooms", { count: property.bathrooms }),
+        icon: "bath" as const,
+        size: 27,
+        stroke: 1.55,
+        tone: "bg-river/12 text-river",
+      },
+];
 ---
 
 <!--
@@ -26,55 +60,72 @@ const byRoom = property.rentedBy === "room";
 <article
   class="group relative flex flex-col overflow-hidden rounded-box border border-granite/15 bg-white transition-[border-color,box-shadow,translate] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-safe:hover:-translate-y-0.5 hover:border-granite/30 hover:shadow-[0_14px_36px_-18px_rgba(42,42,40,0.22)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-forest"
 >
-  <div class="aspect-[3/2] overflow-hidden bg-granite/5">
-    <Picture
-      src={cover}
-      alt=""
-      formats={imageFormats}
-      widths={[480, 720, 960, 1200]}
-      sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
-      class="size-full object-cover"
-    />
-  </div>
-
   <div class="flex flex-1 flex-col gap-4 p-5 md:p-6">
     <div>
       <h3 class="heading-3 text-granite">
-        <a href={`/${locale}/${property.slug}`} class="outline-none after:absolute after:inset-0 after:content-['']">
+        <a href={`/${locale}/${property.slug}`} class="outline-none after:absolute after:inset-0 after:z-10 after:content-['']">
           {property.name[locale]}
         </a>
       </h3>
       <p class="mt-1 text-muted">{property.tagline[locale]}</p>
     </div>
 
-    <RatingLine property={property} reviewsLabel={tProperty("reviewsLabel")} plain />
+    <ul class="grid grid-cols-3 gap-2">
+      {
+        facts.map((fact) => (
+          <li class:list={["flex min-h-13 items-center justify-center gap-2 rounded-box px-1.5", fact.tone]}>
+            {fact.value !== null && (
+              <span class="font-serif text-[1.875rem] leading-none" aria-hidden="true">
+                {fact.value}
+              </span>
+            )}
+            <Icon name={fact.icon} size={fact.size} strokeWidth={fact.stroke} class="-translate-y-px" />
+            <span class="sr-only">{fact.text}</span>
+          </li>
+        ))
+      }
+    </ul>
 
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-body">
-      <span class="flex items-center gap-1.5">
-        <Icon name="users" size={15} strokeWidth={1.8} class="text-muted" />
-        {t("propertyPersons", { count: property.capacity })}
-      </span>
-      <span class="flex items-center gap-1.5">
-        <Icon name="bed" size={15} strokeWidth={1.8} class="text-muted" />
-        {t(byRoom ? "propertyGuestRooms" : "propertyRooms", { count: property.rooms })}
-      </span>
-    </div>
-
-    <div class="mt-auto flex items-end justify-between gap-4 border-t border-granite/10 pt-4">
+    <div class="mt-auto flex items-center justify-between gap-3 border-t border-granite/10 pt-4">
       {
         property.priceFrom !== null ? (
-          <p class="text-sm text-muted">
-            {tProperty(byRoom ? "fromLabelRoom" : "fromLabel")}
-            <span class="block text-lg font-medium text-granite">{tProperty("perNight", { price: property.priceFrom })}</span>
+          <p>
+            <span class="block text-xs text-muted">{tProperty(byRoom ? "fromLabelRoom" : "fromLabel")}</span>
+            <span class="text-[1.6875rem] leading-tight tracking-[-0.025em] text-granite whitespace-nowrap">{amount}</span>{" "}
+            {unit && <span class="text-xs text-muted whitespace-nowrap">/ {unit}</span>}
           </p>
         ) : (
           <span />
         )
       }
-      <span class="inline-flex items-center gap-1.5 font-medium text-forest" aria-hidden="true">
+      <span
+        class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-forest/12 px-5 text-sm font-medium text-granite whitespace-nowrap transition-colors group-hover:bg-forest/20"
+        aria-hidden="true"
+      >
         {t(byRoom ? "propertyCardCtaRooms" : "propertyCardCta")}
         <Icon name="arrow-right" class="transition-transform duration-200 group-hover:translate-x-1" />
       </span>
     </div>
+  </div>
+
+  <!-- Shown above the text; it comes after it in the page so the house name is read before its ratings -->
+  <div class="relative order-first">
+    <div class="aspect-[3/2] overflow-hidden bg-granite/5">
+      <Picture
+        src={cover}
+        alt=""
+        formats={imageFormats}
+        widths={[480, 720, 960, 1200]}
+        sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
+        class="size-full object-cover"
+      />
+    </div>
+    <RatingLine
+      property={property}
+      reviewsLabel={tProperty("reviewsLabel")}
+      plain
+      tinted
+      class="absolute bottom-3 left-3 mr-3 rounded-full bg-fog/95 px-3 py-1.5 text-[13px]! shadow-[0_2px_10px_rgba(0,0,0,0.18)]"
+    />
   </div>
 </article>
