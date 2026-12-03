@@ -3,7 +3,7 @@ import type { RegiaoSection } from "@/types/regiao";
 export const regiao: RegiaoSection[] = [
   {
     title: {
-      pt: "Montalegre e o seu Castelo",
+      pt: "Montalegre e o Seu Castelo",
       en: "Montalegre and Its Castle",
     },
     body: {
@@ -92,8 +92,8 @@ export const regiao: RegiaoSection[] = [
   },
   {
     title: {
-      pt: "Sexta 13 — a Noite das Bruxas",
-      en: "Friday the 13th — the Night of the Witches",
+      pt: "Sexta 13 — A Noite das Bruxas",
+      en: "Friday the 13th — The Night of the Witches",
     },
     body: {
       pt: "O Barroso sempre teve as suas bruxas, benzedeiras e mezinhas, e Montalegre transformou essa tradição numa festa. Sempre que o calendário traz uma sexta-feira 13 — uma a três vezes por ano —, a vila enche-se à noite com animação de rua, fogo e música entre as ruas do centro histórico. Atrai milhares de visitantes de todo o país. Se a sua visita coincidir, reserve com tempo e conte com uma noite longa.",
