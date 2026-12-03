@@ -38,7 +38,8 @@ const heroImage = await resolveImage("/images/casa-do-moinho/1.jpg");
     <a href={pageHref(locale, "regiao")} class="btn-outline-light">{t("ctaConhecerRegiao")}</a>
   </PageHero>
 
-  <section id="casas" class="container-site section-y">
+  <!-- Anchor target: scroll past most of the top padding, so no hero shows and the heading sits just under the header -->
+  <section id="casas" class="container-site section-y -scroll-mt-12 md:-scroll-mt-16">
     <h2 class="heading-2 text-granite mb-8 md:mb-12">{t("propertiesHeading")}</h2>
     <div class="grid gap-6 md:grid-cols-2 md:gap-8">
       {properties.map((property) => <PropertyCard property={property} locale={locale} />)}
