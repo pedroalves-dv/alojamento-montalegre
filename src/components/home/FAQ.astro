@@ -16,8 +16,9 @@ const t = useTranslations(locale, "Home");
 ---
 
 <section class="container-site section-y">
-  <div class="max-w-3xl mx-auto">
-    <h2 class="heading-2 text-granite mb-8 md:mb-10">{t("faqHeading")}</h2>
+  <!-- From 1024 px: heading on the left, questions on the right -->
+  <div class="grid lg:grid-cols-[5fr_8fr] gap-x-16 gap-y-8 items-start">
+    <h2 class="heading-2 text-granite">{t("faqHeading")}</h2>
     <div class="divide-y divide-granite/10 rounded-box border border-granite/15 bg-white">
       {
         items.map((item) => (
