@@ -10,16 +10,16 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
   ogImage="home"
   noindex
 >
-  <section class="min-h-[60svh] flex items-center justify-center px-6 py-24 text-center">
+  <section class="min-h-[60svh] flex items-center justify-center px-6 py-12 text-center">
     <div class="max-w-xl">
-      <p class="font-serif text-8xl text-forest mb-4">404</p>
-      <h1 class="font-serif text-4xl text-granite mb-2">Página não encontrada</h1>
-      <p class="text-muted mb-1">A página que procura não existe ou foi movida.</p>
-      <p class="text-muted mb-10" lang="en">The page you're looking for doesn't exist or has moved.</p>
-      <div class="flex flex-wrap gap-4 justify-center">
-        <a href="/pt" class="btn-primary">Início</a>
-        <a href="/en" lang="en" class="btn-secondary">Home</a>
-      </div>
+      <p class="font-serif text-8xl text-forest mb-3">404</p>
+      <h1 class="font-serif text-4xl text-granite mb-3 text-balance">Página não encontrada</h1>
+      <!-- One file serves every wrong address, so both languages show, each with its own way home -->
+      <p class="text-muted mb-5 text-balance">A página que procura não existe ou foi movida.</p>
+      <a href="/pt" class="btn-primary min-w-40">Início</a>
+      <hr class="w-12 mx-auto my-6 border-granite/20" />
+      <p class="text-muted mb-5 text-balance" lang="en">The page you're looking for doesn't exist or has moved.</p>
+      <a href="/en" lang="en" class="btn-secondary min-w-40">Home</a>
     </div>
   </section>
 </BaseLayout>
