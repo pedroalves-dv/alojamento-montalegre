@@ -37,13 +37,27 @@ const tNav = useTranslations(locale, "Nav");
           const phone = p.phone ?? config.phoneNumber;
           return (
             <div class="rounded-box border border-granite/15 bg-white p-6 md:p-8 flex flex-col gap-6">
-              <div>
-                <h2 class="heading-3 text-granite">
-                  <a href={`/${locale}/${p.slug}`} class="hover:text-forest">
-                    {p.name[locale]}
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h2 class="heading-3 text-granite">
+                    <a href={`/${locale}/${p.slug}`} class="hover:text-forest">
+                      {p.name[locale]}
+                    </a>
+                  </h2>
+                  <p class="mt-1 text-muted">{p.location[locale]}</p>
+                </div>
+                {p.google?.url && (
+                  <a
+                    href={p.google.url}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${t("googleProfile")} — ${p.name[locale]}`}
+                    class="shrink-0 inline-flex items-center justify-center gap-2 size-11 sm:size-auto sm:h-10 sm:px-4 rounded-full bg-forest/12 text-granite text-sm font-medium transition-colors hover:bg-forest/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                  >
+                    <Icon name="google" size={18} />
+                    <span class="hidden sm:inline">{t("googleProfile")}</span>
                   </a>
-                </h2>
-                <p class="mt-1 text-muted">{p.location[locale]}</p>
+                )}
               </div>
               <div class="flex flex-col gap-3">
                 {p.whatsappMessage && (
@@ -57,17 +71,6 @@ const tNav = useTranslations(locale, "Nav");
                   {phone}
                 </a>
               </div>
-              {p.google?.url && (
-                <a
-                  href={p.google.url}
-                  target="_blank"
-                  rel="noopener"
-                  class="tap-area mt-auto inline-flex items-center gap-1.5 text-sm text-muted hover:text-granite underline-offset-4 hover:underline"
-                >
-                  <Icon name="external" size={14} />
-                  {t("googleProfile")}
-                </a>
-              )}
             </div>
           );
         })
