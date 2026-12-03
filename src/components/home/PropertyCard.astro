@@ -19,34 +19,27 @@ const byRoom = property.rentedBy === "room";
 const [amount, unit] =
   property.priceFrom !== null ? tProperty("perNight", { price: property.priceFrom }).split(" / ") : [];
 
-// Three tiles: a number and an icon each, the words read out to screen readers. Icons are drawn with
-// different margins, so each has its own size to stand as tall as the digits
+// Three tiles: a number and an icon each, the words read out to screen readers
 const facts = [
   {
     value: property.capacity,
     text: t("propertyPersons", { count: property.capacity }),
     icon: "users" as const,
-    size: 27,
-    stroke: 1.55,
     tone: "bg-forest/10 text-forest",
   },
   {
     value: property.rooms,
     text: t(byRoom ? "propertyGuestRooms" : "propertyRooms", { count: property.rooms }),
     icon: "bed" as const,
-    size: 30,
-    stroke: 1.4,
     tone: "bg-amber/14 text-amber-deep",
   },
   // Rooms let one by one: a bathroom count wouldn't say what a guest gets, so the restaurant stands here
   property.restaurantInfo
-    ? { value: null, text: tProperty("restaurantFact"), icon: "restaurant" as const, size: 25, stroke: 1.7, tone: "bg-river/12 text-river" }
+    ? { value: null, text: tProperty("restaurantFact"), icon: "restaurant" as const, tone: "bg-river/12 text-river" }
     : {
         value: property.bathrooms,
         text: tProperty("bathrooms", { count: property.bathrooms }),
         icon: "bath" as const,
-        size: 27,
-        stroke: 1.55,
         tone: "bg-river/12 text-river",
       },
 ];
@@ -79,7 +72,7 @@ const facts = [
                 {fact.value}
               </span>
             )}
-            <Icon name={fact.icon} size={fact.size} strokeWidth={fact.stroke} class="-translate-y-px" />
+            <Icon name={fact.icon} size={36} class="max-[374px]:size-7 -translate-y-px" />
             <span class="sr-only">{fact.text}</span>
           </li>
         ))

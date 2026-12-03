@@ -120,7 +120,7 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
                 {value ? (
                   <span class="block font-serif text-4xl leading-none text-forest">{value}</span>
                 ) : (
-                  <Icon name="restaurant" size={36} strokeWidth={1.4} class="text-forest" />
+                  <Icon name="restaurant" size={36} class="text-forest" />
                 )}{" "}
                 <span class="mt-1.5 block text-xs leading-snug text-muted">{label}</span>
               </li>
@@ -204,7 +204,7 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
                     item.mode === "walk" ? "bg-forest/15 text-forest" : "bg-amber/15 text-amber-deep",
                   ]}
                 >
-                  <Icon name={item.mode === "walk" ? "hiking" : "car"} size={13} strokeWidth={1.8} />
+                  <Icon name={item.mode === "walk" ? "hiking" : "car"} size={13} />
                 </span>
                 <span class="grow text-body">{item.label[locale]}</span>
                 <span class="text-muted whitespace-nowrap tabular-nums">
@@ -275,7 +275,7 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
             )
           }
           <a href={telHref(phone)} class:list={[waMessage ? "btn-secondary" : "btn-primary", "w-full"]}>
-            <Icon name="phone" size={16} strokeWidth={1.8} />
+            <Icon name="phone" size={16} />
             {phone}
           </a>
         </div>
@@ -298,7 +298,7 @@ const moreLink = "group btn-secondary w-full sm:w-auto justify-between sm:justif
       }
       <div class="flex flex-col sm:flex-row gap-3 justify-center [&>*]:w-full sm:[&>*]:w-auto">
         <a href={telHref(phone)} class={waMessage ? "btn-outline-light" : "btn-light"}>
-          <Icon name="phone" size={16} strokeWidth={1.8} />
+          <Icon name="phone" size={16} />
           {phone}
         </a>
       </div>

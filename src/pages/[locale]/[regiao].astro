@@ -174,7 +174,7 @@ const h2 = "heading-2 text-granite";
             <details name="practical" class="accordion group">
               <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-4 px-5 md:px-6 py-4 hover:text-forest transition-colors">
                 <span class="grid size-10 shrink-0 place-items-center rounded-full bg-forest/8 text-forest">
-                  <Icon name={item.icon} size={20} strokeWidth={1.6} />
+                  <Icon name={item.icon} size={20} />
                 </span>
                 <h3 class="grow font-serif text-xl md:text-2xl leading-tight text-granite">{item.title}</h3>
                 <Icon name="chevron-down" size={18} class="text-muted transition-transform duration-200 group-open:rotate-180" />
@@ -200,7 +200,7 @@ const h2 = "heading-2 text-granite";
             <details name="seasons" class="accordion group">
               <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-4 px-5 md:px-6 py-4 hover:text-forest transition-colors">
                 <span class:list={["grid size-10 shrink-0 place-items-center rounded-full", season.look.circle]}>
-                  <Icon name={season.look.icon} size={20} strokeWidth={1.6} />
+                  <Icon name={season.look.icon} size={20} />
                 </span>
                 <div class="grow">
                   <h3 class="font-serif text-xl md:text-2xl leading-tight text-granite">{season.label}</h3>
@@ -241,7 +241,7 @@ const h2 = "heading-2 text-granite";
           routes.map((row) => (
             <div class="flex items-center gap-4 px-5 md:px-6 py-4">
               <span class="max-sm:hidden grid size-10 shrink-0 place-items-center rounded-full bg-amber/15 text-amber-deep">
-                <Icon name="car" size={20} strokeWidth={1.6} />
+                <Icon name="car" size={20} />
               </span>
               <div class="grow min-w-0">
                 <h3 class="font-serif text-xl md:text-2xl leading-tight text-granite">{row.label}</h3>

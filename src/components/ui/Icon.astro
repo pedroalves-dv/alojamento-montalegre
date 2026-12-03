@@ -1,79 +1,38 @@
 ---
-// One entry point for every icon on the site. All icons are Lucide
-// (https://lucide.dev, rendered at build time, no JS) except the WhatsApp and
-// Google (Search, Maps) brand marks (single colour: they take the text colour). Add a new icon by importing it below and adding it to `icons`.
+// One entry point for every icon on the site, rendered at build time with no JS. Three kinds:
+// Lucide (https://lucide.dev) lines for interface marks (arrows, chevrons, close, check, stars);
+// solid Phosphor drawings (./phosphor.ts) for facts, places and contacts; and the WhatsApp,
+// Booking.com and Google (Search, Maps) brand marks. All take the text colour. Add a new icon to the matching list.
 import ArrowRight from "@lucide/astro/icons/arrow-right";
-import Bath from "@lucide/astro/icons/bath";
-import CalendarDays from "@lucide/astro/icons/calendar-days";
-import BedDouble from "@lucide/astro/icons/bed-double";
-import CarFront from "@lucide/astro/icons/car-front";
 import Check from "@lucide/astro/icons/check";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
-import Clock from "@lucide/astro/icons/clock";
 import ExternalLink from "@lucide/astro/icons/external-link";
-import Flower2 from "@lucide/astro/icons/flower-2";
-import Footprints from "@lucide/astro/icons/footprints";
-import HandHeart from "@lucide/astro/icons/hand-heart";
-import House from "@lucide/astro/icons/house";
 import LayoutGrid from "@lucide/astro/icons/layout-grid";
-import Leaf from "@lucide/astro/icons/leaf";
-import MapPin from "@lucide/astro/icons/map-pin";
-import Mail from "@lucide/astro/icons/mail";
 import Menu from "@lucide/astro/icons/menu";
-import Phone from "@lucide/astro/icons/phone";
-import Route from "@lucide/astro/icons/route";
-import Ruler from "@lucide/astro/icons/ruler";
-import Snowflake from "@lucide/astro/icons/snowflake";
 import Star from "@lucide/astro/icons/star";
-import Sun from "@lucide/astro/icons/sun";
-import SunSnow from "@lucide/astro/icons/sun-snow";
-import Users from "@lucide/astro/icons/users";
-import Utensils from "@lucide/astro/icons/utensils";
-import Waves from "@lucide/astro/icons/waves-horizontal";
 import X from "@lucide/astro/icons/x";
+import { solidIcons } from "./phosphor";
 
 const icons = {
-  // UI
   "arrow-right": ArrowRight,
   "chevron-down": ChevronDown,
   "chevron-left": ChevronLeft,
   "chevron-right": ChevronRight,
   close: X,
-  mail: Mail,
   menu: Menu,
   external: ExternalLink,
   grid: LayoutGrid,
   check: Check,
-  clock: Clock,
   star: Star,
-  // Contact & places
-  phone: Phone,
-  "map-pin": MapPin,
-  car: CarFront,
-  // Property facts
-  users: Users,
-  home: House,
-  bed: BedDouble,
-  bath: Bath,
-  sqm: Ruler,
-  restaurant: Utensils,
-  // Region — "Antes de vir"
-  route: Route,
-  waves: Waves,
-  calendar: CalendarDays,
-  hiking: Footprints,
-  seasons: SunSnow,
-  flower: Flower2,
-  sun: Sun,
-  leaf: Leaf,
-  snowflake: Snowflake,
-  hospitality: HandHeart,
 };
 
 // Brand marks (Simple Icons paths, 24 x 24)
 const brandPaths = {
+  // A filled square with the letters cut out: whatever is behind shows through them
+  booking:
+    "M24 0H0v24h24ZM8.575 6.563h2.658c2.108 0 3.473 1.15 3.473 2.898c0 1.15-.575 1.82-.91 2.108l-.287.263l.335.192c.815.479 1.318 1.389 1.318 2.395c0 1.988-1.51 3.257-3.857 3.257H7.449V7.713c0-.623.503-1.126 1.126-1.15m1.7 1.868c-.479.024-.694.264-.694.79v1.893h1.676c.958 0 1.294-.743 1.294-1.365c0-.815-.503-1.318-1.318-1.318zm-.096 4.36c-.407.071-.598.31-.598.79v2.251h1.868c.934 0 1.509-.55 1.509-1.533c0-.934-.599-1.509-1.51-1.509zm7.737 2.394c.743 0 1.341.599 1.341 1.342a1.34 1.34 0 0 1-1.341 1.341a1.355 1.355 0 0 1-1.341-1.341c0-.743.598-1.342 1.34-1.342z",
   whatsapp:
     "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z",
   googlemaps:
@@ -82,11 +41,12 @@ const brandPaths = {
     "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z",
 };
 
-export type IconName = keyof typeof icons | keyof typeof brandPaths;
+export type IconName = keyof typeof icons | keyof typeof solidIcons | keyof typeof brandPaths;
 
 interface Props {
   name: IconName;
   size?: number;
+  /** Lucide icons only */
   strokeWidth?: number;
   filled?: boolean;
   class?: string;
@@ -95,8 +55,14 @@ interface Props {
 
 const { name, size = 16, strokeWidth = 2, filled, class: className, label } = Astro.props;
 const a11y = label ? { "aria-label": label, role: "img" as const } : { "aria-hidden": "true" as const };
-const brand = name in brandPaths ? brandPaths[name as keyof typeof brandPaths] : null;
-const LucideIcon = brand ? null : icons[name as keyof typeof icons];
+// Solid and brand marks are plain filled shapes; they differ only in the grid they are drawn on
+const shape =
+  name in solidIcons
+    ? { box: 256, body: solidIcons[name as keyof typeof solidIcons] }
+    : name in brandPaths
+      ? { box: 24, body: `<path d="${brandPaths[name as keyof typeof brandPaths]}"/>` }
+      : null;
+const LucideIcon = shape ? null : icons[name as keyof typeof icons];
 ---
 
 {
@@ -109,8 +75,6 @@ const LucideIcon = brand ? null : icons[name as keyof typeof icons];
       {...a11y}
     />
   ) : (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" class:list={["shrink-0", className]} {...a11y}>
-      <path d={brand!} />
-    </svg>
+    <svg width={size} height={size} viewBox={`0 0 ${shape!.box} ${shape!.box}`} fill="currentColor" class:list={["shrink-0", className]} {...a11y} set:html={shape!.body} />
   )
 }

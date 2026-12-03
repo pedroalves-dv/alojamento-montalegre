@@ -79,7 +79,7 @@ function contactRows(p: (typeof properties)[number]) {
                         i === 0 ? "bg-forest text-white group-hover:bg-moss" : "bg-forest/12 text-forest group-hover:bg-forest/20",
                       ]}
                     >
-                      <Icon name={row.icon} size={17} strokeWidth={1.8} />
+                      <Icon name={row.icon} size={17} />
                     </span>
                     <span class="grow leading-tight">
                       <span class="block text-xs text-muted">{row.label}</span>{" "}
@@ -106,7 +106,7 @@ function contactRows(p: (typeof properties)[number]) {
       </div>
       <a href={mailHref()} class="btn-secondary w-full md:w-auto shrink-0 whitespace-nowrap text-[13px] min-[360px]:text-sm px-4">
         <!-- Below 360px wide the address alone fills the button -->
-        <Icon name="mail" size={16} strokeWidth={1.8} class="max-[359px]:hidden" />
+        <Icon name="mail" size={16} class="max-[359px]:hidden" />
         {config.email}
       </a>
     </div>

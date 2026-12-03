@@ -70,7 +70,7 @@ const [amount, unit] = perNight?.split(" / ") ?? [];
             aria-label={`${callLabel} ${phone}`}
             class="hidden sm:grid size-12 shrink-0 place-items-center rounded-full bg-forest/12 text-granite transition-colors hover:bg-forest/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
           >
-            <Icon name="phone" size={18} strokeWidth={1.8} />
+            <Icon name="phone" size={18} />
           </a>
           <a href={requestHref} class="btn-primary h-12 shrink-0 whitespace-nowrap px-4 sm:px-5 text-[0.9375rem]">
             <Icon name="whatsapp" size={18} />
@@ -79,7 +79,7 @@ const [amount, unit] = perNight?.split(" / ") ?? [];
         </>
       ) : (
         <a href={telHref(phone)} class="btn-primary h-12 shrink-0 whitespace-nowrap px-4 sm:px-5 text-[0.9375rem]">
-          <Icon name="phone" size={18} strokeWidth={1.8} />
+          <Icon name="phone" size={18} />
           {ctaLabel}
         </a>
       )
