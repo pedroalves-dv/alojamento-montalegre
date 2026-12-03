@@ -89,7 +89,7 @@ const linkClass = (active: boolean) =>
                     current && "bg-forest/6",
                   ]}
                 >
-                  <Icon name="home" size={26} strokeWidth={1.5} class="shrink-0 text-granite" />
+                  <Icon name="home" size={26} class={property.iconColor.onLight} />
                   <span class="flex flex-col">
                     <span class="font-medium text-granite text-sm">{property.name[locale]}</span>
                     <span class="text-muted text-xs mt-0.5">{property.tagline[locale]}</span>
@@ -185,7 +185,7 @@ const linkClass = (active: boolean) =>
         {
           properties.map((property) => (
             <a href={`${home}/${property.slug}`} class="flex items-center gap-4 py-2.5">
-              <Icon name="home" size={32} strokeWidth={1.25} class="text-amber shrink-0 translate-y-0.5" />
+              <Icon name="home" size={32} class:list={["translate-y-0.5", property.iconColor.onDark]} />
               <span class="flex flex-col">
                 <span class="font-medium text-lg">{property.name[locale]}</span>
                 <span class="text-fog/60 text-sm">{property.tagline[locale]}</span>

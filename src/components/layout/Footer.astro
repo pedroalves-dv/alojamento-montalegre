@@ -57,7 +57,7 @@ const legalLinks = [
       {
         properties.map((p) => (
           <a href={`${home}/${p.slug}`} class:list={[linkClass, "flex items-center gap-2"]}>
-            <Icon name="home" size={14} />
+            <Icon name="home" size={14} class={p.iconColor.onDark} />
             {p.name[locale]}
           </a>
         ))
@@ -90,15 +90,14 @@ const legalLinks = [
               <div class="flex flex-wrap gap-x-4 md:gap-y-1">
                 {links.map(({ href, site, brand }) => (
                   <a href={href} target="_blank" rel="noopener" class:list={[linkClass, "flex items-center gap-1.5"]}>
-                    <span
-                      class:list={[
-                        "inline-flex size-3.5 items-center justify-center rounded-[3px] text-[8px] font-bold text-white",
-                        brand === "booking" ? "bg-booking" : "bg-google",
-                      ]}
-                      aria-hidden="true"
-                    >
-                      {brand === "booking" ? "b." : "G"}
-                    </span>
+                    {/* One-colour marks at one size: Booking's is its own tile, the Google G sits on one */}
+                    {brand === "booking" ? (
+                      <Icon name="booking" size={18} class="rounded-[4px] bg-granite text-fog/80" />
+                    ) : (
+                      <span class="inline-flex size-[18px] items-center justify-center rounded-[4px] bg-fog/15 text-fog">
+                        <Icon name="google" size={11} />
+                      </span>
+                    )}
                     {site}
                     <span class="sr-only"> — {name}</span>
                   </a>
@@ -135,7 +134,7 @@ const legalLinks = [
         }
         <p class="max-w-prose">{t("cookieNotice")}</p>
       </div>
-      {/* The DGC's official badge, unedited, linked to the platform (DL 156/2005 art. 5.º-B(2)) */}
+      {/* The DGC's badge in white (see data/legal.ts), linked to the platform (DL 156/2005 art. 5.º-B(2)) */}
       <a href={COMPLAINTS_BOOK_URL} target="_blank" rel="noopener" class="self-start sm:self-auto shrink-0">
         <img
           src={COMPLAINTS_BOOK_BADGE.src}

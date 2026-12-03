@@ -32,6 +32,8 @@ export interface Property {
   slug: string;
   name: LocalizedString;
   tagline: LocalizedString;
+  /** Colour class of the house icon beside its name: on dark backgrounds (phone menu, footer) and light ones (dropdown). */
+  iconColor: { onDark: string; onLight: string };
   description: LocalizedString;
   capacity: number;
   rooms: number;

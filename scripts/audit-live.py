@@ -112,7 +112,7 @@ check("contact: info@ card, no commission claims", "info@alojamentomontalegre.pt
 check("legal: no pending [A confirmar] text", "A confirmar" not in legal and "<mark" not in legal)
 
 # Assets
-for a in ["/complaints-book/blue-positive.png", "/og/pt/home.jpg", "/og/en/casa-de-campo-o-castelo.jpg", "/apple-touch-icon.png", "/favicon.ico"]:
+for a in ["/complaints-book/white-positive.png", "/og/pt/home.jpg", "/og/en/casa-de-campo-o-castelo.jpg", "/apple-touch-icon.png", "/favicon.ico"]:
     s, h, _ = fetch(BASE + a)
     check(f"asset {a}", s == 200, f"{s} {h.get('Content-Type') or h.get('content-type')}")
 

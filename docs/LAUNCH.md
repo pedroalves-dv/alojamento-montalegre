@@ -333,7 +333,7 @@ Run through this before announcing the live domain publicly:
 
 ### Legal
 - [x] RNET number(s) visible in footer
-- [x] Complaints book: the DGC's official badge (blue, unedited, `public/complaints-book/`) in the
+- [x] Complaints book: the DGC's badge in `public/complaints-book/` (white, recoloured from its black file) in the
   footer of every page, linked to livroreclamacoes.pt (DL 156/2005 art. 5.º-B(2)) — 2026-12-02
 - [x] Legal page `/pt/legal`, `/en/legal` (was the credits page; old addresses 301), linked from
   every footer ("Privacidade · Informação legal · Créditos das imagens"). Sections: privacy,

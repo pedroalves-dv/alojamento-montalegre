@@ -3,6 +3,7 @@ import type { Property } from "@/types/property";
 export const properties: Property[] = [
   {
     slug: "casa-do-moinho",
+    iconColor: { onDark: "text-sage", onLight: "text-fern" },
     name: { pt: "Casa do Moinho", en: "Casa do Moinho" },
     tagline: {
       pt: "Casa de férias à beira do rio Cávado",
@@ -198,6 +199,7 @@ export const properties: Property[] = [
   },
   {
     slug: "casa-de-campo-o-castelo",
+    iconColor: { onDark: "text-amber-light", onLight: "text-amber" },
     // The registered name (RNET), also used on its Google profile
     name: { pt: "Casa de Campo O Castelo", en: "Casa de Campo O Castelo" },
     tagline: {

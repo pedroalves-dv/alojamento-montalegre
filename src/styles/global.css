@@ -9,6 +9,10 @@
   --color-moss: #3d5c3a;
   --color-amber: #e59c2e;
   --color-amber-deep: #94590f; /* amber for text on light backgrounds (AA contrast) */
+  /* House icons only (iconColor in data/properties.ts); shades chosen for their background */
+  --color-amber-light: #ecaa45; /* on dark */
+  --color-sage: #9dbd97; /* on dark */
+  --color-fern: #6d9667; /* on light */
   --color-granite: #2a2a28;
   --color-fog: #f5f2ec;
   --color-river: #4a6b7c;

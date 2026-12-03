@@ -9,11 +9,11 @@ import type { LocalizedString } from "@/types/common";
 export const COMPLAINTS_BOOK_URL = "https://www.livroreclamacoes.pt/inicio";
 
 /**
- * The DGC's official badge, unedited (public/complaints-book/). The rules only ask that it contrast
- * with the background: the transparent blue ("positive") is ~4.5:1 on the granite footer, above the
- * 3:1 that studio-engine checks.
+ * The DGC's badge in white, one of the four colours its manual allows (red, blue, white, black).
+ * The DGC's download has no white file: this is its black "positive" one turned white, with the
+ * shapes untouched. The badge must contrast with the background (white is ~14:1 on granite).
  */
-export const COMPLAINTS_BOOK_BADGE = { src: "/complaints-book/blue-positive.png", width: 140, height: 58 };
+export const COMPLAINTS_BOOK_BADGE = { src: "/complaints-book/white-positive.png", width: 140, height: 58 };
 
 /** The data protection authority a visitor can complain to (GDPR art. 13(2)(d)). */
 export const DATA_PROTECTION_AUTHORITY = { name: "CNPD", url: "https://www.cnpd.pt/" };
