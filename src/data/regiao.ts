@@ -15,8 +15,8 @@ export const regiao: RegiaoSection[] = [
     stay: {
       slug: "casa-de-campo-o-castelo",
       text: {
-        pt: "Dormir ao pé das muralhas: Casa de Campo O Castelo",
-        en: "Stay at the foot of the walls: Casa de Campo O Castelo",
+        pt: "Durma ao pé do castelo",
+        en: "Sleep by the castle",
       },
     },
   },
@@ -65,16 +65,16 @@ export const regiao: RegiaoSection[] = [
       en: "Outdoor Activities",
     },
     body: {
-      pt: "O Larouco é um dos melhores sítios do país para voar de parapente: recebe o Campeonato de Portugal, e há pilotos certificados que fazem voos em tandem para quem nunca voou. No verão, é a água que ganha vida: anda-se de caiaque no Alto Rabagão, faz-se canyoning nos rios da serra, e as praias fluviais do concelho têm água limpa e fria para nadar. Para quem prefere observar, o planalto entre Pitões das Júnias e Tourém é bom para ver aves de rapina, e garranos e vacas barrosãs andam à solta pela serra. O Ecomuseu do Barroso, junto ao castelo, tem polos espalhados pelas aldeias que ajudam a perceber a vida de quem sempre viveu aqui.",
-      en: "Larouco is one of the best places in Portugal to fly a paraglider: it hosts the Portuguese championship, and certified pilots run tandem flights for first-timers. In summer the water comes alive, with kayaking on Alto Rabagão, canyoning in the mountain rivers, and river beaches around the municipality for a swim in clean, cold water. If you'd rather watch, the plateau between Pitões das Júnias and Tourém is good for birds of prey, and garranos and Barrosã cattle roam free on the hills. The Ecomuseu do Barroso, beside the castle, has branches in the villages that help explain how people have always lived up here.",
+      pt: "O Larouco é um dos melhores sítios do país para voar de parapente: recebe o Campeonato de Portugal, e há pilotos certificados que fazem voos em tandem para quem nunca voou. No verão, é a água que ganha vida: anda-se de caiaque no Alto Rabagão, faz-se canyoning nos rios da serra, e as praias fluviais do concelho têm água limpa e fria para nadar. Para quem prefere observar, o planalto entre Pitões das Júnias e Tourém é bom para ver aves de rapina, e garranos e vacas barrosãs andam à solta pela serra.",
+      en: "Larouco is one of the best places in Portugal to fly a paraglider: it hosts the Portuguese championship, and certified pilots run tandem flights for first-timers. In summer the water comes alive, with kayaking on Alto Rabagão, canyoning in the mountain rivers, and river beaches around the municipality for a swim in clean, cold water. If you'd rather watch, the plateau between Pitões das Júnias and Tourém is good for birds of prey, and garranos and Barrosã cattle roam free on the hills.",
     },
     image: "/images/parapente-larouco.jpg",
     distance: { pt: "~10–30 min de Montalegre", en: "~10–30 min from Montalegre" },
     stay: {
       slug: "casa-do-moinho",
       text: {
-        pt: "Ficar à beira do rio, com espaço para o grupo todo: Casa do Moinho",
-        en: "Stay by the river, with room for the whole group: Casa do Moinho",
+        pt: "Fique à beira do rio",
+        en: "Stay by the river",
       },
     },
   },
@@ -104,8 +104,8 @@ export const regiao: RegiaoSection[] = [
     stay: {
       slug: "casa-de-campo-o-castelo",
       text: {
-        pt: "Ficar no meio da festa: Casa de Campo O Castelo",
-        en: "Stay in the middle of it all: Casa de Campo O Castelo",
+        pt: "Fique no centro da festa",
+        en: "Stay in the thick of it",
       },
     },
   },

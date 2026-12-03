@@ -47,7 +47,15 @@ const seasonImages = {
 } as const;
 const seasonKeys = ["spring", "summer", "autumn", "winter"] as const;
 const seasonPictures = await resolveImages(seasonKeys.map((s) => seasonImages[s]));
+// An icon and a soft colour per season (tinted circle and months pill)
+const seasonLook = {
+  spring: { icon: "flower", circle: "bg-moss/15 text-moss", pill: "bg-moss/12 text-forest" },
+  summer: { icon: "sun", circle: "bg-amber/25 text-amber-deep", pill: "bg-amber/20 text-amber-deep" },
+  autumn: { icon: "leaf", circle: "bg-[#b5532a]/15 text-[#9a4220]", pill: "bg-[#b5532a]/12 text-[#8a3a1a]" },
+  winter: { icon: "snowflake", circle: "bg-river/15 text-river", pill: "bg-river/12 text-[#38525f]" },
+} as const satisfies Record<(typeof seasonKeys)[number], { icon: IconName; circle: string; pill: string }>;
 const seasons = seasonKeys.map((s, i) => ({
+  look: seasonLook[s],
   label: t(`${s}Label`),
   months: t(`${s}Months`),
   note: t(`${s}Note`),
@@ -77,25 +85,25 @@ const h2 = "heading-2 text-granite";
 >
   <PageHero image={heroImage} alt={t("heroAlt")} position="78% center" overlay={0.5} headline={t("heroHeadline1")} text={t("heroTagline")} />
 
+  <!-- Intro on the left; the three facts stacked beside it from 1024 px (below it they sit under the text) -->
   <section class="container-site section-y">
-    <div class="max-w-3xl">
-      <h2 class:list={[h2, "mb-6"]}>{t("introHeading")}</h2>
-      <p class="text-body text-lg leading-relaxed">{t("introBody")}</p>
+    <div class="grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-10 lg:gap-20 items-start">
+      <div class="max-w-3xl">
+        <h2 class:list={[h2, "mb-6"]}>{t("introHeading")}</h2>
+        <p class="text-body text-lg leading-relaxed">{t("introBody")}</p>
+      </div>
+      <dl class="divide-y divide-granite/10 border-y border-granite/10">
+        {
+          highlights.map((h) => (
+            <div class="grid grid-cols-[5.5rem_1fr] items-center gap-5 py-5">
+              <dt class="col-start-2 row-start-1 text-muted text-sm leading-snug">{h.label}</dt>
+              <dd class="col-start-1 row-start-1 font-serif text-4xl md:text-5xl text-forest leading-none">{h.stat}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
-
-  <div class="border-y border-granite/10">
-    <dl class="container-site py-10 grid grid-cols-1 sm:grid-cols-3 gap-8">
-      {
-        highlights.map((h) => (
-          <div class="flex flex-col-reverse gap-1">
-            <dt class="text-muted text-sm">{h.label}</dt>
-            <dd class="font-serif text-4xl md:text-5xl text-forest">{h.stat}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </div>
 
   <div class="container-site py-8 md:py-12 flex flex-col gap-16 md:gap-24">
     {
@@ -122,13 +130,33 @@ const h2 = "heading-2 text-granite";
                   </span>
                 </p>
               )}
-              <p class="text-body leading-relaxed max-w-prose">{section.body[locale]}</p>
-              {section.stay && (
-                <a href={`/${locale}/${section.stay.slug}`} class="tap-area group mt-5 inline-flex items-center gap-1.5 text-sm text-amber-deep font-medium hover:underline">
-                  {section.stay.text[locale]}
-                  <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-0.5" />
-                </a>
-              )}
+              {/* Phones: the text is cut to 5 lines with a "read more"; from 768 px it shows in full */}
+              <p class="rm-body text-body leading-relaxed max-w-prose line-clamp-5 data-[open]:line-clamp-none md:line-clamp-none">{section.body[locale]}</p>
+              {/* Phones: tighter pills so both fit on one row in either language; under 360 px the link drops below */}
+              <div class="mt-4 md:mt-6 flex flex-wrap gap-x-2 gap-y-3 md:gap-3">
+                <button
+                  type="button"
+                  data-readmore
+                  data-more={t("readMore")}
+                  data-less={t("readLess")}
+                  aria-expanded="false"
+                  class="rm-btn group md:hidden inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-granite/25 px-3.5 min-[375px]:px-3 text-sm font-medium text-granite transition-colors hover:bg-granite/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                >
+                  <span>{t("readMore")}</span>
+                  {/* No room for the arrow beside the longest Portuguese link under 375 px */}
+                  <Icon name="chevron-down" size={14} class="max-[375px]:hidden transition-transform duration-200 group-aria-expanded:rotate-180" />
+                </button>
+                {section.stay && (
+                  <a
+                    href={`/${locale}/${section.stay.slug}`}
+                    class="group inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-forest/12 px-4 md:px-5 text-sm font-medium text-granite transition-colors hover:bg-forest/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                  >
+                    {section.stay.text[locale]}
+                    <span class="sr-only"> — {properties.find((p) => p.slug === section.stay!.slug)?.name[locale]}</span>
+                    <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </section>
@@ -136,55 +164,69 @@ const h2 = "heading-2 text-granite";
     }
   </div>
 
+  <!-- Tap a row to read it. Same layout as the FAQ: heading on the left from 1024 px -->
   <section class="container-site section-y">
-    <div>
-      <h2 class:list={[h2, "mb-12"]}>{t("practicalHeading")}</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid lg:grid-cols-[5fr_8fr] gap-x-16 gap-y-8 items-start">
+      <h2 class={h2}>{t("practicalHeading")}</h2>
+      <div class="divide-y divide-granite/10 rounded-box border border-granite/15 bg-white">
         {
           practical.map((item) => (
-            <div class="bg-white border border-granite/15 rounded-box px-6 py-5 flex gap-4 items-start">
-              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-forest/8 text-forest">
-                <Icon name={item.icon} size={22} strokeWidth={1.6} />
-              </span>
-              <div>
-                <h3 class="heading-3 text-granite mb-1">{item.title}</h3>
-                <p class="text-body text-sm leading-relaxed">{item.body}</p>
-                {item.friday13 && <NextFriday13 locale={locale} label={t("nextFriday13")} class="mt-2 text-sm font-medium text-amber-deep" />}
+            <details name="practical" class="accordion group">
+              <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-4 px-5 md:px-6 py-4 hover:text-forest transition-colors">
+                <span class="grid size-10 shrink-0 place-items-center rounded-full bg-forest/8 text-forest">
+                  <Icon name={item.icon} size={20} strokeWidth={1.6} />
+                </span>
+                <h3 class="grow font-serif text-xl md:text-2xl leading-tight text-granite">{item.title}</h3>
+                <Icon name="chevron-down" size={18} class="text-muted transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <div class="px-5 md:px-6 pb-6">
+                <p class="text-body leading-relaxed max-w-prose">{item.body}</p>
+                {item.friday13 && <NextFriday13 locale={locale} label={t("nextFriday13")} class="mt-3 text-sm font-medium text-amber-deep" />}
               </div>
-            </div>
+            </details>
           ))
         }
       </div>
     </div>
   </section>
 
+  <!-- One row per season; the photo and the note open inside it -->
   <section class="border-y border-granite/10 bg-white/50">
-    <div class="container-site section-y">
-      <h2 class:list={[h2, "mb-12"]}>{t("seasonalHeading")}</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="container-site section-y grid lg:grid-cols-[5fr_8fr] gap-x-16 gap-y-8 items-start">
+      <h2 class={h2}>{t("seasonalHeading")}</h2>
+      <div class="divide-y divide-granite/10 rounded-box border border-granite/15 bg-white">
         {
           seasons.map((season) => (
-            <div class="bg-white rounded-box border border-granite/15 overflow-hidden">
-              <div class="relative">
-                <Picture
-                  src={season.image}
-                  alt={`${season.label} — ${season.place}`}
-                  formats={imageFormats}
-                  widths={[400, 640, 960, 1280]}
-                  sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
-                  class="w-full aspect-video object-cover"
-                />
-                <span class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-granite/70 backdrop-blur-sm px-2.5 py-1 text-xs text-white">
-                  <Icon name="map-pin" size={12} />
-                  {season.place}
+            <details name="seasons" class="accordion group">
+              <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-4 px-5 md:px-6 py-4 hover:text-forest transition-colors">
+                <span class:list={["grid size-10 shrink-0 place-items-center rounded-full", season.look.circle]}>
+                  <Icon name={season.look.icon} size={20} strokeWidth={1.6} />
                 </span>
+                <div class="grow">
+                  <h3 class="font-serif text-xl md:text-2xl leading-tight text-granite">{season.label}</h3>
+                  <p class:list={["mt-1 inline-block rounded-full px-2.5 py-0.5 text-xs font-medium uppercase tracking-wider", season.look.pill]}>{season.months}</p>
+                </div>
+                <Icon name="chevron-down" size={18} class="text-muted transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <div class="px-5 md:px-6 pb-6">
+                <div class="relative overflow-hidden rounded-box">
+                  <Picture
+                    src={season.image}
+                    alt={`${season.label} — ${season.place}`}
+                    formats={imageFormats}
+                    widths={[480, 720, 1024]}
+                    sizes="(min-width: 1152px) 590px, (min-width: 1024px) 50vw, calc(100vw - 4rem)"
+                    class="w-full aspect-video sm:aspect-[2/1] object-cover"
+                    loading="lazy"
+                  />
+                  <span class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-granite/70 backdrop-blur-sm px-2.5 py-1 text-xs text-white">
+                    <Icon name="map-pin" size={12} />
+                    {season.place}
+                  </span>
+                </div>
+                <p class="mt-5 text-body leading-relaxed">{season.note}</p>
               </div>
-              <div class="px-6 py-7">
-                <h3 class="heading-3 text-forest mb-1">{season.label}</h3>
-                <p class="text-xs text-muted uppercase tracking-wider mb-3">{season.months}</p>
-                <p class="text-body text-sm leading-relaxed">{season.note}</p>
-              </div>
-            </div>
+            </details>
           ))
         }
       </div>
@@ -192,27 +234,35 @@ const h2 = "heading-2 text-granite";
   </section>
 
   <section class="container-site section-y">
-    <div>
-      <h2 class:list={[h2, "mb-10"]}>{t("gettingHereHeading")}</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+    <div class="grid lg:grid-cols-[5fr_8fr] gap-x-16 gap-y-8 items-start">
+      <h2 class={h2}>{t("gettingHereHeading")}</h2>
+      <div class="divide-y divide-granite/10 rounded-box border border-granite/15 bg-white">
         {
           routes.map((row) => (
-            <div class="relative bg-white rounded-box border border-granite/15 p-6 flex flex-col">
-              <span class="absolute top-4 right-4 grid size-9 place-items-center rounded-full bg-amber/15 text-amber-deep">
-                <Icon name="car" size={18} strokeWidth={1.6} />
+            <div class="flex items-center gap-4 px-5 md:px-6 py-4">
+              <span class="max-sm:hidden grid size-10 shrink-0 place-items-center rounded-full bg-amber/15 text-amber-deep">
+                <Icon name="car" size={20} strokeWidth={1.6} />
               </span>
-              <h3 class="heading-3 text-granite mb-1 pr-10">{row.label}</h3>
-              <p class="text-muted text-sm leading-relaxed mb-4">{row.detail}</p>
-              <a href={row.href} target="_blank" rel="noopener" class="tap-area group mt-auto inline-flex items-center gap-1.5 self-start text-sm text-amber-deep font-medium hover:underline">
+              <div class="grow min-w-0">
+                <h3 class="font-serif text-xl md:text-2xl leading-tight text-granite">{row.label}</h3>
+                <p class="mt-0.5 text-muted text-sm leading-snug">{row.detail}</p>
+              </div>
+              <a
+                href={row.href}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${t("directionsLink")} — ${row.label}`}
+                class="shrink-0 inline-flex items-center justify-center gap-2 h-11 px-4 sm:h-10 rounded-full bg-forest/12 text-granite text-sm font-medium transition-colors hover:bg-forest/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+              >
+                <Icon name="googlemaps" size={18} />
                 {t("directionsLink")}
-                <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-0.5" />
               </a>
             </div>
           ))
         }
       </div>
-      <MapEmbed locale={locale} lat={MONTALEGRE.lat} lng={MONTALEGRE.lng} zoom={13} title={t("mapTitle")} class="h-[320px]" />
     </div>
+    <MapEmbed locale={locale} lat={MONTALEGRE.lat} lng={MONTALEGRE.lng} zoom={13} title={t("mapTitle")} class="mt-10 h-[320px]" />
   </section>
 
   <section class="border-t border-granite/10 bg-white/50">
@@ -224,3 +274,51 @@ const h2 = "heading-2 text-granite";
     </div>
   </section>
 </BaseLayout>
+
+<noscript>
+  <style>
+    .rm-body {
+      -webkit-line-clamp: unset;
+      display: block;
+    }
+    .rm-btn {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  // The text slides open and closed, like the accordions (250ms ease). line-clamp cannot animate,
+  // so the height is measured and animated, and the clamp is put back once the closing slide ends.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll<HTMLButtonElement>("[data-readmore]").forEach((btn) => {
+    const body = btn.closest("section")!.querySelector<HTMLElement>(".rm-body")!;
+    let slide: Animation | undefined;
+
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      btn.querySelector("span")!.textContent = open ? btn.dataset.less! : btn.dataset.more!;
+
+      const from = body.offsetHeight; // mid-slide height if tapped again before it ends
+      slide?.cancel();
+      body.toggleAttribute("data-open", open);
+      if (reduceMotion.matches) return;
+
+      const to = body.offsetHeight;
+      body.setAttribute("data-open", ""); // all the text stays visible while the box moves
+      slide = body.animate(
+        [
+          { height: `${from}px`, overflow: "clip" },
+          { height: `${to}px`, overflow: "clip" },
+        ],
+        { duration: 250, easing: "ease", fill: "forwards" },
+      );
+      slide.onfinish = () => {
+        body.toggleAttribute("data-open", open);
+        slide!.cancel(); // drop the held height so the paragraph sizes itself again
+      };
+    });
+  });
+</script>
