@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
 import "@/styles/global.css";
 import { seo } from "@/data/seo";
 import { properties } from "@/data/properties";
@@ -82,6 +83,9 @@ const ogImageUrl = absoluteUrl(`/og/${locale}/${ogImage}.jpg`);
     <Font cssVariable="--font-instrument-serif" preload />
     <Font cssVariable="--font-stack-local" preload />
 
+    <!-- Links swap the page in place with a fade (in every browser, iPhone included) instead of a full reload -->
+    <ClientRouter />
+
     {jsonLd.length > 0 && <JsonLd data={jsonLd} />}
     <!-- Prerender the other language's page as soon as someone reaches for the language toggle
          (hover on a computer, touch on a phone), so the switch is instant. Ignored where unsupported -->
@@ -113,28 +117,33 @@ const ogImageUrl = absoluteUrl(`/og/${locale}/${ogImage}.jpg`);
     <!-- After a language switch: back to the same point on the page and, if the switch was made in
          the phone menu, the menu open again. Inline and last, so it runs before the first paint -->
     <script is:inline>
-      const restoreLocaleSwitch = () => {
-        const saved = sessionStorage.getItem("locale-switch");
-        if (!saved) return;
-        sessionStorage.removeItem("locale-switch");
-        window.__localeSwitch = true;
-        const { path, y, menu } = JSON.parse(saved);
-        const clean = (p) => p.replace(/\.html$/, "").replace(/\/$/, "");
-        if (clean(location.pathname) !== clean(path)) return;
-        const scrollable = document.documentElement.scrollHeight - innerHeight;
-        window.scrollTo({ top: Math.round(y * scrollable), behavior: "instant" });
-        const drawer = document.getElementById("mobile-menu");
-        if (menu && drawer && matchMedia("(max-width: 767.98px)").matches) {
-          drawer.showModal();
-          drawer.focus();
+      {
+        const restoreLocaleSwitch = () => {
+          const saved = sessionStorage.getItem("locale-switch");
+          if (!saved) return;
+          sessionStorage.removeItem("locale-switch");
+          window.__localeSwitch = true;
+          const { path, y, menu } = JSON.parse(saved);
+          const clean = (p) => p.replace(/\.html$/, "").replace(/\/$/, "");
+          if (clean(location.pathname) !== clean(path)) return;
+          const scrollable = document.documentElement.scrollHeight - innerHeight;
+          window.scrollTo({ top: Math.round(y * scrollable), behavior: "instant" });
+          const drawer = document.getElementById("mobile-menu");
+          if (menu && drawer && matchMedia("(max-width: 767.98px)").matches) {
+            drawer.showModal();
+            drawer.focus();
+          }
+        };
+        // A prerendered page runs this before the switch even happens: wait until it's shown
+        if (document.prerendering) {
+          document.addEventListener("prerenderingchange", restoreLocaleSwitch, { once: true });
+        } else {
+          restoreLocaleSwitch();
         }
-      };
-      // A prerendered page runs this before the switch even happens: wait until it's shown
-      if (document.prerendering) {
-        document.addEventListener("prerenderingchange", restoreLocaleSwitch, { once: true });
-      } else {
-        restoreLocaleSwitch();
       }
+    </script>
+    <script>
+      import "@/lib/motion";
     </script>
   </body>
 </html>

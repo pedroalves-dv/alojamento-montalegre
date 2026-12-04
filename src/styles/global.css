@@ -72,7 +72,8 @@
   }
 }
 
-/* Native cross-page fade between pages (no JS; browsers without support just navigate) */
+/* Cross-page fade: Astro's ClientRouter swaps pages in place inside a view transition. The full
+   reload of a language switch keeps the native one (skipped there anyway, see BaseLayout) */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -99,21 +100,16 @@
   view-transition-name: nav-pill;
 }
 
-/* FAQ accordion: the answer slides open and closed, CSS only. Browsers without ::details-content
-   or interpolate-size (height to "auto") just open it instantly, as before. */
+/* Accordions (details.accordion) slide open and closed: src/lib/motion.ts, which works in Safari too */
+
+/* Photos that weren't loaded yet when the page appeared fade in as they arrive (src/lib/motion.ts) */
 @media (prefers-reduced-motion: no-preference) {
-  details.accordion {
-    interpolate-size: allow-keywords;
+  img[data-fade] {
+    opacity: 0;
+    transition: opacity 400ms ease;
   }
-  details.accordion::details-content {
-    block-size: 0;
-    overflow-y: clip;
-    transition:
-      block-size 250ms ease,
-      content-visibility 250ms allow-discrete;
-  }
-  details.accordion[open]::details-content {
-    block-size: auto;
+  img[data-fade="in"] {
+    opacity: 1;
   }
 }
 
@@ -209,4 +205,15 @@
   dd {
     break-inside: avoid;
   }
+}
+
+/* iOS Safari gives date inputs a fixed intrinsic width (and centres the value), so two side by side
+   overflow a phone screen. Let them shrink to their grid column and keep the date left-aligned */
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 2.75rem;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
 }

@@ -30,9 +30,9 @@ const label = dark ? "text-white/85" : "text-muted";
 // where text must stay at 16px or iOS zooms in on focus
 // Sidebar only, below 1200px: the dates stack. Side by side, "Partida" is then too close to the screen's
 // right edge and its calendar (drawn by the browser, so it can't be positioned) opens off screen
-const dateLabel = ["text-sm", label, !dark && "max-[1200px]:col-span-2"];
+const dateLabel = ["min-w-0 text-sm", label, !dark && "max-[1200px]:col-span-2"];
 const field = [
-  "w-full rounded-box border py-2.5",
+  "block w-full min-w-0 rounded-box border py-2.5",
   dark ? "px-3 text-base border-white/35 bg-white/10 text-white [color-scheme:dark]" : "px-2 text-sm border-granite/25 bg-white text-granite",
 ];
 ---

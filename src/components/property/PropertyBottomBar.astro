@@ -88,13 +88,18 @@ const [amount, unit] = perNight?.split(" / ") ?? [];
 </div>
 
 <script>
-  const bar = document.getElementById("property-bottom-bar")!;
-  const targets = ["reservar", "site-footer"].flatMap((id) => document.getElementById(id) ?? []);
-  const visible = new Set<Element>();
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target);
-    bar.toggleAttribute("data-hidden", visible.size > 0);
-    bar.inert = visible.size > 0; // off screen: its links must not take keyboard focus
+  // Runs on every page (ClientRouter); only house pages have the bar
+  document.addEventListener("astro:page-load", () => {
+    const bar = document.getElementById("property-bottom-bar");
+    if (!bar || bar.dataset.ready !== undefined) return;
+    bar.dataset.ready = "";
+    const targets = ["reservar", "site-footer"].flatMap((id) => document.getElementById(id) ?? []);
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target);
+      bar.toggleAttribute("data-hidden", visible.size > 0);
+      bar.inert = visible.size > 0; // off screen: its links must not take keyboard focus
+    });
+    targets.forEach((el) => observer.observe(el));
   });
-  targets.forEach((el) => observer.observe(el));
 </script>

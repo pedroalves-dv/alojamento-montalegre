@@ -7,8 +7,9 @@ export default defineConfig({
   site: "https://alojamentomontalegre.pt",
   trailingSlash: "never",
   build: { format: "file" },
-  // Fetch pages when a link is hovered or tapped, so navigation feels instant
-  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  // Fetch the pages linked on screen in the background, so a tap swaps in a page that's already
+  // here (phones have no hover to get a head start from). Pages are small HTML files
+  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
 
   i18n: {
     locales: ["pt", "en"],

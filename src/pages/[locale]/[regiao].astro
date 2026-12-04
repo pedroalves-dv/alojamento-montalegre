@@ -292,33 +292,37 @@ const h2 = "heading-2 text-granite";
   // so the height is measured and animated, and the clamp is put back once the closing slide ends.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  document.querySelectorAll<HTMLButtonElement>("[data-readmore]").forEach((btn) => {
-    const body = btn.closest("section")!.querySelector<HTMLElement>(".rm-body")!;
-    let slide: Animation | undefined;
+  // Runs on every page (ClientRouter); each button is set up once
+  document.addEventListener("astro:page-load", () =>
+    document.querySelectorAll<HTMLButtonElement>("[data-readmore]:not([data-ready])").forEach((btn) => {
+      btn.dataset.ready = "";
+      const body = btn.closest("section")!.querySelector<HTMLElement>(".rm-body")!;
+      let slide: Animation | undefined;
 
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      btn.setAttribute("aria-expanded", String(open));
-      btn.querySelector("span")!.textContent = open ? btn.dataset.less! : btn.dataset.more!;
+      btn.addEventListener("click", () => {
+        const open = btn.getAttribute("aria-expanded") !== "true";
+        btn.setAttribute("aria-expanded", String(open));
+        btn.querySelector("span")!.textContent = open ? btn.dataset.less! : btn.dataset.more!;
 
-      const from = body.offsetHeight; // mid-slide height if tapped again before it ends
-      slide?.cancel();
-      body.toggleAttribute("data-open", open);
-      if (reduceMotion.matches) return;
-
-      const to = body.offsetHeight;
-      body.setAttribute("data-open", ""); // all the text stays visible while the box moves
-      slide = body.animate(
-        [
-          { height: `${from}px`, overflow: "clip" },
-          { height: `${to}px`, overflow: "clip" },
-        ],
-        { duration: 250, easing: "ease", fill: "forwards" },
-      );
-      slide.onfinish = () => {
+        const from = body.offsetHeight; // mid-slide height if tapped again before it ends
+        slide?.cancel();
         body.toggleAttribute("data-open", open);
-        slide!.cancel(); // drop the held height so the paragraph sizes itself again
-      };
-    });
-  });
+        if (reduceMotion.matches) return;
+
+        const to = body.offsetHeight;
+        body.setAttribute("data-open", ""); // all the text stays visible while the box moves
+        slide = body.animate(
+          [
+            { height: `${from}px`, overflow: "clip" },
+            { height: `${to}px`, overflow: "clip" },
+          ],
+          { duration: 250, easing: "ease", fill: "forwards" },
+        );
+        slide.onfinish = () => {
+          body.toggleAttribute("data-open", open);
+          slide!.cancel(); // drop the held height so the paragraph sizes itself again
+        };
+      });
+    }),
+  );
 </script>

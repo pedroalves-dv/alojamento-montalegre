@@ -40,6 +40,7 @@ const inactive = dark ? "text-fog/75 hover:text-fog hover:bg-white/10" : "text-b
           lang={l}
           aria-label={`${l.toUpperCase()} — ${labels[l]}`}
           data-locale-switch
+          data-astro-reload
           class:list={["tap-area", segment, inactive, "focus-visible:outline-2 focus-visible:outline-offset-2", dark ? "focus-visible:outline-fog" : "focus-visible:outline-forest"]}
         >
           {l.toUpperCase()}
@@ -56,18 +57,22 @@ const inactive = dark ? "text-fog/75 hover:text-fog hover:bg-white/10" : "text-b
   const KEY = "locale-switch";
 
   let switching = false;
-  document.querySelectorAll<HTMLAnchorElement>("a[data-locale-switch]").forEach((link) =>
-    link.addEventListener("click", () => {
-      switching = true;
-      const scrollable = document.documentElement.scrollHeight - innerHeight;
-      sessionStorage.setItem(
-        KEY,
-        JSON.stringify({
-          path: new URL(link.href).pathname,
-          y: scrollable > 0 ? scrollY / scrollable : 0,
-          menu: !!link.closest("dialog[open]"),
-        }),
-      );
+  // Runs on every page (ClientRouter swaps in new links); each link is set up once
+  document.addEventListener("astro:page-load", () =>
+    document.querySelectorAll<HTMLAnchorElement>("a[data-locale-switch]:not([data-ready])").forEach((link) => {
+      link.dataset.ready = "";
+      link.addEventListener("click", () => {
+        switching = true;
+        const scrollable = document.documentElement.scrollHeight - innerHeight;
+        sessionStorage.setItem(
+          KEY,
+          JSON.stringify({
+            path: new URL(link.href).pathname,
+            y: scrollable > 0 ? scrollY / scrollable : 0,
+            menu: !!link.closest("dialog[open]"),
+          }),
+        );
+      });
     }),
   );
   // No cross-page fade for a language switch: cancel it from this (outgoing) page, the most
