@@ -3,6 +3,7 @@
 //  - Accordions: <details class="accordion"> slide open and closed in every browser. Safari (so every
 //    browser on iPhone) can't animate to height "auto" in CSS, so the height is measured and animated.
 //  - Images: a photo that isn't loaded yet fades in when it arrives, instead of popping in.
+//    Not the hero (fetchpriority=high): it loads first, and hiding it would delay its paint (LCP).
 //  - Photos inside closed accordions start loading once the page is idle, so they're ready when opened.
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -61,7 +62,7 @@ function initAccordions() {
 }
 
 function initImages() {
-  for (const img of document.querySelectorAll<HTMLImageElement>("main img")) {
+  for (const img of document.querySelectorAll<HTMLImageElement>("main img:not([fetchpriority=high])")) {
     if (img.complete || img.dataset.fade !== undefined) continue;
     img.dataset.fade = ""; // global.css: transparent until loaded, then fades in
     const done = () => img.setAttribute("data-fade", "in");
