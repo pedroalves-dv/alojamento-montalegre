@@ -104,7 +104,9 @@ for p in indexable + ["/pt/legal", "/en/legal"]:
 # Content checks (facts as of 2026-12-02)
 _, _, moinho = fetch(BASE + "/pt/casa-do-moinho")
 check("Moinho: pets not allowed in structured data", '"petsAllowed":false' in moinho)
-check("Moinho: 5 quartos de casal / free parking / 9.2", all(x in moinho for x in ["5 quartos de casal", "Estacionamento gratuito", "9.2"]))
+# Read the page as visible text: the fact tiles put the number and its label in separate tags
+moinho_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", moinho))
+check("Moinho: 5 quartos de casal / free parking / 9.2", all(x in moinho_text for x in ["5 quartos de casal", "Estacionamento gratuito", "9.2"]))
 _, _, legal = fetch(BASE + "/pt/legal")
 check("legal: privacy, CNIACC, CNPD, info@", all(x in legal for x in ['id="privacy"', "cniacc.pt", "cnpd.pt", "info@alojamentomontalegre.pt"]))
 _, _, contact = fetch(BASE + "/pt/contacto")
