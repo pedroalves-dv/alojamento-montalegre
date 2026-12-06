@@ -16,7 +16,9 @@ export const getStaticPaths = localeParams;
 
 const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale, "Home");
-const heroImage = await resolveImage("/images/casa-do-moinho/1.jpg");
+// Photo 1 of the Moinho, graded warmer ("golden hour": warmer light on the house and land,
+// the original blue sky kept). The gallery keeps the original.
+const heroImage = await resolveImage("/images/casa-do-moinho/1-golden.jpg");
 ---
 
 <BaseLayout

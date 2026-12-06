@@ -207,6 +207,8 @@ export const properties: Property[] = [
         en: "A whole house for up to 10 on the Cávado river, five minutes from Montalegre: 5 bedrooms, fireplace, garden and barbecue. Book direct.",
       },
     },
+    // Photo 1 is the home hero; the card shows the house from the side, with the terrace
+    cardImage: "/images/casa-do-moinho/3.jpg",
     images: [
       "/images/casa-do-moinho/1.jpg",
       "/images/casa-do-moinho/2.jpg",

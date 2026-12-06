@@ -14,7 +14,7 @@ interface Props {
 const { property, locale } = Astro.props;
 const t = useTranslations(locale, "Home");
 const tProperty = useTranslations(locale, "PropertyDetail");
-const cover = await resolveImage(property.images[0]!);
+const cover = await resolveImage(property.cardImage ?? property.images[0]!);
 const byRoom = property.rentedBy === "room";
 const [amount, unit] =
   property.priceFrom !== null ? tProperty("perNight", { price: property.priceFrom }).split(" / ") : [];

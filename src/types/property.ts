@@ -85,4 +85,7 @@ export interface Property {
   };
   gettingHereNote: LocalizedString | null;
   images: string[];
+  /** Photo for the home page card; defaults to the first of `images`. Set when the first
+   *  photo is already the home hero, so the page doesn't show it twice. */
+  cardImage?: string;
 }

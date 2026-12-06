@@ -19,14 +19,18 @@ const dark = tone === "dark";
 const track = dark ? "bg-white/12" : "bg-forest/12";
 const segment = [
   "rounded-full transition-colors",
-  // "lg": 36px segments + the 4px track padding = 44px, the height of the phone header pills
-  size === "lg" ? "px-3.5 py-1.5 text-base" : "px-3 py-1.5 text-xs",
+  // "lg": 36px segments + the 4px track padding = 44px, the height of the phone header pills.
+  // Letter-spacing also trails the last letter, so the right padding gives that space back
+  // and the label sits centred.
+  size === "lg"
+    ? "px-3 pr-[calc(--spacing(3)-0.04em)] py-1.5 text-base"
+    : "px-2.5 pr-[calc(--spacing(2.5)-0.04em)] py-1.5 text-xs",
 ];
 const active = dark ? "bg-fog text-granite" : "bg-black text-fog";
 const inactive = dark ? "text-fog/75 hover:text-fog hover:bg-white/10" : "text-black/70 hover:text-black hover:bg-forest/10";
 ---
 
-<div class:list={["inline-flex items-center gap-0.5 rounded-full p-1 font-semibold tracking-widest", track, className]}>
+<div class:list={["inline-flex items-center gap-0.5 rounded-full p-1 font-semibold tracking-[0.04em]", track, className]}>
   {
     locales.map((l) =>
       l === locale ? (
