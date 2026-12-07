@@ -28,7 +28,7 @@ function cardFor(page: string, locale: Locale): Card {
   }
   const pages = {
     home: { data: seo.home, image: "/images/casa-do-moinho/1.jpg" },
-    regiao: { data: seo.regiao, image: "/images/garranos-peneda-geres.jpg" },
+    regiao: { data: seo.regiao, image: "/images/garranos-peneda-geres-dreamy.jpg" },
     contacto: { data: seo.contacto, image: "/images/montalegre-castelo.jpg" },
   } as const;
   const { data, image } = pages[page as keyof typeof pages];

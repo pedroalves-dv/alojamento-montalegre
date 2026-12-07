@@ -29,7 +29,7 @@ export const regiao: RegiaoSection[] = [
       pt: "O único parque nacional de Portugal começa dentro do próprio concelho: cerca de um quarto de Montalegre fica dentro dos seus limites. Do lado do Barroso, o parque é planalto alto e aldeias comunitárias como Pitões das Júnias e Tourém. Em Pitões, um trilho de pouco mais de quatro quilómetros passa pelo Mosteiro de Santa Maria das Júnias, do século XII, e termina no miradouro da cascata. Pelo caminho é fácil cruzar-se com garranos e vacas barrosãs; o lobo-ibérico também vive nestas serras, embora raramente se deixe ver.",
       en: "Portugal's only national park begins inside the municipality itself: about a quarter of Montalegre lies within its boundaries. On the Barroso side, the park is high plateau and communal villages such as Pitões das Júnias and Tourém. At Pitões, a trail of just over four kilometres passes the 12th-century Monastery of Santa Maria das Júnias and ends at the waterfall viewpoint. Along the way you'll likely meet garranos, the small native horses, and Barrosã cattle; Iberian wolves live in these hills too, though they rarely let themselves be seen.",
     },
-    image: "/images/pitoes-das-junias-serra.jpg",
+    image: "/images/pitoes-das-junias-serra-golden.jpg",
     distance: { pt: "~15 min de Montalegre", en: "~15 min from Montalegre" },
   },
   {
@@ -41,7 +41,7 @@ export const regiao: RegiaoSection[] = [
       pt: "Junto à aldeia de Pisões, o paredão do Alto Rabagão, concluído em 1964, segura uma albufeira de cerca de 2200 hectares em pleno planalto. A água entra pelos lameiros e rodeia aldeias de granito e serras baixas. É sítio para caminhar pelas margens, pescar ou ver o fim do dia sobre a água, e atravessar o paredão de carro já vale o desvio.",
       en: "Beside the village of Pisões, the Alto Rabagão dam wall, completed in 1964, holds back a reservoir of some 2,200 hectares right on the plateau. The water reaches into the meadows and around granite villages and low hills. It's a place for shoreline walks, fishing, or watching the evening settle over the water, and simply driving across the dam wall is worth the detour.",
     },
-    image: "/images/alto-rabagao.jpg",
+    image: "/images/alto-rabagao-golden.jpg",
     distance: { pt: "~20 min de Montalegre", en: "~20 min from Montalegre" },
   },
   {
@@ -53,7 +53,7 @@ export const regiao: RegiaoSection[] = [
       pt: "O concelho tem vários percursos pedestres sinalizados, que ligam aldeias, castros, moinhos e lameiros. Do lado do Gerês, em Cabril, um trilho parte da aldeia de Xertelo e atravessa a serra até às Sete Lagoas, uma sucessão de lagoas e cascatas no granito, boas para um mergulho no verão. A norte da vila, a Serra do Larouco sobe a mais de 1500 metros e é lá que nasce o rio Cávado; do topo, a vista abre-se sobre todo o Barroso e entra pela Galiza. Mais perto do rio, há trilhos planos entre campos cultivados e aldeias pequenas. Leve água, calçado a sério e um agasalho — mesmo no verão, o vento lá em cima é frio.",
       en: "The municipality has a number of waymarked walking routes linking villages, Iron Age hillforts, water mills and meadows. On the Gerês side, in Cabril, a trail leaves the village of Xertelo and crosses the hills to the Sete Lagoas, a chain of pools and waterfalls in the granite that's good for a swim in summer. North of town, Serra do Larouco rises to over 1,500 metres, and the Cávado river has its source up there; from the top the view takes in all of Barroso and runs on into Galicia. Closer to the river there are easy, level trails between farmed fields and small villages. Bring water, proper shoes and a warm layer — even in summer, the wind up top is cold.",
     },
-    image: "/images/trilho-xertelo-sete-lagoas.jpg",
+    image: "/images/trilho-xertelo-sete-lagoas-golden.jpg",
     distance: {
       pt: "~10–45 min de Montalegre",
       en: "~10–45 min from Montalegre",
@@ -68,7 +68,7 @@ export const regiao: RegiaoSection[] = [
       pt: "O Larouco é um dos melhores sítios do país para voar de parapente: recebe o Campeonato de Portugal, e há pilotos certificados que fazem voos em tandem para quem nunca voou. No verão, é a água que ganha vida: anda-se de caiaque no Alto Rabagão, faz-se canyoning nos rios da serra, e as praias fluviais do concelho têm água limpa e fria para nadar. Para quem prefere observar, o planalto entre Pitões das Júnias e Tourém é bom para ver aves de rapina, e garranos e vacas barrosãs andam à solta pela serra.",
       en: "Larouco is one of the best places in Portugal to fly a paraglider: it hosts the Portuguese championship, and certified pilots run tandem flights for first-timers. In summer the water comes alive, with kayaking on Alto Rabagão, canyoning in the mountain rivers, and river beaches around the municipality for a swim in clean, cold water. If you'd rather watch, the plateau between Pitões das Júnias and Tourém is good for birds of prey, and garranos and Barrosã cattle roam free on the hills.",
     },
-    image: "/images/parapente-larouco.jpg",
+    image: "/images/parapente-larouco-golden.jpg",
     distance: { pt: "~10–30 min de Montalegre", en: "~10–30 min from Montalegre" },
     stay: {
       slug: "casa-do-moinho",

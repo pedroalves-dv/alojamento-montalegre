@@ -19,7 +19,7 @@ const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale, "Regiao");
 const tNav = useTranslations(locale, "Nav");
 
-const heroImage = await resolveImage("/images/garranos-peneda-geres.jpg");
+const heroImage = await resolveImage("/images/garranos-peneda-geres-dreamy.jpg");
 const sectionImages = await resolveImages(regiao.map((s) => s.image));
 
 const MONTALEGRE = { lat: 41.8235, lng: -7.7916 };
@@ -83,7 +83,7 @@ const h2 = "heading-2 text-granite";
   ogImage="regiao"
   jsonLd={[breadcrumbs(locale, [{ name: tNav("regiao"), path: pagePaths.regiao[locale] }])]}
 >
-  <PageHero image={heroImage} alt={t("heroAlt")} position="78% center" headline={t("heroHeadline1")} text={t("heroTagline")} />
+  <PageHero image={heroImage} alt={t("heroAlt")} position="78% center" phonePosition="70% center" phoneZoom={1.25} shade="light" headline={t("heroHeadline1")} text={t("heroTagline")} />
 
   <!-- Intro on the left; the three facts stacked beside it from 1024 px (below it they sit under the text) -->
   <section class="container-site section-y">

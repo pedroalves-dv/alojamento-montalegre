@@ -18,16 +18,37 @@ interface Props {
   shortText?: string;
   /** CSS object-position for the photo, to keep the subject in frame on narrow screens. */
   position?: string;
+  /** Phones only: a different object-position, e.g. to move the subject away from the text. */
+  phonePosition?: string;
+  /** Phones only: zoom the photo in, anchored at its bottom edge, so what sits behind the text
+   * rises above it. 1.25 = 25% larger. Costs some sharpness on 3x screens. */
+  phoneZoom?: number;
+  /** How dark the shade behind the text is. "light" (68% at the bottom instead of 82%) suits
+   * photos with a darker lower half; check text contrast before using it on a bright photo (Home can't). */
+  shade?: "default" | "light";
 }
 
-const { image, alt, headline, text, shortText, position = "center" } = Astro.props;
+const {
+  image,
+  alt,
+  headline,
+  text,
+  shortText,
+  position = "center",
+  phonePosition = position,
+  phoneZoom = 1,
+  shade = "default",
+} = Astro.props;
 const widths = [640, 960, 1280, 1600, 2000].filter((w) => w < image.width).concat(image.width);
 const hasActions = Astro.slots.has("default");
 // The photo fills a box taller than its own shape, so it is drawn at box height × aspect,
 // far wider than the box: ask for that width, not the box's, or the crop looks soft.
 // Box heights: about 145vw on a phone, up to 760px from `md` up.
 const aspect = image.width / image.height;
-const sizes = `(max-width: 767px) ${Math.ceil(aspect * 145)}vw, ${Math.max(1104, Math.ceil(aspect * 760))}px`;
+const sizes = `(max-width: 767px) ${Math.ceil(aspect * 145 * phoneZoom)}vw, ${Math.max(1104, Math.ceil(aspect * 760))}px`;
+// Phone framing via custom properties, switched back to `position` from `md` up.
+const phoneOriginX = phonePosition.split(" ")[0];
+const imageStyle = `--hero-pos: ${position}; --hero-pos-phone: ${phonePosition}; --hero-zoom: ${phoneZoom}; --hero-origin: ${phoneOriginX} 100%`;
 const shadow = "[text-shadow:0_1px_12px_rgba(0,0,0,0.45)]";
 ---
 
@@ -44,12 +65,18 @@ const shadow = "[text-shadow:0_1px_12px_rgba(0,0,0,0.45)]";
         loading="eager"
         fetchpriority="high"
         pictureAttributes={{ class: "absolute inset-0 -z-10" }}
-        class="size-full object-cover"
-        style={`object-position: ${position}`}
+        class:list={[
+          "size-full object-cover [object-position:var(--hero-pos-phone)] md:[object-position:var(--hero-pos)]",
+          phoneZoom !== 1 && "max-md:[transform:scale(var(--hero-zoom))] max-md:[transform-origin:var(--hero-origin)]",
+        ]}
+        style={imageStyle}
       />
       <div
         class:list={[
-          "absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(15,19,15,0.82),rgba(15,19,15,0.55)_var(--shade-mid),rgba(15,19,15,0)_var(--shade-end))] md:[--shade-mid:28%] md:[--shade-end:62%]",
+          "absolute inset-0 -z-10 md:[--shade-mid:28%] md:[--shade-end:62%]",
+          shade === "light"
+            ? "bg-[linear-gradient(to_top,rgba(15,19,15,0.68),rgba(15,19,15,0.42)_var(--shade-mid),rgba(15,19,15,0)_var(--shade-end))]"
+            : "bg-[linear-gradient(to_top,rgba(15,19,15,0.82),rgba(15,19,15,0.55)_var(--shade-mid),rgba(15,19,15,0)_var(--shade-end))]",
           shortText ? "[--shade-mid:24%] [--shade-end:52%]" : "[--shade-mid:38%] [--shade-end:68%]",
         ]}
       >
