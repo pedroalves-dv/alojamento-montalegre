@@ -160,6 +160,7 @@
     "bookShort": "Book",
     "callButton": "Call",
     "amenitiesShowAll": "Show all {count} amenities",
+    "amenitiesShowLess": "Show less",
     "locationNearbyHeading": "Location & Nearby",
     "regionLink": "Things to do in Montalegre",
     "otherHouseLink": "See {name}",

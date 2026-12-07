@@ -160,6 +160,7 @@
     "bookShort": "Reservar",
     "callButton": "Ligar",
     "amenitiesShowAll": "Ver todas as comodidades ({count})",
+    "amenitiesShowLess": "Mostrar menos",
     "locationNearbyHeading": "Localização e Arredores",
     "regionLink": "O que fazer em Montalegre",
     "otherHouseLink": "Ver a {name}",

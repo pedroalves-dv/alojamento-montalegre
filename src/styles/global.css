@@ -152,6 +152,7 @@
 }
 
 /* ── Buttons (always fully rounded) ───────────────────────── */
+/* Two kinds: solid for the one main action in a place, soft for everything else. */
 /* Hover: a quick 2px lift; pressing settles it back down. */
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium tracking-wide transition-[color,background-color,border-color,translate] duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2;
@@ -160,15 +161,26 @@
 @utility btn-primary {
   @apply btn bg-forest text-white hover:bg-moss focus-visible:outline-forest;
 }
-@utility btn-secondary {
-  @apply btn border border-forest text-forest hover:bg-forest/10 focus-visible:outline-forest;
+@utility btn-soft {
+  @apply btn bg-forest/12 text-granite hover:bg-forest/20 focus-visible:outline-forest;
 }
 /* On dark backgrounds or photos */
 @utility btn-light {
   @apply btn bg-fog text-granite hover:bg-white focus-visible:outline-white;
 }
+/* The second button on the green sections: a white tint with a hairline rim */
+@utility btn-soft-dark {
+  @apply btn border border-white/28 bg-white/12 text-white hover:bg-white/20 focus-visible:outline-white;
+}
+/* Only over the home hero photo, which adds the glass */
 @utility btn-outline-light {
   @apply btn border border-white/80 text-white hover:bg-white/15 focus-visible:outline-white;
+}
+
+/* One motion for every arrow and chevron: a 2px nudge when its button or row is hovered
+   (the parent needs "group"), timed like the button lift */
+@utility arrow-nudge {
+  @apply transition-transform duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:translate-x-0.5;
 }
 
 @media (prefers-reduced-motion: reduce) {
