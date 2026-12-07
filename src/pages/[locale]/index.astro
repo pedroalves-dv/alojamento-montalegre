@@ -38,7 +38,7 @@ const heroImage = await resolveImage("/images/casa-do-moinho/1-golden.jpg");
     shortText={t("heroTaglineShort")}
   >
     <a href={`/${locale}#casas`} class="btn max-md:bg-forest/12 max-md:text-black md:btn-light">{t("ctaVerCasas")}</a>
-    <a href={pageHref(locale, "regiao")} class="btn max-md:border max-md:border-forest/35 max-md:text-black md:btn-outline-light">{t("ctaConhecerRegiao")}</a>
+    <a href={pageHref(locale, "regiao")} class="btn max-md:border max-md:border-forest/35 max-md:text-black md:btn-outline-light md:bg-white/7 md:backdrop-blur-sm md:backdrop-saturate-130 md:[-webkit-backdrop-filter:blur(8px)_saturate(130%)] md:shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">{t("ctaConhecerRegiao")}</a>
   </PageHero>
 
   <!-- Anchor target: scroll past most of the top padding, so no hero shows and the heading sits just under the header -->

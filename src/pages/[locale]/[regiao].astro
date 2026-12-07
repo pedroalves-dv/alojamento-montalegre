@@ -168,11 +168,11 @@ const h2 = "heading-2 text-granite";
   <section class="container-site section-y">
     <div class="grid lg:grid-cols-[5fr_8fr] gap-x-16 gap-y-8 items-start">
       <h2 class={h2}>{t("practicalHeading")}</h2>
-      <div class="divide-y divide-granite/10 rounded-box border border-granite/15 bg-white">
+      <div class="divide-y divide-granite/10 overflow-hidden rounded-box border border-granite/15 bg-white">
         {
           practical.map((item) => (
             <details name="practical" class="accordion group">
-              <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-4 px-5 md:px-6 py-4 hover:text-forest transition-colors">
+              <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-4 px-5 md:px-6 py-4 transition-colors hover:bg-forest/5 active:bg-forest/5">
                 <span class="grid size-10 shrink-0 place-items-center rounded-full bg-forest/8 text-forest">
                   <Icon name={item.icon} size={20} />
                 </span>
@@ -194,11 +194,11 @@ const h2 = "heading-2 text-granite";
   <section class="border-y border-granite/10 bg-white/50">
     <div class="container-site section-y grid lg:grid-cols-[5fr_8fr] gap-x-16 gap-y-8 items-start">
       <h2 class={h2}>{t("seasonalHeading")}</h2>
-      <div class="divide-y divide-granite/10 rounded-box border border-granite/15 bg-white">
+      <div class="divide-y divide-granite/10 overflow-hidden rounded-box border border-granite/15 bg-white">
         {
           seasons.map((season) => (
             <details name="seasons" class="accordion group">
-              <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-4 px-5 md:px-6 py-4 hover:text-forest transition-colors">
+              <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-4 px-5 md:px-6 py-4 transition-colors hover:bg-forest/5 active:bg-forest/5">
                 <span class:list={["grid size-10 shrink-0 place-items-center rounded-full", season.look.circle]}>
                   <Icon name={season.look.icon} size={20} />
                 </span>

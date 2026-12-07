@@ -19,11 +19,11 @@ const t = useTranslations(locale, "Home");
   <!-- From 1024 px: heading on the left, questions on the right -->
   <div class="grid lg:grid-cols-[5fr_8fr] gap-x-16 gap-y-8 items-start">
     <h2 class="heading-2 text-granite">{t("faqHeading")}</h2>
-    <div class="divide-y divide-granite/10 rounded-box border border-granite/15 bg-white">
+    <div class="divide-y divide-granite/10 overflow-hidden rounded-box border border-granite/15 bg-white">
       {
         items.map((item) => (
           <details name="faq" class="accordion group">
-            <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 px-5 md:px-6 py-5 font-medium text-granite hover:text-forest transition-colors">
+            <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 px-5 md:px-6 py-5 font-medium text-granite transition-colors hover:bg-forest/5 active:bg-forest/5">
               {item.question[locale]}
               <Icon
                 name="chevron-down"
