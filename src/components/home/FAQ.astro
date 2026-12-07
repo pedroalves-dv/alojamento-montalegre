@@ -23,7 +23,7 @@ const t = useTranslations(locale, "Home");
       {
         items.map((item) => (
           <details name="faq" class="accordion group">
-            <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 px-5 md:px-6 py-5 font-medium text-granite transition-colors hover:bg-forest/5 active:bg-forest/5">
+            <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 px-5 md:px-6 py-5 font-medium text-granite transition-colors hover:bg-forest/5">
               {item.question[locale]}
               <Icon
                 name="chevron-down"
